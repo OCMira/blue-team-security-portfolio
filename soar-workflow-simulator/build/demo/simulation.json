@@ -1,0 +1,250 @@
+{
+  "scope": "Offline simulation; no external tickets or response actions",
+  "audit": [
+    {
+      "sequence": 1,
+      "alert_id": "SOAR-001",
+      "event": "alert_received",
+      "detail": "source=Entra sign-in review; priority=high",
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_hash": "3094cf9fd97fa857f873e3a2157bda8e684842aece8e5ecbd09cc52abd334e19"
+    },
+    {
+      "sequence": 2,
+      "alert_id": "SOAR-001",
+      "event": "enrichment",
+      "detail": "IP=203.0.113.60; assessment=suspicious in synthetic sign-in case; source=Entra fixture S02-S06",
+      "previous_hash": "3094cf9fd97fa857f873e3a2157bda8e684842aece8e5ecbd09cc52abd334e19",
+      "entry_hash": "f83b08c49e4e7250aab7c70f04dda5297babb687c7f0f44a83cb37e575d6a242"
+    },
+    {
+      "sequence": 3,
+      "alert_id": "SOAR-001",
+      "event": "ticket_created",
+      "detail": "SIM-001",
+      "previous_hash": "f83b08c49e4e7250aab7c70f04dda5297babb687c7f0f44a83cb37e575d6a242",
+      "entry_hash": "910c6ef7c8145275c269b690291e935cf21c6604004ce7ef2fd2a262115a80f9"
+    },
+    {
+      "sequence": 4,
+      "alert_id": "SOAR-001",
+      "event": "action_proposed",
+      "detail": "revoke_sessions",
+      "previous_hash": "910c6ef7c8145275c269b690291e935cf21c6604004ce7ef2fd2a262115a80f9",
+      "entry_hash": "4ea2050834899a51e26283284a800918830c4dfd83991f8c0f01a9da230c7ca0"
+    },
+    {
+      "sequence": 5,
+      "alert_id": "SOAR-001",
+      "event": "action_approved",
+      "detail": "reviewer=shift-lead; reason=synthetic high-risk sign-in sequence; scope reviewed",
+      "previous_hash": "4ea2050834899a51e26283284a800918830c4dfd83991f8c0f01a9da230c7ca0",
+      "entry_hash": "c73c3debeba8bc6510fa28e1b6787039f8a59bf6cf591883152a5700b5629aa7"
+    },
+    {
+      "sequence": 6,
+      "alert_id": "SOAR-001",
+      "event": "simulation_executed",
+      "detail": "revoke_sessions",
+      "previous_hash": "c73c3debeba8bc6510fa28e1b6787039f8a59bf6cf591883152a5700b5629aa7",
+      "entry_hash": "bddd6977bc55b2e48416c44d417f5256e4058df8a06b285c5fae62125816d68a"
+    },
+    {
+      "sequence": 7,
+      "alert_id": "SOAR-002",
+      "event": "alert_received",
+      "detail": "source=CloudTrail admin change; priority=medium",
+      "previous_hash": "bddd6977bc55b2e48416c44d417f5256e4058df8a06b285c5fae62125816d68a",
+      "entry_hash": "dda985ea0c0ab7f79f46e17f739a99c56e1a6af0a84d0021003ea340bb6e4436"
+    },
+    {
+      "sequence": 8,
+      "alert_id": "SOAR-002",
+      "event": "enrichment",
+      "detail": "IP=198.51.100.20; assessment=change context needs verification; source=synthetic change ledger CHG-21",
+      "previous_hash": "dda985ea0c0ab7f79f46e17f739a99c56e1a6af0a84d0021003ea340bb6e4436",
+      "entry_hash": "81308dfc255f6d28cffd1876102bc8bfead9a514b2e983cdf0f19fd8c34adcc3"
+    },
+    {
+      "sequence": 9,
+      "alert_id": "SOAR-002",
+      "event": "ticket_created",
+      "detail": "SIM-002",
+      "previous_hash": "81308dfc255f6d28cffd1876102bc8bfead9a514b2e983cdf0f19fd8c34adcc3",
+      "entry_hash": "c6ee6acc48473106305e60846a257d6227def31ebc99475439055751b1fa882b"
+    },
+    {
+      "sequence": 10,
+      "alert_id": "SOAR-002",
+      "event": "action_proposed",
+      "detail": "disable_access_key",
+      "previous_hash": "c6ee6acc48473106305e60846a257d6227def31ebc99475439055751b1fa882b",
+      "entry_hash": "6cebfa9f514a95b0c3790554300a09164916924e0c8761aff869a54be614057a"
+    },
+    {
+      "sequence": 11,
+      "alert_id": "SOAR-002",
+      "event": "action_rejected",
+      "detail": "reviewer=shift-lead; reason=maintenance ticket CHG-21 requires validation before key change",
+      "previous_hash": "6cebfa9f514a95b0c3790554300a09164916924e0c8761aff869a54be614057a",
+      "entry_hash": "e2a76b3540af77da7038888b2bfbb7eb40db2ef1eba564368c95502fbb1c3f25"
+    },
+    {
+      "sequence": 12,
+      "alert_id": "SOAR-003",
+      "event": "alert_received",
+      "detail": "source=Endpoint policy alert; priority=high",
+      "previous_hash": "e2a76b3540af77da7038888b2bfbb7eb40db2ef1eba564368c95502fbb1c3f25",
+      "entry_hash": "cad5413f2013f87ca4cb2134726e7e83ac27f860de4e5d55931a8e8cc08ccf99"
+    },
+    {
+      "sequence": 13,
+      "alert_id": "SOAR-003",
+      "event": "enrichment",
+      "detail": "IP=203.0.113.70; assessment=unconfirmed endpoint anomaly; source=synthetic endpoint fixture",
+      "previous_hash": "cad5413f2013f87ca4cb2134726e7e83ac27f860de4e5d55931a8e8cc08ccf99",
+      "entry_hash": "42e2b1f5fd10d30c13974ca92122836a634ab49d298460280175959e5ccb42f0"
+    },
+    {
+      "sequence": 14,
+      "alert_id": "SOAR-003",
+      "event": "ticket_created",
+      "detail": "SIM-003",
+      "previous_hash": "42e2b1f5fd10d30c13974ca92122836a634ab49d298460280175959e5ccb42f0",
+      "entry_hash": "b0322257d92503ae4a826dbfc41c0a5e1825c40e7005fe27790661619639a5c6"
+    },
+    {
+      "sequence": 15,
+      "alert_id": "SOAR-003",
+      "event": "action_proposed",
+      "detail": "isolate_host",
+      "previous_hash": "b0322257d92503ae4a826dbfc41c0a5e1825c40e7005fe27790661619639a5c6",
+      "entry_hash": "b460f764b7535b5476de4e72ad6da565b53fd96153df2c9d6e45b52b1dd3d941"
+    },
+    {
+      "sequence": 16,
+      "alert_id": "SOAR-003",
+      "event": "action_approved",
+      "detail": "reviewer=incident-manager; reason=temporary isolation approved pending host-owner review",
+      "previous_hash": "b460f764b7535b5476de4e72ad6da565b53fd96153df2c9d6e45b52b1dd3d941",
+      "entry_hash": "e00cdd18d1fc090037047a8861d99b94c38853ad2b4a52fd81bcb450720bbe3e"
+    },
+    {
+      "sequence": 17,
+      "alert_id": "SOAR-003",
+      "event": "simulation_executed",
+      "detail": "isolate_host",
+      "previous_hash": "e00cdd18d1fc090037047a8861d99b94c38853ad2b4a52fd81bcb450720bbe3e",
+      "entry_hash": "e0e328446e197612bd26fb0c20b9bd745c56b15d9e6dabaed7c321e0902a58f0"
+    },
+    {
+      "sequence": 18,
+      "alert_id": "SOAR-003",
+      "event": "simulation_rolled_back",
+      "detail": "reviewer=incident-manager; reason=host-owner and signed deployment evidence establish approved maintenance",
+      "previous_hash": "e0e328446e197612bd26fb0c20b9bd745c56b15d9e6dabaed7c321e0902a58f0",
+      "entry_hash": "c7d4c9b2fc78e5006a6b4774f701fa280f04ec670ded33a245cd3202523f8ca6"
+    },
+    {
+      "sequence": 19,
+      "alert_id": "SOAR-004",
+      "event": "alert_received",
+      "detail": "source=Phishing campaign cluster; priority=high",
+      "previous_hash": "c7d4c9b2fc78e5006a6b4774f701fa280f04ec670ded33a245cd3202523f8ca6",
+      "entry_hash": "f5d665b4cbc53951a7e56f4b744ec8675240caccf83400dac6e3aa73c132bd5c"
+    },
+    {
+      "sequence": 20,
+      "alert_id": "SOAR-004",
+      "event": "enrichment",
+      "detail": "IP=203.0.113.80; assessment=shared synthetic phishing indicators; source=campaign fixture A-01 to A-03",
+      "previous_hash": "f5d665b4cbc53951a7e56f4b744ec8675240caccf83400dac6e3aa73c132bd5c",
+      "entry_hash": "eb8190c2926b582736961ceb56256a54e5e0fba1736203aba8817c97f17c4d6c"
+    },
+    {
+      "sequence": 21,
+      "alert_id": "SOAR-004",
+      "event": "ticket_created",
+      "detail": "SIM-004",
+      "previous_hash": "eb8190c2926b582736961ceb56256a54e5e0fba1736203aba8817c97f17c4d6c",
+      "entry_hash": "842d8286536530b6608692eaa705bf3a7fc5c6eba6d0df038517c7bc8e8a8cd7"
+    },
+    {
+      "sequence": 22,
+      "alert_id": "SOAR-004",
+      "event": "action_proposed",
+      "detail": "quarantine_messages",
+      "previous_hash": "842d8286536530b6608692eaa705bf3a7fc5c6eba6d0df038517c7bc8e8a8cd7",
+      "entry_hash": "fba0785dec8e1ff546dac044cd661f66eed17a7c09499296cc69043f46561555"
+    },
+    {
+      "sequence": 23,
+      "alert_id": "SOAR-004",
+      "event": "approval_missing",
+      "detail": "No simulation action executed",
+      "previous_hash": "fba0785dec8e1ff546dac044cd661f66eed17a7c09499296cc69043f46561555",
+      "entry_hash": "e58c55b4a9bf0999d8a61c206e5445af107500ef26a786786b8d923dc64b36ba"
+    }
+  ],
+  "tickets": [
+    {
+      "ticket_id": "SIM-001",
+      "alert_id": "SOAR-001",
+      "priority": "high",
+      "owner": "SOC queue",
+      "status": "open",
+      "evidence": [
+        "SOAR-001"
+      ],
+      "context": "suspicious in synthetic sign-in case",
+      "proposed_action": "revoke_sessions",
+      "action_state": "simulated_active"
+    },
+    {
+      "ticket_id": "SIM-002",
+      "alert_id": "SOAR-002",
+      "priority": "medium",
+      "owner": "SOC queue",
+      "status": "open",
+      "evidence": [
+        "SOAR-002"
+      ],
+      "context": "change context needs verification",
+      "proposed_action": "disable_access_key",
+      "action_state": "rejected"
+    },
+    {
+      "ticket_id": "SIM-003",
+      "alert_id": "SOAR-003",
+      "priority": "high",
+      "owner": "SOC queue",
+      "status": "open",
+      "evidence": [
+        "SOAR-003"
+      ],
+      "context": "unconfirmed endpoint anomaly",
+      "proposed_action": "isolate_host",
+      "action_state": "simulated_rolled_back"
+    },
+    {
+      "ticket_id": "SIM-004",
+      "alert_id": "SOAR-004",
+      "priority": "high",
+      "owner": "SOC queue",
+      "status": "open",
+      "evidence": [
+        "SOAR-004"
+      ],
+      "context": "shared synthetic phishing indicators",
+      "proposed_action": "quarantine_messages",
+      "action_state": "awaiting_approval"
+    }
+  ],
+  "metrics": {
+    "tickets": 4,
+    "simulated_active": 1,
+    "awaiting_approval": 1,
+    "rejected": 1,
+    "rolled_back": 1
+  }
+}

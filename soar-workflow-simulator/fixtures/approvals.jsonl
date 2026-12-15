@@ -1,0 +1,3 @@
+{"alert_id":"SOAR-001","approved":true,"reviewer":"shift-lead","reason":"synthetic high-risk sign-in sequence; scope reviewed"}
+{"alert_id":"SOAR-002","approved":false,"reviewer":"shift-lead","reason":"maintenance ticket CHG-21 requires validation before key change"}
+{"alert_id":"SOAR-003","approved":true,"reviewer":"incident-manager","reason":"temporary isolation approved pending host-owner review"}

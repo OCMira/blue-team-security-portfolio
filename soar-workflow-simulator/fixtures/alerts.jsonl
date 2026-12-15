@@ -1,0 +1,4 @@
+{"alert_id":"SOAR-001","time_utc":"2026-12-15T04:00:00Z","source":"Entra sign-in review","priority":"high","source_ip":"203.0.113.60","actor":"alice@northstar.test","proposed_action":"revoke_sessions"}
+{"alert_id":"SOAR-002","time_utc":"2026-12-15T04:05:00Z","source":"CloudTrail admin change","priority":"medium","source_ip":"198.51.100.20","actor":"admin@northstar.test","proposed_action":"disable_access_key"}
+{"alert_id":"SOAR-003","time_utc":"2026-12-15T04:10:00Z","source":"Endpoint policy alert","priority":"high","source_ip":"203.0.113.70","actor":"device-owner@northstar.test","proposed_action":"isolate_host"}
+{"alert_id":"SOAR-004","time_utc":"2026-12-15T04:15:00Z","source":"Phishing campaign cluster","priority":"high","source_ip":"203.0.113.80","actor":"mail-user@northstar.test","proposed_action":"quarantine_messages"}

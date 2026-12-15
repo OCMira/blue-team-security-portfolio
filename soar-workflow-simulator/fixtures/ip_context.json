@@ -1,0 +1,6 @@
+{
+  "203.0.113.60": {"assessment": "suspicious in synthetic sign-in case", "source": "Entra fixture S02-S06"},
+  "198.51.100.20": {"assessment": "change context needs verification", "source": "synthetic change ledger CHG-21"},
+  "203.0.113.70": {"assessment": "unconfirmed endpoint anomaly", "source": "synthetic endpoint fixture"},
+  "203.0.113.80": {"assessment": "shared synthetic phishing indicators", "source": "campaign fixture A-01 to A-03"}
+}
