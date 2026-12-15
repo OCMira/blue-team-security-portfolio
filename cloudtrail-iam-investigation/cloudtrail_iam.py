@@ -187,8 +187,8 @@ def timeline(events: list[dict], findings: list[dict]) -> list[dict]:
 
 
 def render_case(events: list[dict], findings: list[dict]) -> str:
-    lines = ["# CloudTrail IAM investigation", "", f"Events reviewed: {len(events)}  ",
-             f"Findings: {len(findings)}", "", "## Findings", ""]
+    lines = ["# CloudTrail IAM investigation", "", f"- Events reviewed: {len(events)}",
+             f"- Findings: {len(findings)}", "", "## Findings", ""]
     for finding in findings:
         lines += [f"### {finding['rule']} — {finding['severity']}", "",
                   f"- Event ID: `{finding['event_id']}`",

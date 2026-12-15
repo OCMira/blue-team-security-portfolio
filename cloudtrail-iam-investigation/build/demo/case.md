@@ -1,7 +1,7 @@
 # CloudTrail IAM investigation
 
-Events reviewed: 8  
-Findings: 5
+- Events reviewed: 8
+- Findings: 5
 
 ## Findings
 
