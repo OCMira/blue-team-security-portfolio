@@ -24,3 +24,6 @@ jobs:
       - name: Test CaseWeaver capstone
         working-directory: caseweaver-incident-capstone
         run: python -m unittest discover -s tests -v
+      - name: Test endpoint investigation
+        working-directory: endpoint-investigation-lab
+        run: python -m unittest discover -s tests -v
