@@ -2,7 +2,7 @@
 
 This lab builds a **harmless, synthetic 30-packet PCAP** and analyzes it offline with real `tshark` and Suricata tools. The review sequence has DNS resolution, an HTTP text fetch, an HTTP POST with the literal body `demo=synthetic`, and a TLS ClientHello SNI for the same `.test` domain. A second client performs a benign DNS, HTTP health check, and TLS sequence. No socket is opened by the generator.
 
-A [second stage](public_capture/README.md) investigates a licensed public attack-simulation PCAPNG from OTRF with tshark. It preserves source hashes and packet-frame evidence, and documents a capture-length anomaly that would distort traffic-volume analysis.
+A [second stage](public_capture/README.md) investigates a licensed public attack-simulation PCAPNG from OTRF with tshark and correlates it with the companion captured Windows logs. It preserves source hashes and frame/event references, and documents capture-length, timestamp, and packet-comment attribution problems.
 
 See the [analyst case report](build/case_report.md), [packet evidence CSV](build/packet_evidence.csv), [four Suricata alert summaries](build/suricata_alerts.json), [validation JSON](build/validation.json), and [PCAP](samples/synthetic_network.pcap). The report identifies each observation by frame number and states what cannot be concluded from this capture.
 
@@ -32,6 +32,6 @@ The [local Suricata rules](rules/local.rules) match the fixture's exact domain, 
 
 ## Scope
 
-All IP addresses are documentation ranges (`192.0.2.0/24` and `203.0.113.0/24`), and both domains end in `.test`. The HTTP text is non-executable. A TLS ClientHello reveals SNI but no encrypted application content. The packet sequence is not a real intrusion, real exfiltration, or a live capture. A future authorized THM/HTB or public network lab should add real capture provenance and tool exports before making a claim about hands-on investigation of external traffic.
+The synthetic fixture uses documentation IP ranges (`192.0.2.0/24` and `203.0.113.0/24`) and `.test` domains. Its HTTP text is non-executable. A TLS ClientHello reveals SNI but no encrypted application content. The synthetic packet sequence is not a real intrusion, real exfiltration, or a live capture. The separate OTRF stage is captured lab telemetry, not production traffic or a THM/HTB completion.
 
 **Interview summary:** “I generated a safe PCAP, verified the frames with tshark, wrote Suricata rules, and correlated DNS, HTTP, and TLS metadata into a case timeline. I tested a benign control and documented that the PCAP cannot prove malware or exfiltration.”

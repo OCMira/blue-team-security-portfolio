@@ -1,0 +1,31 @@
+{
+  "host_source_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/3b56ac68dc92608f79598439ef6dee60e77b53ef/datasets/atomic/windows/credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip",
+  "host_archive_sha256": "89bf86818a94eb093c8cc22482ea768b2595a807e86f8d557a44ce4c71bbe8c1",
+  "host_json_sha256": "3133461c34c154c854fde13b440c83b0b457955d13c58c828a137bc2499f733f",
+  "host_record_count": 13969,
+  "packet_request_count": 24,
+  "packet_streams": [
+    "0"
+  ],
+  "packet_tuple_consistent": true,
+  "wfp_tuple_matches_packet": true,
+  "sysmon_tuple_matches_packet": true,
+  "process_guid_matches_file_and_network": true,
+  "process_id": "6448",
+  "process_guid": "{fe86be69-80bd-64b8-d804-000000001000}",
+  "pcap_first_http_frame": 8,
+  "wfp_source_line": 123,
+  "inferred_export_to_packet_offset_hours": 19,
+  "wfp_packet_anchor_error_seconds": 0.001757,
+  "sysmon_process_file_utc_offsets_seconds": [
+    68399.971,
+    68399.973
+  ],
+  "sysmon_network_utc_time_disagrees": true,
+  "conflicting_packet_pid_comment_frames": [
+    28,
+    832
+  ],
+  "file_created": true,
+  "ninjacopy_command_logged": true
+}

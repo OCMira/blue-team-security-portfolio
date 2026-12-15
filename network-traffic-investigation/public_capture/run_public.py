@@ -100,7 +100,7 @@ def main() -> None:
     parser.add_argument("--archive", type=Path, help="already-downloaded source ZIP; otherwise fetch from OTRF")
     args = parser.parse_args()
     pcap = read_capture(args.archive)
-    request_columns = ["frame.number", "frame.time_relative", "ip.src", "ip.dst", "tcp.dstport", "http.request.method", "http.request.uri", "frame.comment"]
+    request_columns = ["frame.number", "frame.time_epoch", "frame.time_relative", "ip.src", "tcp.srcport", "ip.dst", "tcp.dstport", "tcp.stream", "http.request.method", "http.request.uri", "frame.comment"]
     response_columns = ["frame.number", "frame.time_relative", "ip.src", "ip.dst", "http.response.code", "http.content_length"]
     anomaly_columns = ["frame.number", "frame.len", "frame.cap_len", "_ws.col.Protocol"]
     with tempfile.TemporaryDirectory() as directory:

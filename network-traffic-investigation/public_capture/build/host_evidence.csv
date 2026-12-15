@@ -1,0 +1,6 @@
+kind,source_line,channel,event_id,exported_timestamp,utc_time,process_id,process_guid,image,source_ip,source_port,destination_ip,destination_port,target_filename,source_path_named
+process_start,1478,Microsoft-Windows-Sysmon/Operational,1,2023-07-19T05:33:01.677Z,2023-07-20 00:33:01.648,6448,{fe86be69-80bd-64b8-d804-000000001000},C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,,,,,,False
+wfp_connection,123,Security,5156,2023-07-19T05:33:05.144Z,,6448,,\device\harddiskvolume2\windows\system32\windowspowershell\v1.0\powershell.exe,192.168.1.4,59559,192.168.56.40,8888,,False
+sysmon_connection,2881,Microsoft-Windows-Sysmon/Operational,3,2023-07-19T05:33:07.350Z,2023-07-18 14:52:04.328,6448,{fe86be69-80bd-64b8-d804-000000001000},C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,192.168.1.4,59559,192.168.56.40,8888,,False
+file_create,9153,Microsoft-Windows-Sysmon/Operational,11,2023-07-19T05:34:20.831Z,2023-07-20 00:34:20.804,6448,{fe86be69-80bd-64b8-d804-000000001000},C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,,,,,C:\Windows\Temp\ntds-copy.dit,False
+powershell_command,12210,Windows PowerShell,800,2023-07-19T05:34:21.861Z,,,,,,,,,,True

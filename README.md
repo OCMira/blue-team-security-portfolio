@@ -1,6 +1,6 @@
 # Blue Team Security Portfolio
 
-Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. Twenty projects use synthetic fixtures, and one investigates a public captured attack-simulation dataset. Their code, tests, and investigation outputs can be reviewed. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
+Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. Twenty projects use synthetic fixtures, and two projects also investigate public captured attack-simulation datasets. Their code, tests, and investigation outputs can be reviewed. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
 
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | [CaseWeaver Incident Capstone](caseweaver-incident-capstone/README.md) | Do email, endpoint, and cloud events form an escalation lead? | Two evidence-linked review cases, benign control, response playbook, and tests |
 | [KQL Detection Lab](sentinel-kql-detection-lab/README.md) | Which identity, Windows, and Entra audit events merit review? | Ten KQL queries executed against the public Log Analytics demo engine with synthetic data, exported results, and an analyst case |
 | [Endpoint Investigation Lab](endpoint-investigation-lab/README.md) | How do process trees, outbound connections, and persistence events form review leads? | Three synthetic attack paths, three benign controls, evidence-linked case report, and tests |
-| [Network Traffic Investigation](network-traffic-investigation/README.md) | What do synthetic and public packet captures actually show? | Synthetic DNS/HTTP/TLS case with Suricata controls, plus OTRF public PCAPNG review and capture-quality finding |
+| [Network Traffic Investigation](network-traffic-investigation/README.md) | What do synthetic packets and a captured host/network pair show? | Synthetic DNS/HTTP/TLS case with Suricata controls, plus OTRF packet-to-Windows event correlation and evidence-quality findings |
 | [Vulnerability Operations](vulnerability-operations-lab/README.md) | Which findings should owners fix first, and what proves closure? | Deduplicated scanner imports, risk-ranked owner queue, SLA dashboard, recheck decisions, and tests |
 | [Incident Response Desk Exercise](incident-response-tabletop/README.md) | How should a suspected phishing-to-cloud case be escalated and handled? | Two playbooks, scripted injects and decisions, evidence register, approval gate, situation report, and after-action review |
 | [Sigma Detection Pack](sigma-detection-pack/README.md) | Which Windows and AWS behaviors should generate review leads? | Ten pySigma-parsed rules, 20 labeled fixtures, regression tests, and false-positive notes |
