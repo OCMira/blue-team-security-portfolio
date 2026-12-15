@@ -1,6 +1,6 @@
 # Blue Team Security Portfolio
 
-Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The fourteen projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
+Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The fifteen projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
 
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
@@ -18,6 +18,7 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | [Threat-Hunting Notebook](threat-hunting-notebook/README.md) | What do explicit cloud, endpoint, identity, and DNS hypotheses find? | Four executed SQL hunts, source hashes, three review leads, a negative hunt, and regression tests |
 | [SOC Alert Quality](soc-alert-quality/README.md) | How do labeled challenge cases change detection precision and recall? | Confusion matrix, false-positive and missed-case analysis, illustrative triage timing, and HTML dashboard |
 | [Phishing Campaign Cluster](phishing-campaign-cluster/README.md) | Which messages share independent indicators? | Two evidence-linked synthetic review groups, three controls, timeline, and case report |
+| [Portfolio Regression Harness](portfolio-regression-harness/README.md) | Do saved cases still link to their source events and expected fixture outcomes? | Six cross-project checks, mutation tests, drift baseline, and CI report |
 
 ## Run the projects
 
@@ -80,6 +81,10 @@ soc-alert-quality/
 phishing-campaign-cluster/
   python -m unittest discover -s tests -v
   python cluster.py
+
+portfolio-regression-harness/
+  python -m unittest discover -s tests -v
+  python regression.py
 ```
 
 The folders include pre-generated demo reports so a reviewer can inspect the results without running code. For SignalDesk, see the [analyst case study](signaldesk-soc-lab/docs/analyst-case-study.md) and [HTML dashboard](signaldesk-soc-lab/examples/demo/dashboard.html). The KQL lab has [exported validation results](sentinel-kql-detection-lab/build/demo_validation.json). For the other projects, see the `build/demo` folders.

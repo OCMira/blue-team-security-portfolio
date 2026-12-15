@@ -1,0 +1,8 @@
+{
+  "CloudTrail IAM": {"events": 8, "findings": 5},
+  "CloudTrail expansion": {"events": 9, "findings": 6},
+  "Entra identity": {"events": 18, "cases": 1, "spray_leads": 1},
+  "Sigma pack": {"fixtures": 20, "rules": 10},
+  "SOC alert quality": {"events": 25, "TP": 10, "FP": 2, "FN": 2, "TN": 11},
+  "Phishing campaign cluster": {"messages": 8, "clusters": 2, "unclustered": 3}
+}

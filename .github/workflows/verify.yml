@@ -55,3 +55,8 @@ jobs:
       - name: Test phishing campaign cluster
         working-directory: phishing-campaign-cluster
         run: python -m unittest discover -s tests -v
+      - name: Test cross-project regression harness
+        working-directory: portfolio-regression-harness
+        run: |
+          python -m unittest discover -s tests -v
+          python regression.py

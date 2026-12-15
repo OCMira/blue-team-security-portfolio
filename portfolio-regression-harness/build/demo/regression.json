@@ -1,0 +1,65 @@
+{
+  "scope": "Cross-project checks on synthetic fixture artifacts only",
+  "passed": true,
+  "checks": [
+    {
+      "name": "CloudTrail IAM",
+      "passed": true,
+      "errors": [],
+      "observed": {
+        "events": 8,
+        "findings": 5
+      }
+    },
+    {
+      "name": "CloudTrail expansion",
+      "passed": true,
+      "errors": [],
+      "observed": {
+        "events": 9,
+        "findings": 6
+      }
+    },
+    {
+      "name": "Entra identity",
+      "passed": true,
+      "errors": [],
+      "observed": {
+        "events": 18,
+        "cases": 1,
+        "spray_leads": 1
+      }
+    },
+    {
+      "name": "Sigma pack",
+      "passed": true,
+      "errors": [],
+      "observed": {
+        "fixtures": 20,
+        "rules": 10
+      }
+    },
+    {
+      "name": "SOC alert quality",
+      "passed": true,
+      "errors": [],
+      "observed": {
+        "events": 25,
+        "TP": 10,
+        "FP": 2,
+        "FN": 2,
+        "TN": 11
+      }
+    },
+    {
+      "name": "Phishing campaign cluster",
+      "passed": true,
+      "errors": [],
+      "observed": {
+        "messages": 8,
+        "clusters": 2,
+        "unclustered": 3
+      }
+    }
+  ]
+}
