@@ -1,0 +1,88 @@
+{
+  "scope": "Synthetic message metadata; clusters are triage leads only",
+  "messages_reviewed": 8,
+  "clusters": [
+    {
+      "cluster_id": "CL-01",
+      "message_ids": [
+        "A-01",
+        "A-02",
+        "A-03"
+      ],
+      "first_utc": "2026-12-15T02:00:00+00:00",
+      "last_utc": "2026-12-15T02:10:00+00:00",
+      "edges": [
+        {
+          "left": "A-01",
+          "right": "A-02",
+          "shared": {
+            "reply_to_domain": [
+              "payable-review.example"
+            ],
+            "url_host": [
+              "secure-payable.example"
+            ],
+            "attachment_sha256": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+          }
+        },
+        {
+          "left": "A-01",
+          "right": "A-03",
+          "shared": {
+            "reply_to_domain": [
+              "payable-review.example"
+            ],
+            "url_host": [
+              "secure-payable.example"
+            ]
+          }
+        },
+        {
+          "left": "A-02",
+          "right": "A-03",
+          "shared": {
+            "reply_to_domain": [
+              "payable-review.example"
+            ],
+            "url_host": [
+              "secure-payable.example"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "cluster_id": "CL-02",
+      "message_ids": [
+        "B-01",
+        "B-02"
+      ],
+      "first_utc": "2026-12-15T03:00:00+00:00",
+      "last_utc": "2026-12-15T03:07:00+00:00",
+      "edges": [
+        {
+          "left": "B-01",
+          "right": "B-02",
+          "shared": {
+            "reply_to_domain": [
+              "staff-benefits.example"
+            ],
+            "url_host": [
+              "signin-benefits.example"
+            ],
+            "attachment_sha256": [
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "unclustered_ids": [
+    "N-01",
+    "N-02",
+    "N-03"
+  ]
+}

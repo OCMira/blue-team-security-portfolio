@@ -52,3 +52,6 @@ jobs:
       - name: Test SOC alert quality
         working-directory: soc-alert-quality
         run: python -m unittest discover -s tests -v
+      - name: Test phishing campaign cluster
+        working-directory: phishing-campaign-cluster
+        run: python -m unittest discover -s tests -v
