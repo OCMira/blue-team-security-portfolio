@@ -1,0 +1,23 @@
+name: Verify portfolio projects
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test SignalDesk
+        working-directory: signaldesk-soc-lab
+        run: python -m unittest discover -s tests -v
+      - name: Test MailShield
+        working-directory: mailshield-phishing-triage
+        run: python -m unittest discover -s tests -v
+      - name: Test CloudTrail IAM
+        working-directory: cloudtrail-iam-investigation
+        run: python -m unittest discover -s tests -v

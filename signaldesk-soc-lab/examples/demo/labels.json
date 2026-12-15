@@ -1,0 +1,27 @@
+[
+  {
+    "rule_id": "SD-001",
+    "anchor_event_id": "S05",
+    "scenario": "Password spraying"
+  },
+  {
+    "rule_id": "SD-002",
+    "anchor_event_id": "B05",
+    "scenario": "Failures followed by successful login"
+  },
+  {
+    "rule_id": "SD-003",
+    "anchor_event_id": "P01",
+    "scenario": "Encoded PowerShell"
+  },
+  {
+    "rule_id": "SD-004",
+    "anchor_event_id": "G01",
+    "scenario": "Privileged group change"
+  },
+  {
+    "rule_id": "SD-005",
+    "anchor_event_id": "L01",
+    "scenario": "Event log clearing"
+  }
+]

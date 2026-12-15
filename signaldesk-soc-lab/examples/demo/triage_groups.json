@@ -1,0 +1,52 @@
+[
+  {
+    "group_id": "TG-001",
+    "status": "requires analyst validation",
+    "priority": "high",
+    "rule_ids": [
+      "SD-001"
+    ],
+    "alert_count": 1,
+    "first_seen": "2026-12-01T09:25:00Z",
+    "last_seen": "2026-12-01T09:25:00Z",
+    "shared_users": [],
+    "shared_hosts": [],
+    "reason": "Single alert requires individual triage."
+  },
+  {
+    "group_id": "TG-002",
+    "status": "requires analyst validation",
+    "priority": "high",
+    "rule_ids": [
+      "SD-002",
+      "SD-003"
+    ],
+    "alert_count": 2,
+    "first_seen": "2026-12-01T09:45:00Z",
+    "last_seen": "2026-12-01T10:00:00Z",
+    "shared_users": [
+      "rpatel"
+    ],
+    "shared_hosts": [],
+    "reason": "Alerts were linked by shared accounts or hosts within the time window; this does not prove a common cause."
+  },
+  {
+    "group_id": "TG-003",
+    "status": "requires analyst validation",
+    "priority": "high",
+    "rule_ids": [
+      "SD-004",
+      "SD-005"
+    ],
+    "alert_count": 2,
+    "first_seen": "2026-12-01T10:15:00Z",
+    "last_seen": "2026-12-01T10:30:00Z",
+    "shared_users": [
+      "svc-temp"
+    ],
+    "shared_hosts": [
+      "dc-01"
+    ],
+    "reason": "Alerts were linked by shared accounts or hosts within the time window; this does not prove a common cause."
+  }
+]

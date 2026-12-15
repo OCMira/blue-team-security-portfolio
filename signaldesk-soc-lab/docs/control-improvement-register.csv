@@ -1,0 +1,6 @@
+ID,Risk,Observed lab evidence,Proposed control,Priority,NIST CSF 2.0 function,Verification
+R-01,Credential attack across multiple accounts,SD-001 S01-S05,Monitor cross-account failures and require MFA for exposed access,High,Detect,Run labeled spray and check account list in alert
+R-02,Account access after repeated failures,SD-002 B01-B05,Correlate failures and successes and validate sign-in with account owner,High,Respond,Review generated case and document disposition
+R-03,Unapproved privileged membership,SD-004 G01,Require approved changes and alert on privileged group modifications,High,Protect,Run benign approved actor control and unapproved actor test
+R-04,Loss of local audit history,SD-005 L01,Forward Security events to a separate central store and alert on clears,High,Detect,Confirm event 1102 arrives before local history is removed
+R-05,Limited process context,SD-003 P01,Enable process command-line collection and retain parent process identifiers,Medium,Identify,Confirm exported event 4688 includes command line

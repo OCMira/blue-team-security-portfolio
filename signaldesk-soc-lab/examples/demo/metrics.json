@@ -1,0 +1,10 @@
+{
+  "labeled_scenarios": 5,
+  "alerts": 5,
+  "true_positive": 5,
+  "false_positive": 0,
+  "false_negative": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "evaluation_scope": "Deterministic synthetic fixture only; these metrics do not estimate production performance."
+}

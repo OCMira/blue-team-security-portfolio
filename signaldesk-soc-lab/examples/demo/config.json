@@ -1,0 +1,15 @@
+{
+  "correlation_window_minutes": 10,
+  "spray_min_users": 5,
+  "failure_min_count": 4,
+  "trusted_ips": [
+    "198.51.100.5"
+  ],
+  "approved_privilege_actors": [
+    "change-admin"
+  ],
+  "privileged_groups": [
+    "Domain Admins",
+    "Administrators"
+  ]
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignalDesk SOC Lab</title><style>
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0b1220; color: #ecf2ff; }
+body { max-width: 1100px; padding: 40px 22px; margin: auto; line-height: 1.55; }
+h1 { font-size: clamp(2.2rem, 5vw, 4rem); margin: 0 0 10px; }
+.lead { color: #b5c4dd; max-width: 780px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 30px 0; }
+.stats div, .card { background: #15233a; border: 1px solid #2d4263; border-radius: 16px; padding: 20px; }
+.stats strong { display: block; font-size: 2rem; color: #72dfc2; }
+.stats span, .meta { color: #b5c4dd; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+.eyebrow { color: #72dfc2; font-size: .78rem; font-weight: 700; letter-spacing: .11em; }
+h2 { margin: 10px 0; font-size: 1.25rem; }
+a { color: #90c4ff; } .meta { margin: 14px 0; font-size: .85rem; }
+footer { margin-top: 36px; color: #b5c4dd; font-size: .86rem; }
+</style></head><body>
+<header><div class="eyebrow">SECURITY OPERATIONS PORTFOLIO</div><h1>SignalDesk SOC Lab</h1>
+<p class="lead">A reproducible detection and incident triage exercise using synthetic Windows and Linux telemetry. Every alert links to its supporting events and a proposed analyst response.</p></header>
+<div class="stats"><div><strong>5</strong><span>alerts</span></div><div><strong>5</strong><span>matched labels</span></div><div><strong>0</strong><span>false positives</span></div><div><strong>0</strong><span>missed labels</span></div></div><h2>Investigation queue</h2><section class="grid"><article class="card"><div class="eyebrow">TG-001 · HIGH</div><h2>SD-001</h2><p>Single alert requires individual triage.</p><div class="meta">2026-12-01T09:25:00Z to 2026-12-01T09:25:00Z</div></article><article class="card"><div class="eyebrow">TG-002 · HIGH</div><h2>SD-002, SD-003</h2><p>Alerts were linked by shared accounts or hosts within the time window; this does not prove a common cause.</p><div class="meta">2026-12-01T09:45:00Z to 2026-12-01T10:00:00Z</div></article><article class="card"><div class="eyebrow">TG-003 · HIGH</div><h2>SD-004, SD-005</h2><p>Alerts were linked by shared accounts or hosts within the time window; this does not prove a common cause.</p><div class="meta">2026-12-01T10:15:00Z to 2026-12-01T10:30:00Z</div></article></section>
+<h2>Detection alerts</h2><main class="grid"><article class="card"><div class="eyebrow">SD-001 · HIGH</div><h2>Possible password spraying</h2><p>5 accounts had failed sign-ins from 203.0.113.10 within 10 minutes.</p><div class="meta">2026-12-01T09:25:00Z · idp-01 · T1110.003</div><a href="cases/SD-001.md">Read evidence and response →</a></article><article class="card"><div class="eyebrow">SD-002 · HIGH</div><h2>Repeated failures followed by success</h2><p>Account rpatel signed in from 203.0.113.20 after 4 failed attempts.</p><div class="meta">2026-12-01T09:45:00Z · web-01 · T1078</div><a href="cases/SD-002.md">Read evidence and response →</a></article><article class="card"><div class="eyebrow">SD-003 · MEDIUM</div><h2>Encoded PowerShell command</h2><p>A PowerShell process was launched with an encoded command argument.</p><div class="meta">2026-12-01T10:00:00Z · ws-02 · T1059.001</div><a href="cases/SD-003.md">Read evidence and response →</a></article><article class="card"><div class="eyebrow">SD-004 · HIGH</div><h2>Privileged group membership change</h2><p>Actor svc-temp added svc-temp to privileged group Domain Admins.</p><div class="meta">2026-12-01T10:15:00Z · dc-01 · T1098.007</div><a href="cases/SD-004.md">Read evidence and response →</a></article><article class="card"><div class="eyebrow">SD-005 · HIGH</div><h2>Windows event log cleared</h2><p>Event log Security was cleared on dc-01.</p><div class="meta">2026-12-01T10:30:00Z · dc-01 · T1685.005</div><a href="cases/SD-005.md">Read evidence and response →</a></article></main>
+<footer>Evaluation figures describe the included labeled fixture only. Human validation is required before any real-world containment action.</footer>
+</body></html>

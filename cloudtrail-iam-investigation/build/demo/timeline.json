@@ -1,0 +1,58 @@
+[
+  {
+    "time_utc": "2026-12-15T00:00:00+00:00",
+    "event_id": "CT-001",
+    "actor": "arn:aws:iam::111122223333:root",
+    "event_name": "ConsoleLogin",
+    "flagged": true
+  },
+  {
+    "time_utc": "2026-12-15T00:03:00+00:00",
+    "event_id": "CT-002",
+    "actor": "arn:aws:iam::111122223333:root",
+    "event_name": "CreateAccessKey",
+    "flagged": true
+  },
+  {
+    "time_utc": "2026-12-15T00:05:00+00:00",
+    "event_id": "CT-003",
+    "actor": "arn:aws:iam::111122223333:root",
+    "event_name": "AttachUserPolicy",
+    "flagged": true
+  },
+  {
+    "time_utc": "2026-12-15T00:07:00+00:00",
+    "event_id": "CT-004",
+    "actor": "arn:aws:iam::111122223333:user/lab-admin",
+    "event_name": "AuthorizeSecurityGroupIngress",
+    "flagged": true
+  },
+  {
+    "time_utc": "2026-12-15T00:09:00+00:00",
+    "event_id": "CT-005",
+    "actor": "arn:aws:iam::111122223333:user/lab-admin",
+    "event_name": "StopLogging",
+    "flagged": true
+  },
+  {
+    "time_utc": "2026-12-15T00:12:00+00:00",
+    "event_id": "CT-006",
+    "actor": "arn:aws:iam::111122223333:root",
+    "event_name": "ConsoleLogin",
+    "flagged": false
+  },
+  {
+    "time_utc": "2026-12-15T00:13:00+00:00",
+    "event_id": "CT-007",
+    "actor": "arn:aws:iam::111122223333:user/network-operator",
+    "event_name": "AuthorizeSecurityGroupIngress",
+    "flagged": false
+  },
+  {
+    "time_utc": "2026-12-15T00:14:00+00:00",
+    "event_id": "CT-008",
+    "actor": "arn:aws:iam::111122223333:user/iam-operator",
+    "event_name": "AttachUserPolicy",
+    "flagged": false
+  }
+]

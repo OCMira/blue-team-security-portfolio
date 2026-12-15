@@ -1,0 +1,90 @@
+[
+  {
+    "rule_id": "SD-001",
+    "title": "Possible password spraying",
+    "severity": "high",
+    "technique": "T1110.003",
+    "anchor_event_id": "S05",
+    "event_ids": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05"
+    ],
+    "timestamp": "2026-12-01T09:25:00Z",
+    "summary": "5 accounts had failed sign-ins from 203.0.113.10 within 10 minutes.",
+    "recommendation": "Validate the source and affected accounts; review subsequent successes and apply account or network controls as appropriate.",
+    "host": "idp-01",
+    "user": "erin",
+    "src_ip": "203.0.113.10"
+  },
+  {
+    "rule_id": "SD-002",
+    "title": "Repeated failures followed by success",
+    "severity": "high",
+    "technique": "T1078",
+    "anchor_event_id": "B05",
+    "event_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05"
+    ],
+    "timestamp": "2026-12-01T09:45:00Z",
+    "summary": "Account rpatel signed in from 203.0.113.20 after 4 failed attempts.",
+    "recommendation": "Verify the sign-in with the account owner, inspect activity after login, and revoke sessions if unauthorized.",
+    "host": "web-01",
+    "user": "rpatel",
+    "src_ip": "203.0.113.20"
+  },
+  {
+    "rule_id": "SD-003",
+    "title": "Encoded PowerShell command",
+    "severity": "medium",
+    "technique": "T1059.001",
+    "anchor_event_id": "P01",
+    "event_ids": [
+      "P01"
+    ],
+    "timestamp": "2026-12-01T10:00:00Z",
+    "summary": "A PowerShell process was launched with an encoded command argument.",
+    "recommendation": "Review the decoded command and parent process; establish whether this was authorized administration.",
+    "host": "ws-02",
+    "user": "rpatel",
+    "src_ip": ""
+  },
+  {
+    "rule_id": "SD-004",
+    "title": "Privileged group membership change",
+    "severity": "high",
+    "technique": "T1098.007",
+    "anchor_event_id": "G01",
+    "event_ids": [
+      "G01"
+    ],
+    "timestamp": "2026-12-01T10:15:00Z",
+    "summary": "Actor svc-temp added svc-temp to privileged group Domain Admins.",
+    "recommendation": "Confirm the change ticket and actor identity; remove unauthorized membership and review related account activity.",
+    "host": "dc-01",
+    "user": "svc-temp",
+    "src_ip": ""
+  },
+  {
+    "rule_id": "SD-005",
+    "title": "Windows event log cleared",
+    "severity": "high",
+    "technique": "T1685.005",
+    "anchor_event_id": "L01",
+    "event_ids": [
+      "L01"
+    ],
+    "timestamp": "2026-12-01T10:30:00Z",
+    "summary": "Event log Security was cleared on dc-01.",
+    "recommendation": "Preserve central logs, verify administrator activity, and assess whether visibility was impaired.",
+    "host": "dc-01",
+    "user": "svc-temp",
+    "src_ip": ""
+  }
+]

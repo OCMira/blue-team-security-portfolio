@@ -1,0 +1,52 @@
+[
+  {
+    "rule": "ROOT_LOGIN_NO_MFA",
+    "severity": "critical",
+    "event_id": "CT-001",
+    "time_utc": "2026-12-15T00:00:00+00:00",
+    "actor": "arn:aws:iam::111122223333:root",
+    "source_ip": "198.51.100.14",
+    "evidence": "Successful root console login with MFAUsed=No",
+    "analyst_action": "Confirm account owner, source IP, session activity, and MFA configuration"
+  },
+  {
+    "rule": "ACCESS_KEY_CREATED",
+    "severity": "medium",
+    "event_id": "CT-002",
+    "time_utc": "2026-12-15T00:03:00+00:00",
+    "actor": "arn:aws:iam::111122223333:root",
+    "source_ip": "198.51.100.14",
+    "evidence": "CreateAccessKey for lab-admin",
+    "analyst_action": "Confirm change ticket and key owner; check subsequent key use"
+  },
+  {
+    "rule": "ADMIN_POLICY_ATTACHED",
+    "severity": "high",
+    "event_id": "CT-003",
+    "time_utc": "2026-12-15T00:05:00+00:00",
+    "actor": "arn:aws:iam::111122223333:root",
+    "source_ip": "198.51.100.14",
+    "evidence": "AttachUserPolicy attached AdministratorAccess to lab-admin",
+    "analyst_action": "Confirm authorization, affected principal, and subsequent API activity"
+  },
+  {
+    "rule": "PUBLIC_ADMIN_PORT",
+    "severity": "high",
+    "event_id": "CT-004",
+    "time_utc": "2026-12-15T00:07:00+00:00",
+    "actor": "arn:aws:iam::111122223333:user/lab-admin",
+    "source_ip": "198.51.100.14",
+    "evidence": "SSH TCP/22 open to 0.0.0.0/0",
+    "analyst_action": "Verify intended source range and close exposure through approved change process"
+  },
+  {
+    "rule": "CLOUDTRAIL_STOP_LOGGING",
+    "severity": "critical",
+    "event_id": "CT-005",
+    "time_utc": "2026-12-15T00:09:00+00:00",
+    "actor": "arn:aws:iam::111122223333:user/lab-admin",
+    "source_ip": "198.51.100.14",
+    "evidence": "StopLogging requested for trail lab-trail",
+    "analyst_action": "Verify trail status, change approval, log coverage, and alternate telemetry"
+  }
+]

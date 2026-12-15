@@ -1,0 +1,9 @@
+From: "Training Desk" <updates@training.example.test>
+To: analyst@example.test
+Subject: Course schedule update
+Date: Tue, 15 Dec 2026 09:30:00 +1100
+Message-ID: <sample-002@example.test>
+Authentication-Results: mailgw.example.test; spf=pass; dkim=pass; dmarc=pass
+Content-Type: text/plain; charset="utf-8"
+
+The course room has changed. Please see the internal calendar.

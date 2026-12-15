@@ -1,0 +1,23 @@
+{"event_type": "auth_success", "host": "ws-01", "id": "N01", "source": "windows_security", "src_ip": "10.0.0.12", "timestamp": "2026-12-01T09:00:00Z", "user": "alex"}
+{"event_type": "auth_failure", "host": "web-01", "id": "N02", "source": "linux_auth", "src_ip": "198.51.100.33", "timestamp": "2026-12-01T09:01:00Z", "user": "dev"}
+{"command_line": "powershell.exe Get-Process", "event_type": "process_start", "host": "ws-01", "id": "N03", "process": "powershell.exe", "source": "windows_security", "timestamp": "2026-12-01T09:02:00Z", "user": "alex"}
+{"actor": "change-admin", "event_type": "group_membership_added", "host": "dc-01", "id": "N04", "source": "windows_security", "target_group": "Domain Admins", "timestamp": "2026-12-01T09:03:00Z", "user": "backup-svc"}
+{"event_type": "auth_failure", "host": "idp-01", "id": "C01", "source": "windows_security", "src_ip": "198.51.100.5", "timestamp": "2026-12-01T09:06:00Z", "user": "alex"}
+{"event_type": "auth_failure", "host": "idp-01", "id": "C02", "source": "windows_security", "src_ip": "198.51.100.5", "timestamp": "2026-12-01T09:07:00Z", "user": "blair"}
+{"event_type": "auth_failure", "host": "idp-01", "id": "C03", "source": "windows_security", "src_ip": "198.51.100.5", "timestamp": "2026-12-01T09:08:00Z", "user": "casey"}
+{"event_type": "auth_failure", "host": "idp-01", "id": "C04", "source": "windows_security", "src_ip": "198.51.100.5", "timestamp": "2026-12-01T09:09:00Z", "user": "drew"}
+{"event_type": "auth_failure", "host": "idp-01", "id": "C05", "source": "windows_security", "src_ip": "198.51.100.5", "timestamp": "2026-12-01T09:10:00Z", "user": "erin"}
+{"event_type": "auth_failure", "host": "idp-01", "id": "S01", "source": "windows_security", "src_ip": "203.0.113.10", "timestamp": "2026-12-01T09:21:00Z", "user": "alex"}
+{"event_type": "auth_failure", "host": "idp-01", "id": "S02", "source": "windows_security", "src_ip": "203.0.113.10", "timestamp": "2026-12-01T09:22:00Z", "user": "blair"}
+{"event_type": "auth_failure", "host": "idp-01", "id": "S03", "source": "windows_security", "src_ip": "203.0.113.10", "timestamp": "2026-12-01T09:23:00Z", "user": "casey"}
+{"event_type": "auth_failure", "host": "idp-01", "id": "S04", "source": "windows_security", "src_ip": "203.0.113.10", "timestamp": "2026-12-01T09:24:00Z", "user": "drew"}
+{"event_type": "auth_failure", "host": "idp-01", "id": "S05", "source": "windows_security", "src_ip": "203.0.113.10", "timestamp": "2026-12-01T09:25:00Z", "user": "erin"}
+{"event_type": "auth_failure", "host": "web-01", "id": "B01", "source": "linux_auth", "src_ip": "203.0.113.20", "timestamp": "2026-12-01T09:41:00Z", "user": "rpatel"}
+{"event_type": "auth_failure", "host": "web-01", "id": "B02", "source": "linux_auth", "src_ip": "203.0.113.20", "timestamp": "2026-12-01T09:42:00Z", "user": "rpatel"}
+{"event_type": "auth_failure", "host": "web-01", "id": "B03", "source": "linux_auth", "src_ip": "203.0.113.20", "timestamp": "2026-12-01T09:43:00Z", "user": "rpatel"}
+{"event_type": "auth_failure", "host": "web-01", "id": "B04", "source": "linux_auth", "src_ip": "203.0.113.20", "timestamp": "2026-12-01T09:44:00Z", "user": "rpatel"}
+{"event_type": "auth_success", "host": "web-01", "id": "B05", "source": "linux_auth", "src_ip": "203.0.113.20", "timestamp": "2026-12-01T09:45:00Z", "user": "rpatel"}
+{"command_line": "powershell.exe -NoProfile -EncodedCommand VwByAGkAdABlAC0ASABvAHMAdAAgAGwAYQBiAA==", "event_type": "process_start", "host": "ws-02", "id": "P01", "process": "powershell.exe", "source": "windows_security", "timestamp": "2026-12-01T10:00:00Z", "user": "rpatel"}
+{"actor": "svc-temp", "event_type": "group_membership_added", "host": "dc-01", "id": "G01", "source": "windows_security", "target_group": "Domain Admins", "timestamp": "2026-12-01T10:15:00Z", "user": "svc-temp"}
+{"event_type": "event_log_cleared", "host": "dc-01", "id": "L01", "log_name": "Security", "source": "windows_security", "timestamp": "2026-12-01T10:30:00Z", "user": "svc-temp"}
+{"event_type": "auth_success", "host": "web-01", "id": "N05", "source": "linux_auth", "src_ip": "10.0.0.18", "timestamp": "2026-12-01T10:32:00Z", "user": "dev"}

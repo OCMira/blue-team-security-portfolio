@@ -1,0 +1,11 @@
+[project]
+name = "signaldesk-soc-lab"
+version = "1.0.0"
+description = "Reproducible security operations and incident response portfolio lab"
+requires-python = ">=3.10"
+
+[project.scripts]
+signaldesk = "signaldesk.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["signaldesk*"]
