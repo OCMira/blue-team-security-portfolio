@@ -1,12 +1,13 @@
 # Blue Team Security Portfolio
 
-Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The three projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
+Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The four projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
 
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
 | [SignalDesk SOC Lab](signaldesk-soc-lab/README.md) | Which Windows and Linux events warrant investigation? | Five ATT&CK-mapped alerts, evidence-linked cases, dashboard, and tests |
 | [MailShield Phishing Triage](mailshield-phishing-triage/README.md) | What indicators make an email suspicious? | Header and URL indicators, hashes, triage scores, and sample case notes |
 | [CloudTrail IAM Investigation](cloudtrail-iam-investigation/README.md) | Do cloud identity and logging changes form a concerning sequence? | Event timeline, five findings, and an investigation report |
+| [CaseWeaver Incident Capstone](caseweaver-incident-capstone/README.md) | Do email, endpoint, and cloud events form an escalation lead? | Two evidence-linked review cases, benign control, response playbook, and tests |
 
 ## Run the projects
 
@@ -24,6 +25,10 @@ mailshield-phishing-triage/
 cloudtrail-iam-investigation/
   python -m unittest discover -s tests -v
   python cloudtrail_iam.py samples/cloudtrail_synthetic.jsonl --output build/demo
+
+caseweaver-incident-capstone/
+  python -m unittest discover -s tests -v
+  python caseweaver.py samples/synthetic_events.jsonl --output build/demo
 ```
 
 The folders include pre-generated demo reports so a reviewer can inspect the results without running code. For SignalDesk, see the [analyst case study](signaldesk-soc-lab/docs/analyst-case-study.md) and [HTML dashboard](signaldesk-soc-lab/examples/demo/dashboard.html). For the other projects, see the `build/demo` folders.

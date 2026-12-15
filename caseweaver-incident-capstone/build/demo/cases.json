@@ -1,0 +1,111 @@
+[
+  {
+    "user": "alex@northstar.test",
+    "start_utc": "2026-12-01T09:00:00Z",
+    "end_utc": "2026-12-01T09:30:00Z",
+    "severity": "high",
+    "status": "analyst_review_required",
+    "confidence": "medium",
+    "stages": [
+      "email",
+      "endpoint",
+      "cloud"
+    ],
+    "domain_links": [
+      {
+        "mail_event_id": "M-001",
+        "network_event_id": "E-002",
+        "domain": "payroll-support.test"
+      }
+    ],
+    "evidence_ids": [
+      "M-001",
+      "E-001",
+      "E-002",
+      "C-001",
+      "C-002",
+      "C-003"
+    ],
+    "findings": [
+      {
+        "title": "Suspicious delivered email",
+        "evidence_ids": [
+          "M-001"
+        ]
+      },
+      {
+        "title": "Encoded PowerShell execution",
+        "evidence_ids": [
+          "E-001"
+        ]
+      },
+      {
+        "title": "Email URL host observed in endpoint network telemetry",
+        "evidence_ids": [
+          "E-002",
+          "M-001"
+        ]
+      },
+      {
+        "title": "Unapproved sensitive cloud actions for the same user",
+        "evidence_ids": [
+          "C-001",
+          "C-002",
+          "C-003"
+        ]
+      }
+    ],
+    "assessment": "Events share a user and time window; the data does not prove the email caused endpoint or cloud activity.",
+    "recommended_actions": [
+      "Preserve source records and verify timestamps and account ownership.",
+      "Confirm with the user and change owner whether the actions were authorized.",
+      "Review sessions, endpoint process ancestry, and cloud key use before containment decisions."
+    ],
+    "case_id": "CW-001"
+  },
+  {
+    "user": "sam@northstar.test",
+    "start_utc": "2026-12-01T10:00:00Z",
+    "end_utc": "2026-12-01T10:06:00Z",
+    "severity": "medium",
+    "status": "analyst_review_required",
+    "confidence": "low",
+    "stages": [
+      "email",
+      "endpoint"
+    ],
+    "domain_links": [
+      {
+        "mail_event_id": "M-101",
+        "network_event_id": "E-101",
+        "domain": "invoice-check.test"
+      }
+    ],
+    "evidence_ids": [
+      "M-101",
+      "E-101"
+    ],
+    "findings": [
+      {
+        "title": "Suspicious delivered email",
+        "evidence_ids": [
+          "M-101"
+        ]
+      },
+      {
+        "title": "Email URL host observed in endpoint network telemetry",
+        "evidence_ids": [
+          "E-101",
+          "M-101"
+        ]
+      }
+    ],
+    "assessment": "Events share a user and time window; the data does not prove the email caused endpoint or cloud activity.",
+    "recommended_actions": [
+      "Preserve source records and verify timestamps and account ownership.",
+      "Confirm with the user and change owner whether the actions were authorized.",
+      "Review sessions, endpoint process ancestry, and cloud key use before containment decisions."
+    ],
+    "case_id": "CW-002"
+  }
+]
