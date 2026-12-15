@@ -6,7 +6,7 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | --- | --- | --- |
 | [SignalDesk SOC Lab](signaldesk-soc-lab/README.md) | Which Windows and Linux events warrant investigation? | Five ATT&CK-mapped alerts, evidence-linked cases, dashboard, and tests |
 | [MailShield Phishing Triage](mailshield-phishing-triage/README.md) | What indicators make an email suspicious? | Header and URL indicators, hashes, triage scores, and sample case notes |
-| [CloudTrail IAM Investigation](cloudtrail-iam-investigation/README.md) | Do cloud identity and logging changes form a concerning sequence? | Event timeline, five findings, and an investigation report |
+| [CloudTrail IAM Investigation](cloudtrail-iam-investigation/README.md) | Do cloud identity, storage, KMS, and logging changes form review leads? | Two synthetic cases, 11 findings in total, benign controls, event timelines, and investigation reports |
 | [CaseWeaver Incident Capstone](caseweaver-incident-capstone/README.md) | Do email, endpoint, and cloud events form an escalation lead? | Two evidence-linked review cases, benign control, response playbook, and tests |
 | [KQL Detection Lab](sentinel-kql-detection-lab/README.md) | Which identity, Windows, and Entra audit events merit review? | Ten KQL queries executed against the public Log Analytics demo engine with synthetic data, exported results, and an analyst case |
 | [Endpoint Investigation Lab](endpoint-investigation-lab/README.md) | How do process trees, outbound connections, and persistence events form review leads? | Three synthetic attack paths, three benign controls, evidence-linked case report, and tests |

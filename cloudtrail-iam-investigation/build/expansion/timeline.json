@@ -1,0 +1,65 @@
+[
+  {
+    "time_utc": "2026-12-15T01:00:00+00:00",
+    "event_id": "EX-001",
+    "actor": "arn:aws:iam::111122223333:user/storage-admin",
+    "event_name": "PutPublicAccessBlock",
+    "flagged": true
+  },
+  {
+    "time_utc": "2026-12-15T01:02:00+00:00",
+    "event_id": "EX-002",
+    "actor": "arn:aws:iam::111122223333:user/storage-admin",
+    "event_name": "PutBucketPolicy",
+    "flagged": true
+  },
+  {
+    "time_utc": "2026-12-15T01:04:00+00:00",
+    "event_id": "EX-003",
+    "actor": "arn:aws:iam::111122223333:user/key-admin",
+    "event_name": "PutKeyPolicy",
+    "flagged": true
+  },
+  {
+    "time_utc": "2026-12-15T01:06:00+00:00",
+    "event_id": "EX-004",
+    "actor": "arn:aws:iam::111122223333:user/lab-operator",
+    "event_name": "AssumeRole",
+    "flagged": true
+  },
+  {
+    "time_utc": "2026-12-15T01:08:00+00:00",
+    "event_id": "EX-005",
+    "actor": "arn:aws:iam::111122223333:user/lab-admin",
+    "event_name": "DeleteTrail",
+    "flagged": true
+  },
+  {
+    "time_utc": "2026-12-15T01:10:00+00:00",
+    "event_id": "EX-006",
+    "actor": "arn:aws:iam::111122223333:user/lab-admin",
+    "event_name": "PutEventSelectors",
+    "flagged": true
+  },
+  {
+    "time_utc": "2026-12-15T01:12:00+00:00",
+    "event_id": "EX-007",
+    "actor": "arn:aws:iam::111122223333:user/storage-admin",
+    "event_name": "PutBucketPolicy",
+    "flagged": false
+  },
+  {
+    "time_utc": "2026-12-15T01:14:00+00:00",
+    "event_id": "EX-008",
+    "actor": "arn:aws:iam::111122223333:user/lab-operator",
+    "event_name": "AssumeRole",
+    "flagged": false
+  },
+  {
+    "time_utc": "2026-12-15T01:16:00+00:00",
+    "event_id": "EX-009",
+    "actor": "arn:aws:iam::111122223333:user/key-admin",
+    "event_name": "PutKeyPolicy",
+    "flagged": false
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "rule": "S3_PUBLIC_BLOCK_REDUCED",
+    "severity": "high",
+    "event_id": "EX-001",
+    "time_utc": "2026-12-15T01:00:00+00:00",
+    "actor": "arn:aws:iam::111122223333:user/storage-admin",
+    "source_ip": "198.51.100.20",
+    "evidence": "S3 public-access block setting disabled for lab-exports",
+    "analyst_action": "Check effective account and bucket public-access settings and any policy or ACL"
+  },
+  {
+    "rule": "S3_PUBLIC_READ_POLICY",
+    "severity": "high",
+    "event_id": "EX-002",
+    "time_utc": "2026-12-15T01:02:00+00:00",
+    "actor": "arn:aws:iam::111122223333:user/storage-admin",
+    "source_ip": "198.51.100.20",
+    "evidence": "Unconditional public-read policy submitted for lab-exports",
+    "analyst_action": "Verify effective access with S3 controls; API event alone does not prove public exposure"
+  },
+  {
+    "rule": "KMS_BROAD_DECRYPT_POLICY",
+    "severity": "high",
+    "event_id": "EX-003",
+    "time_utc": "2026-12-15T01:04:00+00:00",
+    "actor": "arn:aws:iam::111122223333:user/key-admin",
+    "source_ip": "198.51.100.20",
+    "evidence": "Broad decrypt permission submitted for key 1234abcd-12ab-34cd-56ef-1234567890ab",
+    "analyst_action": "Review effective key policy, grants, caller IAM permissions, and change approval"
+  },
+  {
+    "rule": "CROSS_ACCOUNT_ASSUME_ROLE",
+    "severity": "medium",
+    "event_id": "EX-004",
+    "time_utc": "2026-12-15T01:06:00+00:00",
+    "actor": "arn:aws:iam::111122223333:user/lab-operator",
+    "source_ip": "198.51.100.20",
+    "evidence": "Caller account 111122223333 assumed role in account 444455556666: arn:aws:iam::444455556666:role/ReadOnlyIncidentReview",
+    "analyst_action": "Confirm trust policy, session owner, role purpose, and subsequent API activity"
+  },
+  {
+    "rule": "CLOUDTRAIL_DELETE_TRAIL",
+    "severity": "critical",
+    "event_id": "EX-005",
+    "time_utc": "2026-12-15T01:08:00+00:00",
+    "actor": "arn:aws:iam::111122223333:user/lab-admin",
+    "source_ip": "198.51.100.20",
+    "evidence": "DeleteTrail requested for trail lab-audit-trail",
+    "analyst_action": "Verify deletion, organization trails, event coverage, and change approval"
+  },
+  {
+    "rule": "MANAGEMENT_LOGGING_DISABLED",
+    "severity": "high",
+    "event_id": "EX-006",
+    "time_utc": "2026-12-15T01:10:00+00:00",
+    "actor": "arn:aws:iam::111122223333:user/lab-admin",
+    "source_ip": "198.51.100.20",
+    "evidence": "All supplied event selectors disable management events for lab-audit-trail-2",
+    "analyst_action": "Verify effective trail selectors and alternate management-event coverage"
+  }
+]

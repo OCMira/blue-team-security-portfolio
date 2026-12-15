@@ -8,12 +8,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
 
 ADMIN_POLICY = "arn:aws:iam::aws:policy/AdministratorAccess"
 SENSITIVE_PORTS = {22: "SSH", 3389: "RDP"}
+ACCOUNT_IN_ROLE_ARN = re.compile(r"^arn:aws:iam::(\d{12}):role/")
 
 
 def parse_time(value: str) -> datetime:
@@ -63,6 +65,48 @@ def open_sensitive_ports(event: dict) -> list[str]:
     return sorted(set(findings))
 
 
+def policy_document(value: object) -> dict:
+    """Decode CloudTrail policy text without treating malformed/omitted data as safe."""
+    if isinstance(value, dict):
+        return value
+    if isinstance(value, str):
+        try:
+            parsed = json.loads(value)
+        except json.JSONDecodeError:
+            return {}
+        return parsed if isinstance(parsed, dict) else {}
+    return {}
+
+
+def statements(policy: dict) -> list[dict]:
+    value = policy.get("Statement", [])
+    return [item for item in (value if isinstance(value, list) else [value]) if isinstance(item, dict)]
+
+
+def public_s3_read(policy: dict) -> bool:
+    for statement in statements(policy):
+        principal = statement.get("Principal")
+        action = statement.get("Action", [])
+        actions = action if isinstance(action, list) else [action]
+        if (statement.get("Effect") == "Allow" and not statement.get("Condition")
+                and (principal == "*" or isinstance(principal, dict) and principal.get("AWS") == "*")
+                and any(item in {"s3:GetObject", "s3:*", "*"} for item in actions)):
+            return True
+    return False
+
+
+def broad_kms_decrypt(policy: dict) -> bool:
+    for statement in statements(policy):
+        principal = statement.get("Principal")
+        action = statement.get("Action", [])
+        actions = action if isinstance(action, list) else [action]
+        if (statement.get("Effect") == "Allow" and not statement.get("Condition")
+                and (principal == "*" or isinstance(principal, dict) and principal.get("AWS") == "*")
+                and any(item in {"kms:Decrypt", "kms:*", "*"} for item in actions)):
+            return True
+    return False
+
+
 def detect(events: list[dict]) -> list[dict]:
     findings = []
 
@@ -100,6 +144,38 @@ def detect(events: list[dict]) -> list[dict]:
             add(event, "CLOUDTRAIL_STOP_LOGGING", "critical",
                 f"StopLogging requested for trail {parameters.get('name', 'unknown')}",
                 "Verify trail status, change approval, log coverage, and alternate telemetry")
+        elif name == "DeleteTrail":
+            add(event, "CLOUDTRAIL_DELETE_TRAIL", "critical",
+                f"DeleteTrail requested for trail {parameters.get('name', 'unknown')}",
+                "Verify deletion, organization trails, event coverage, and change approval")
+        elif name == "PutEventSelectors":
+            selectors = parameters.get("eventSelectors") or []
+            if selectors and all(selector.get("includeManagementEvents") is False for selector in selectors):
+                add(event, "MANAGEMENT_LOGGING_DISABLED", "high",
+                    f"All supplied event selectors disable management events for {parameters.get('trailName', 'unknown trail')}",
+                    "Verify effective trail selectors and alternate management-event coverage")
+        elif name == "PutPublicAccessBlock":
+            config = parameters.get("PublicAccessBlockConfiguration") or parameters.get("publicAccessBlockConfiguration") or {}
+            if any(config.get(key) is False for key in ("BlockPublicPolicy", "RestrictPublicBuckets", "BlockPublicAcls", "IgnorePublicAcls")):
+                add(event, "S3_PUBLIC_BLOCK_REDUCED", "high",
+                    f"S3 public-access block setting disabled for {parameters.get('bucketName', 'unknown bucket')}",
+                    "Check effective account and bucket public-access settings and any policy or ACL")
+        elif name == "PutBucketPolicy" and public_s3_read(policy_document(parameters.get("bucketPolicy") or parameters.get("policy"))):
+            add(event, "S3_PUBLIC_READ_POLICY", "high",
+                f"Unconditional public-read policy submitted for {parameters.get('bucketName', 'unknown bucket')}",
+                "Verify effective access with S3 controls; API event alone does not prove public exposure")
+        elif name == "PutKeyPolicy" and broad_kms_decrypt(policy_document(parameters.get("policy"))):
+            add(event, "KMS_BROAD_DECRYPT_POLICY", "high",
+                f"Broad decrypt permission submitted for key {parameters.get('keyId', 'unknown')}",
+                "Review effective key policy, grants, caller IAM permissions, and change approval")
+        elif name == "AssumeRole":
+            role_arn = parameters.get("roleArn", "")
+            target = ACCOUNT_IN_ROLE_ARN.match(role_arn)
+            caller = event["userIdentity"].get("accountId")
+            if target and caller and caller != target.group(1):
+                add(event, "CROSS_ACCOUNT_ASSUME_ROLE", "medium",
+                    f"Caller account {caller} assumed role in account {target.group(1)}: {role_arn}",
+                    "Confirm trust policy, session owner, role purpose, and subsequent API activity")
     return findings
 
 
