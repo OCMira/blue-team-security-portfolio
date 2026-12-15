@@ -1,0 +1,4 @@
+SigninLogs
+| where TimeGenerated > ago(24h) and ResultType == "0"
+| where IsRisky == true or RiskLevelDuringSignIn in~ ("high", "medium")
+| project Id, TimeGenerated, UserPrincipalName, IPAddress, IsRisky, RiskLevelDuringSignIn

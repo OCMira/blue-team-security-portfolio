@@ -1,0 +1,12 @@
+let Failed = SigninLogs
+| where TimeGenerated > ago(24h) and ResultType != "0"
+| summarize Failures=count(), FirstFailure=min(TimeGenerated), LastFailure=max(TimeGenerated), FailureEvidence=make_set(Id, 20) by UserPrincipalName, IPAddress
+| where Failures >= 2 and LastFailure - FirstFailure <= 30m;
+let Succeeded = SigninLogs
+| where TimeGenerated > ago(24h) and ResultType == "0"
+| project UserPrincipalName, IPAddress, SuccessTime=TimeGenerated, SuccessId=Id;
+Failed
+| join kind=inner Succeeded on UserPrincipalName, IPAddress
+| where SuccessTime > LastFailure and SuccessTime - LastFailure <= 30m
+| extend Evidence=array_concat(FailureEvidence, pack_array(SuccessId))
+| project UserPrincipalName, IPAddress, Failures, FirstFailure, SuccessTime, Evidence

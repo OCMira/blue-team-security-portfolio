@@ -1,0 +1,4 @@
+SecurityEvent
+| where TimeGenerated > ago(24h) and EventID in (4728, 4732, 4756)
+| where TargetAccount in~ ("Domain Admins", "Enterprise Admins", "Administrators")
+| project EventRecordId, TimeGenerated, Computer, Account, MemberName, TargetAccount, EventID

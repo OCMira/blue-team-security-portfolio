@@ -1,0 +1,34 @@
+// Synthetic events only. MinutesAgo makes the fixture stay inside a 24-hour lookback.
+let SigninLogs = datatable(Id:string, MinutesAgo:long, UserPrincipalName:string, IPAddress:string, ResultType:string, Location:string, ClientAppUsed:string, IsRisky:bool, RiskLevelDuringSignIn:string)
+[
+  "S01", 120, "alice@example.test", "198.51.100.20", "0", "AU", "Browser", false, "none",
+  "S02", 115, "alice@example.test", "203.0.113.10", "50126", "US", "Browser", false, "none",
+  "S03", 113, "alice@example.test", "203.0.113.10", "50126", "US", "Browser", false, "none",
+  "S04", 112, "bob@example.test", "203.0.113.10", "50126", "US", "Browser", false, "none",
+  "S05", 111, "carol@example.test", "203.0.113.10", "50126", "US", "Browser", false, "none",
+  "S06", 110, "alice@example.test", "203.0.113.10", "0", "US", "Browser", true, "high",
+  "S07", 100, "bob@example.test", "198.51.100.30", "0", "AU", "IMAP", false, "none",
+  "S08", 90, "dana@example.test", "198.51.100.5", "50126", "AU", "Browser", false, "none",
+  "S09", 80, "erin@example.test", "198.51.100.40", "0", "AU", "Browser", false, "none"
+]
+| extend TimeGenerated = now() - MinutesAgo * 1m;
+
+let SecurityEvent = datatable(EventID:int, EventRecordId:string, MinutesAgo:long, Computer:string, Account:string, CommandLine:string, NewProcessName:string, MemberName:string, TargetAccount:string)
+[
+  4688, "W01", 105, "WKST-07", "alice", "powershell.exe -EncodedCommand SQBFAFgA", "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "", "",
+  4688, "W02", 104, "WKST-08", "admin", "powershell.exe -File C:\\Scripts\\inventory.ps1", "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "", "",
+  4728, "W03", 95, "DC-01", "admin", "", "", "alice", "Domain Admins",
+  4732, "W04", 94, "DC-01", "admin", "", "", "helpdesk", "Remote Desktop Users",
+  1102, "W05", 85, "WKST-07", "alice", "", "", "", "",
+  4624, "W06", 84, "WKST-08", "admin", "", "", "", ""
+]
+| extend TimeGenerated = now() - MinutesAgo * 1m;
+
+let AuditLogs = datatable(Id:string, MinutesAgo:long, Identity:string, ActivityDisplayName:string, Result:string, TargetResources:string)
+[
+  "A01", 75, "alice@example.test", "Add member to role", "success", "Global Administrator:alice@example.test",
+  "A02", 74, "helpdesk@example.test", "Admin registered security info", "success", "alice@example.test",
+  "A03", 73, "helpdesk@example.test", "Update user", "success", "bob@example.test",
+  "A04", 72, "admin@example.test", "Add member to group", "success", "Project Readers:carol@example.test"
+]
+| extend TimeGenerated = now() - MinutesAgo * 1m;

@@ -1,0 +1,4 @@
+AuditLogs
+| where TimeGenerated > ago(24h) and Result =~ "success"
+| where ActivityDisplayName == "Add member to role"
+| project Id, TimeGenerated, Identity, ActivityDisplayName, TargetResources

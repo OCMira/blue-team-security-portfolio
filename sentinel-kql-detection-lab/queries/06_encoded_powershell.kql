@@ -1,0 +1,5 @@
+SecurityEvent
+| where TimeGenerated > ago(24h) and EventID == 4688
+| where NewProcessName endswith "powershell.exe"
+| where CommandLine contains "-enc " or CommandLine contains "-encodedcommand "
+| project EventRecordId, TimeGenerated, Computer, Account, NewProcessName, CommandLine

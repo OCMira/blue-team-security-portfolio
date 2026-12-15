@@ -1,0 +1,8 @@
+SigninLogs
+| where TimeGenerated > ago(24h) and ResultType == "0" and isnotempty(Location)
+| sort by UserPrincipalName asc, TimeGenerated asc
+| serialize PreviousUser=prev(UserPrincipalName), PreviousTime=prev(TimeGenerated), PreviousCountry=prev(Location), PreviousEvent=prev(Id)
+| where UserPrincipalName == PreviousUser and Location != PreviousCountry
+| extend MinutesBetween=datetime_diff("minute", TimeGenerated, PreviousTime)
+| where MinutesBetween between (0 .. 30)
+| project UserPrincipalName, PreviousCountry, Location, MinutesBetween, PreviousEvent, Id

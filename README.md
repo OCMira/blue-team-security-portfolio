@@ -1,6 +1,6 @@
 # Blue Team Security Portfolio
 
-Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The four projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
+Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The five projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
 
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | [MailShield Phishing Triage](mailshield-phishing-triage/README.md) | What indicators make an email suspicious? | Header and URL indicators, hashes, triage scores, and sample case notes |
 | [CloudTrail IAM Investigation](cloudtrail-iam-investigation/README.md) | Do cloud identity and logging changes form a concerning sequence? | Event timeline, five findings, and an investigation report |
 | [CaseWeaver Incident Capstone](caseweaver-incident-capstone/README.md) | Do email, endpoint, and cloud events form an escalation lead? | Two evidence-linked review cases, benign control, response playbook, and tests |
+| [KQL Detection Lab](sentinel-kql-detection-lab/README.md) | Which identity, Windows, and Entra audit events merit review? | Ten KQL queries executed against the public Log Analytics demo engine with synthetic data, exported results, and an analyst case |
 
 ## Run the projects
 
@@ -29,9 +30,12 @@ cloudtrail-iam-investigation/
 caseweaver-incident-capstone/
   python -m unittest discover -s tests -v
   python caseweaver.py samples/synthetic_events.jsonl --output build/demo
+
+sentinel-kql-detection-lab/
+  python validate_demo.py
 ```
 
-The folders include pre-generated demo reports so a reviewer can inspect the results without running code. For SignalDesk, see the [analyst case study](signaldesk-soc-lab/docs/analyst-case-study.md) and [HTML dashboard](signaldesk-soc-lab/examples/demo/dashboard.html). For the other projects, see the `build/demo` folders.
+The folders include pre-generated demo reports so a reviewer can inspect the results without running code. For SignalDesk, see the [analyst case study](signaldesk-soc-lab/docs/analyst-case-study.md) and [HTML dashboard](signaldesk-soc-lab/examples/demo/dashboard.html). The KQL lab has [exported validation results](sentinel-kql-detection-lab/build/demo_validation.json). For the other projects, see the `build/demo` folders.
 
 ## Scope and limitations
 
@@ -39,5 +43,6 @@ The folders include pre-generated demo reports so a reviewer can inspect the res
 - The detection counts and test results describe these small fixtures only. They are not claims of production accuracy.
 - The tools produce analyst leads that require human validation before any response action.
 - No credentials or live customer logs are included.
+- The KQL lab used a public Log Analytics demo API, not a configured Microsoft Sentinel tenant.
 
 The repository has no software licence. Contact the author before reusing the code outside review of this portfolio.

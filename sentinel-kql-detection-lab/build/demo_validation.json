@@ -1,0 +1,299 @@
+{
+  "executed_at_utc": "2026-12-15T04:53:41.504654+00:00",
+  "engine": "Microsoft Azure Monitor public DEMO_WORKSPACE Log Analytics API",
+  "data": "Synthetic inline datatable fixtures, not tenant or Sentinel logs",
+  "cases": [
+    {
+      "query": "01_password_spray.kql",
+      "rows": 1,
+      "expected_evidence": [
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "observed_evidence": [
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "passed": true,
+      "columns": [
+        "IPAddress",
+        "FailedUsers",
+        "Failures",
+        "Evidence"
+      ],
+      "result_rows": [
+        [
+          "203.0.113.10",
+          3,
+          4,
+          "[\"S02\",\"S03\",\"S04\",\"S05\"]"
+        ]
+      ]
+    },
+    {
+      "query": "02_failures_then_success.kql",
+      "rows": 1,
+      "expected_evidence": [
+        "S02",
+        "S03",
+        "S06"
+      ],
+      "observed_evidence": [
+        "S02",
+        "S03",
+        "S06"
+      ],
+      "passed": true,
+      "columns": [
+        "UserPrincipalName",
+        "IPAddress",
+        "Failures",
+        "FirstFailure",
+        "SuccessTime",
+        "Evidence"
+      ],
+      "result_rows": [
+        [
+          "alice@example.test",
+          "203.0.113.10",
+          2,
+          "2026-12-15T02:58:46.364785Z",
+          "2026-12-15T03:03:46.364785Z",
+          "[\"S02\",\"S03\",\"S06\"]"
+        ]
+      ]
+    },
+    {
+      "query": "03_rapid_country_change.kql",
+      "rows": 1,
+      "expected_evidence": [
+        "S01",
+        "S06"
+      ],
+      "observed_evidence": [
+        "S01",
+        "S06"
+      ],
+      "passed": true,
+      "columns": [
+        "UserPrincipalName",
+        "PreviousCountry",
+        "Location",
+        "MinutesBetween",
+        "PreviousEvent",
+        "Id"
+      ],
+      "result_rows": [
+        [
+          "alice@example.test",
+          "AU",
+          "US",
+          10,
+          "S01",
+          "S06"
+        ]
+      ]
+    },
+    {
+      "query": "04_legacy_auth_success.kql",
+      "rows": 1,
+      "expected_evidence": [
+        "S07"
+      ],
+      "observed_evidence": [
+        "S07"
+      ],
+      "passed": true,
+      "columns": [
+        "Id",
+        "TimeGenerated",
+        "UserPrincipalName",
+        "IPAddress",
+        "ClientAppUsed"
+      ],
+      "result_rows": [
+        [
+          "S07",
+          "2026-12-15T03:13:53.4709403Z",
+          "bob@example.test",
+          "198.51.100.30",
+          "IMAP"
+        ]
+      ]
+    },
+    {
+      "query": "05_high_risk_signin.kql",
+      "rows": 1,
+      "expected_evidence": [
+        "S06"
+      ],
+      "observed_evidence": [
+        "S06"
+      ],
+      "passed": true,
+      "columns": [
+        "Id",
+        "TimeGenerated",
+        "UserPrincipalName",
+        "IPAddress",
+        "IsRisky",
+        "RiskLevelDuringSignIn"
+      ],
+      "result_rows": [
+        [
+          "S06",
+          "2026-12-15T03:03:55.2921816Z",
+          "alice@example.test",
+          "203.0.113.10",
+          true,
+          "high"
+        ]
+      ]
+    },
+    {
+      "query": "06_encoded_powershell.kql",
+      "rows": 1,
+      "expected_evidence": [
+        "W01"
+      ],
+      "observed_evidence": [
+        "W01"
+      ],
+      "passed": true,
+      "columns": [
+        "EventRecordId",
+        "TimeGenerated",
+        "Computer",
+        "Account",
+        "NewProcessName",
+        "CommandLine"
+      ],
+      "result_rows": [
+        [
+          "W01",
+          "2026-12-15T03:08:55.7409516Z",
+          "WKST-07",
+          "alice",
+          "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "powershell.exe -EncodedCommand SQBFAFgA"
+        ]
+      ]
+    },
+    {
+      "query": "07_privileged_group_add.kql",
+      "rows": 1,
+      "expected_evidence": [
+        "W03"
+      ],
+      "observed_evidence": [
+        "W03"
+      ],
+      "passed": true,
+      "columns": [
+        "EventRecordId",
+        "TimeGenerated",
+        "Computer",
+        "Account",
+        "MemberName",
+        "TargetAccount",
+        "EventID"
+      ],
+      "result_rows": [
+        [
+          "W03",
+          "2026-12-15T03:18:58.6456632Z",
+          "DC-01",
+          "admin",
+          "alice",
+          "Domain Admins",
+          4728
+        ]
+      ]
+    },
+    {
+      "query": "08_security_log_clear.kql",
+      "rows": 1,
+      "expected_evidence": [
+        "W05"
+      ],
+      "observed_evidence": [
+        "W05"
+      ],
+      "passed": true,
+      "columns": [
+        "EventRecordId",
+        "TimeGenerated",
+        "Computer",
+        "Account",
+        "EventID"
+      ],
+      "result_rows": [
+        [
+          "W05",
+          "2026-12-15T03:29:00.4315988Z",
+          "WKST-07",
+          "alice",
+          1102
+        ]
+      ]
+    },
+    {
+      "query": "09_entra_role_grant.kql",
+      "rows": 1,
+      "expected_evidence": [
+        "A01"
+      ],
+      "observed_evidence": [
+        "A01"
+      ],
+      "passed": true,
+      "columns": [
+        "Id",
+        "TimeGenerated",
+        "Identity",
+        "ActivityDisplayName",
+        "TargetResources"
+      ],
+      "result_rows": [
+        [
+          "A01",
+          "2026-12-15T03:39:01.9440432Z",
+          "alice@example.test",
+          "Add member to role",
+          "Global Administrator:alice@example.test"
+        ]
+      ]
+    },
+    {
+      "query": "10_auth_method_registration.kql",
+      "rows": 1,
+      "expected_evidence": [
+        "A02"
+      ],
+      "observed_evidence": [
+        "A02"
+      ],
+      "passed": true,
+      "columns": [
+        "Id",
+        "TimeGenerated",
+        "Identity",
+        "ActivityDisplayName",
+        "TargetResources"
+      ],
+      "result_rows": [
+        [
+          "A02",
+          "2026-12-15T03:40:02.6991396Z",
+          "helpdesk@example.test",
+          "Admin registered security info",
+          "alice@example.test"
+        ]
+      ]
+    }
+  ]
+}

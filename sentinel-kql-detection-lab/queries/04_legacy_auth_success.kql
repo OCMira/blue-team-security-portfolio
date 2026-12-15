@@ -1,0 +1,4 @@
+SigninLogs
+| where TimeGenerated > ago(24h) and ResultType == "0"
+| where ClientAppUsed in~ ("IMAP", "POP", "SMTP", "MAPI", "Exchange ActiveSync")
+| project Id, TimeGenerated, UserPrincipalName, IPAddress, ClientAppUsed

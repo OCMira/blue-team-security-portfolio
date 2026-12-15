@@ -1,0 +1,4 @@
+AuditLogs
+| where TimeGenerated > ago(24h) and Result =~ "success"
+| where ActivityDisplayName == "Admin registered security info"
+| project Id, TimeGenerated, Identity, ActivityDisplayName, TargetResources
