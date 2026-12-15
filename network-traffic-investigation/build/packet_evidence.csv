@@ -1,0 +1,10 @@
+frame.number,frame.time_epoch,ip.src,ip.dst,_ws.col.protocol,dns.qry.name,dns.a,http.request.method,http.request.uri,http.host,tls.handshake.extensions_server_name,tcp.stream
+"1","1797292800.000000000","192.0.2.25","192.0.2.53","DNS","updates-review.example.test",,,,,,
+"2","1797292801.000000000","192.0.2.53","192.0.2.25","DNS","updates-review.example.test","203.0.113.66",,,,,
+"6","1797292806.000000000","192.0.2.25","203.0.113.66","HTTP",,,"GET","/stage.txt","updates-review.example.test",,"0"
+"12","1797292815.000000000","192.0.2.25","203.0.113.66","HTTP",,,"POST","/collect","updates-review.example.test",,"1"
+"18","1797292825.000000000","192.0.2.25","203.0.113.66","TLSv1",,,,,,"updates-review.example.test","2"
+"19","1797292835.000000000","192.0.2.30","192.0.2.53","DNS","intranet.example.test",,,,,,
+"20","1797292836.000000000","192.0.2.53","192.0.2.30","DNS","intranet.example.test","192.0.2.80",,,,,
+"24","1797292841.000000000","192.0.2.30","192.0.2.80","HTTP",,,"GET","/health","intranet.example.test",,"3"
+"30","1797292851.000000000","192.0.2.30","192.0.2.80","TLSv1",,,,,,"intranet.example.test","4"

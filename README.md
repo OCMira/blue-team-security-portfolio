@@ -1,6 +1,6 @@
 # Blue Team Security Portfolio
 
-Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The six projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
+Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The seven projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
 
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | [CaseWeaver Incident Capstone](caseweaver-incident-capstone/README.md) | Do email, endpoint, and cloud events form an escalation lead? | Two evidence-linked review cases, benign control, response playbook, and tests |
 | [KQL Detection Lab](sentinel-kql-detection-lab/README.md) | Which identity, Windows, and Entra audit events merit review? | Ten KQL queries executed against the public Log Analytics demo engine with synthetic data, exported results, and an analyst case |
 | [Endpoint Investigation Lab](endpoint-investigation-lab/README.md) | How do process trees, outbound connections, and persistence events form review leads? | Three synthetic attack paths, three benign controls, evidence-linked case report, and tests |
+| [Network Traffic Investigation](network-traffic-investigation/README.md) | Do DNS, HTTP, and TLS packets form a review sequence? | Synthetic PCAP, tshark frame evidence, Suricata alerts, benign control, and case report |
 
 ## Run the projects
 
@@ -38,6 +39,10 @@ sentinel-kql-detection-lab/
 endpoint-investigation-lab/
   python -m unittest discover -s tests -v
   python endpoint_case.py samples/synthetic_endpoint.jsonl --output build/demo
+
+network-traffic-investigation/
+  python3 -m unittest discover -s tests -v
+  python3 run_lab.py  # requires tshark and suricata
 ```
 
 The folders include pre-generated demo reports so a reviewer can inspect the results without running code. For SignalDesk, see the [analyst case study](signaldesk-soc-lab/docs/analyst-case-study.md) and [HTML dashboard](signaldesk-soc-lab/examples/demo/dashboard.html). The KQL lab has [exported validation results](sentinel-kql-detection-lab/build/demo_validation.json). For the other projects, see the `build/demo` folders.

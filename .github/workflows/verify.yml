@@ -27,3 +27,6 @@ jobs:
       - name: Test endpoint investigation
         working-directory: endpoint-investigation-lab
         run: python -m unittest discover -s tests -v
+      - name: Test network case regression
+        working-directory: network-traffic-investigation
+        run: python -m unittest discover -s tests -v

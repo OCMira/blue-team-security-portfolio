@@ -1,0 +1,99 @@
+{
+  "capture_sha256": "f7be3ed809150144e62c58143d5d9c226eeb3f3f1bd62f3dcfd724dc1dcf289c",
+  "packet_count": 30,
+  "suspicious_sequence": [
+    {
+      "observation": "DNS query",
+      "frame": 1,
+      "time_utc": "2026-12-15T00:00:00+00:00",
+      "source": "192.0.2.25",
+      "destination": "192.0.2.53",
+      "protocol": "DNS",
+      "name_or_path": "updates-review.example.test"
+    },
+    {
+      "observation": "DNS answer",
+      "frame": 2,
+      "time_utc": "2026-12-15T00:00:01+00:00",
+      "source": "192.0.2.53",
+      "destination": "192.0.2.25",
+      "protocol": "DNS",
+      "name_or_path": "updates-review.example.test"
+    },
+    {
+      "observation": "HTTP staged text fetch",
+      "frame": 6,
+      "time_utc": "2026-12-15T00:00:06+00:00",
+      "source": "192.0.2.25",
+      "destination": "203.0.113.66",
+      "protocol": "HTTP",
+      "name_or_path": "/stage.txt"
+    },
+    {
+      "observation": "HTTP collection-style POST",
+      "frame": 12,
+      "time_utc": "2026-12-15T00:00:15+00:00",
+      "source": "192.0.2.25",
+      "destination": "203.0.113.66",
+      "protocol": "HTTP",
+      "name_or_path": "/collect"
+    },
+    {
+      "observation": "TLS ClientHello SNI",
+      "frame": 18,
+      "time_utc": "2026-12-15T00:00:25+00:00",
+      "source": "192.0.2.25",
+      "destination": "203.0.113.66",
+      "protocol": "TLSv1",
+      "name_or_path": "updates-review.example.test"
+    }
+  ],
+  "benign_control": [
+    {
+      "observation": "DNS query",
+      "frame": 19,
+      "time_utc": "2026-12-15T00:00:35+00:00",
+      "source": "192.0.2.30",
+      "destination": "192.0.2.53",
+      "protocol": "DNS",
+      "name_or_path": "intranet.example.test"
+    },
+    {
+      "observation": "DNS answer",
+      "frame": 20,
+      "time_utc": "2026-12-15T00:00:36+00:00",
+      "source": "192.0.2.53",
+      "destination": "192.0.2.30",
+      "protocol": "DNS",
+      "name_or_path": "intranet.example.test"
+    },
+    {
+      "observation": "HTTP health check",
+      "frame": 24,
+      "time_utc": "2026-12-15T00:00:41+00:00",
+      "source": "192.0.2.30",
+      "destination": "192.0.2.80",
+      "protocol": "HTTP",
+      "name_or_path": "/health"
+    },
+    {
+      "observation": "TLS ClientHello SNI",
+      "frame": 30,
+      "time_utc": "2026-12-15T00:00:51+00:00",
+      "source": "192.0.2.30",
+      "destination": "192.0.2.80",
+      "protocol": "TLSv1",
+      "name_or_path": "intranet.example.test"
+    }
+  ],
+  "suricata_alert_sids": [
+    1000001,
+    1000002,
+    1000003,
+    1000004
+  ],
+  "suricata_alert_count": 4,
+  "passed": true,
+  "tshark_version": "TShark (Wireshark) 4.6.4.",
+  "suricata_version": "This is Suricata version 8.0.3 RELEASE"
+}
