@@ -1,0 +1,24 @@
+title: Word Spawning Windows Script Host
+id: 5714e54e-e3c1-42db-9b85-79e734bda805
+status: experimental
+description: Detects Word launching WScript, a process relationship that warrants script and document review.
+author: Rafael Miguel Ong Sexcion
+date: 2026-12-15
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    ParentImage|endswith: '\WINWORD.EXE'
+    Image|endswith: '\wscript.exe'
+    CommandLine|endswith: '.vbs'
+  condition: selection
+fields:
+  - ParentImage
+  - Image
+  - CommandLine
+falsepositives:
+  - Approved document workflows using scripts.
+level: medium
+tags:
+  - attack.t1059.005

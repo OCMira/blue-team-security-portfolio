@@ -36,3 +36,10 @@ jobs:
       - name: Test incident response exercise
         working-directory: incident-response-tabletop
         run: python -m unittest discover -s tests -v
+      - name: Install Sigma parser
+        run: python -m pip install -r sigma-detection-pack/requirements.txt
+      - name: Test Sigma detection pack
+        working-directory: sigma-detection-pack
+        run: |
+          python -m unittest discover -s tests -v
+          python verify_rules.py

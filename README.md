@@ -1,6 +1,6 @@
 # Blue Team Security Portfolio
 
-Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The nine projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
+Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The ten projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
 
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | [Network Traffic Investigation](network-traffic-investigation/README.md) | Do DNS, HTTP, and TLS packets form a review sequence? | Synthetic PCAP, tshark frame evidence, Suricata alerts, benign control, and case report |
 | [Vulnerability Operations](vulnerability-operations-lab/README.md) | Which findings should owners fix first, and what proves closure? | Deduplicated scanner imports, risk-ranked owner queue, SLA dashboard, recheck decisions, and tests |
 | [Incident Response Desk Exercise](incident-response-tabletop/README.md) | How should a suspected phishing-to-cloud case be escalated and handled? | Two playbooks, scripted injects and decisions, evidence register, approval gate, situation report, and after-action review |
+| [Sigma Detection Pack](sigma-detection-pack/README.md) | Which Windows and AWS behaviors should generate review leads? | Ten pySigma-parsed rules, 20 labeled fixtures, regression tests, and false-positive notes |
 
 ## Run the projects
 
@@ -53,6 +54,11 @@ vulnerability-operations-lab/
 incident-response-tabletop/
   python -m unittest discover -s tests -v
   python tabletop.py
+
+sigma-detection-pack/
+  python -m pip install -r requirements.txt
+  python -m unittest discover -s tests -v
+  python verify_rules.py
 ```
 
 The folders include pre-generated demo reports so a reviewer can inspect the results without running code. For SignalDesk, see the [analyst case study](signaldesk-soc-lab/docs/analyst-case-study.md) and [HTML dashboard](signaldesk-soc-lab/examples/demo/dashboard.html). The KQL lab has [exported validation results](sentinel-kql-detection-lab/build/demo_validation.json). For the other projects, see the `build/demo` folders.

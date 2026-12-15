@@ -1,0 +1,23 @@
+title: IAM Access Key Created
+id: 992192f2-56eb-4e31-9b94-ea4c26de62e1
+status: experimental
+description: Detects AWS CreateAccessKey activity for manual review.
+author: Rafael Miguel Ong Sexcion
+date: 2026-12-15
+logsource:
+  service: cloudtrail
+  product: aws
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName: CreateAccessKey
+  condition: selection
+fields:
+  - eventSource
+  - eventName
+  - userIdentity.arn
+falsepositives:
+  - Approved credential rotation and onboarding.
+level: medium
+tags:
+  - attack.t1098.001

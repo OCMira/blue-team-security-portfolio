@@ -1,0 +1,25 @@
+title: Service Installed From Public Directory
+id: d73d63a0-dadb-40f3-a9c5-d8ebd6859577
+status: experimental
+description: Detects a newly installed service with an executable in Public, excluding one lab-approved service name.
+author: Rafael Miguel Ong Sexcion
+date: 2026-12-15
+logsource:
+  service: system
+  product: windows
+detection:
+  selection:
+    EventID: 7045
+    ImagePath|contains: 'C:\Users\Public\'
+  filter_approved:
+    ServiceName: ApprovedInventorySvc
+  condition: selection and not filter_approved
+fields:
+  - EventID
+  - ServiceName
+  - ImagePath
+falsepositives:
+  - Approved installers; validate signature, ticket, and service ownership.
+level: medium
+tags:
+  - attack.t1543.003

@@ -1,0 +1,23 @@
+title: Scheduled Task Executable In Public Directory
+id: bd15233b-2967-474b-9fb6-1ce683e97cd0
+status: experimental
+description: Detects task creation with an action pointing into the user-writable Public directory.
+author: Rafael Miguel Ong Sexcion
+date: 2026-12-15
+logsource:
+  service: security
+  product: windows
+detection:
+  selection:
+    EventID: 4698
+    TaskContent|contains: 'C:\Users\Public\'
+  condition: selection
+fields:
+  - EventID
+  - TaskContent
+  - SubjectUserName
+falsepositives:
+  - Legitimate tasks that use Public storage; review the action binary and change record.
+level: medium
+tags:
+  - attack.t1053.005

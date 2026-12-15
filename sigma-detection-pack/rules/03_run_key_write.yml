@@ -1,0 +1,23 @@
+title: PowerShell Writing User Run Key
+id: 15cd972a-f724-4a41-8096-5550ddb941f0
+status: experimental
+description: Detects PowerShell setting a user Run key, which can create persistence.
+author: Rafael Miguel Ong Sexcion
+date: 2026-12-15
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    TargetObject|contains: '\CurrentVersion\Run\'
+  condition: selection
+fields:
+  - Image
+  - TargetObject
+  - Details
+falsepositives:
+  - Approved user logon software and administrative changes.
+level: medium
+tags:
+  - attack.t1547.001

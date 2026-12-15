@@ -1,0 +1,170 @@
+{
+  "engine": "pySigma 2.4.0 parser plus project-local limited fixture matcher",
+  "scope": "Synthetic event fixtures only; no SIEM backend or live telemetry",
+  "rule_count": 10,
+  "positive_fixtures": 10,
+  "negative_fixtures": 10,
+  "passed": true,
+  "results": [
+    {
+      "event_id": "P01",
+      "expected": [
+        "01_encoded_powershell"
+      ],
+      "observed": [
+        "01_encoded_powershell"
+      ],
+      "passed": true
+    },
+    {
+      "event_id": "N01",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "event_id": "P02",
+      "expected": [
+        "02_office_wscript"
+      ],
+      "observed": [
+        "02_office_wscript"
+      ],
+      "passed": true
+    },
+    {
+      "event_id": "N02",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "event_id": "P03",
+      "expected": [
+        "03_run_key_write"
+      ],
+      "observed": [
+        "03_run_key_write"
+      ],
+      "passed": true
+    },
+    {
+      "event_id": "N03",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "event_id": "P04",
+      "expected": [
+        "04_public_task"
+      ],
+      "observed": [
+        "04_public_task"
+      ],
+      "passed": true
+    },
+    {
+      "event_id": "N04",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "event_id": "P05",
+      "expected": [
+        "05_security_log_clear"
+      ],
+      "observed": [
+        "05_security_log_clear"
+      ],
+      "passed": true
+    },
+    {
+      "event_id": "N05",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "event_id": "P06",
+      "expected": [
+        "06_domain_admin_add"
+      ],
+      "observed": [
+        "06_domain_admin_add"
+      ],
+      "passed": true
+    },
+    {
+      "event_id": "N06",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "event_id": "P07",
+      "expected": [
+        "07_public_service"
+      ],
+      "observed": [
+        "07_public_service"
+      ],
+      "passed": true
+    },
+    {
+      "event_id": "N07",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "event_id": "P08",
+      "expected": [
+        "08_cloudtrail_stop_logging"
+      ],
+      "observed": [
+        "08_cloudtrail_stop_logging"
+      ],
+      "passed": true
+    },
+    {
+      "event_id": "N08",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "event_id": "P09",
+      "expected": [
+        "09_iam_access_key"
+      ],
+      "observed": [
+        "09_iam_access_key"
+      ],
+      "passed": true
+    },
+    {
+      "event_id": "N09",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "event_id": "P10",
+      "expected": [
+        "10_admin_policy_attachment"
+      ],
+      "observed": [
+        "10_admin_policy_attachment"
+      ],
+      "passed": true
+    },
+    {
+      "event_id": "N10",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    }
+  ]
+}

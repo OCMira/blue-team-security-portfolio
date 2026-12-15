@@ -1,0 +1,24 @@
+title: AdministratorAccess Policy Attached To IAM User
+id: af0daf85-d94b-4d9d-aa78-48e434722127
+status: experimental
+description: Detects attachment of the AWS managed AdministratorAccess policy to a user.
+author: Rafael Miguel Ong Sexcion
+date: 2026-12-15
+logsource:
+  service: cloudtrail
+  product: aws
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName: AttachUserPolicy
+    requestParameters.policyArn|endswith: ':policy/AdministratorAccess'
+  condition: selection
+fields:
+  - eventName
+  - requestParameters.policyArn
+  - userIdentity.arn
+falsepositives:
+  - Approved administrator onboarding; validate actor and target.
+level: high
+tags:
+  - attack.t1098.003

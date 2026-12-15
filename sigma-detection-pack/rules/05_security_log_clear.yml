@@ -1,0 +1,22 @@
+title: Windows Security Log Cleared
+id: 3aac1f09-6572-4770-bf1f-392a1f2c7b20
+status: experimental
+description: Detects the Windows Security log clear event.
+author: Rafael Miguel Ong Sexcion
+date: 2026-12-15
+logsource:
+  service: security
+  product: windows
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+fields:
+  - EventID
+  - SubjectUserName
+  - Computer
+falsepositives:
+  - Approved maintenance or log reset activity.
+level: high
+tags:
+  - attack.t1685.005

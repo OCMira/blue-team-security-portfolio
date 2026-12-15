@@ -1,0 +1,23 @@
+title: CloudTrail Logging Stopped
+id: c6fc0509-ad48-4ceb-8c19-63fc30feeeb6
+status: experimental
+description: Detects the AWS StopLogging API action in CloudTrail audit records.
+author: Rafael Miguel Ong Sexcion
+date: 2026-12-15
+logsource:
+  service: cloudtrail
+  product: aws
+detection:
+  selection:
+    eventSource: cloudtrail.amazonaws.com
+    eventName: StopLogging
+  condition: selection
+fields:
+  - eventSource
+  - eventName
+  - userIdentity.arn
+falsepositives:
+  - Approved logging maintenance; verify change control and alternate log coverage.
+level: high
+tags:
+  - attack.t1685.002

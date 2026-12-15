@@ -1,0 +1,26 @@
+title: Encoded PowerShell Process With Unapproved User
+id: 00bba440-52a3-445d-a2e3-25ff18aff14d
+status: experimental
+description: Detects a PowerShell process with an encoded command switch, excluding a documented inventory account in this lab.
+author: Rafael Miguel Ong Sexcion
+date: 2026-12-15
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains: '-EncodedCommand '
+  filter_approved:
+    User: 'LAB\svc-inventory'
+  condition: selection and not filter_approved
+fields:
+  - User
+  - Image
+  - CommandLine
+  - ParentImage
+falsepositives:
+  - Other approved administration scripts using encoded commands; validate the account and change ticket.
+level: medium
+tags:
+  - attack.t1059.001
