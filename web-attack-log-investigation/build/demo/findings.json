@@ -1,0 +1,40 @@
+[
+  {
+    "rule": "MULTI_ACCOUNT_LOGIN_FAILURES",
+    "priority": "high review",
+    "source_ip": "198.51.100.44",
+    "evidence_ids": [
+      "WEB-001",
+      "WEB-002",
+      "WEB-003",
+      "WEB-004",
+      "WEB-005"
+    ],
+    "reason": "4 distinct usernames failed login within 10 minutes; later 200 response needs session validation",
+    "next_check": "Check trusted identity outcomes, rate controls, session issuance, and account-owner reports"
+  },
+  {
+    "rule": "SENSITIVE_PATH_PROBING",
+    "priority": "medium review",
+    "source_ip": "203.0.113.88",
+    "evidence_ids": [
+      "WEB-006",
+      "WEB-007",
+      "WEB-008",
+      "WEB-009"
+    ],
+    "reason": "4 distinct sensitive paths returned 404 within 10 minutes",
+    "next_check": "Verify change window, WAF context, later successful access, and source ownership"
+  },
+  {
+    "rule": "EXECUTABLE_UPLOAD_THEN_REQUEST",
+    "priority": "high review",
+    "source_ip": "198.51.100.55",
+    "evidence_ids": [
+      "WEB-010",
+      "WEB-011"
+    ],
+    "reason": "Successful upload recorded path /uploads/diag.php followed by a request for that path",
+    "next_check": "Confirm app upload handling, file content and execution safely; preserve server and EDR evidence"
+  }
+]

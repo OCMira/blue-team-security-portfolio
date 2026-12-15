@@ -63,3 +63,6 @@ jobs:
       - name: Test SOAR workflow simulator
         working-directory: soar-workflow-simulator
         run: python -m unittest discover -s tests -v
+      - name: Test web attack log investigation
+        working-directory: web-attack-log-investigation
+        run: python -m unittest discover -s tests -v

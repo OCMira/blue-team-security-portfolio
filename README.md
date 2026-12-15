@@ -1,6 +1,6 @@
 # Blue Team Security Portfolio
 
-Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The sixteen projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
+Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The seventeen projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
 
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
@@ -20,6 +20,7 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | [Phishing Campaign Cluster](phishing-campaign-cluster/README.md) | Which messages share independent indicators? | Two evidence-linked synthetic review groups, three controls, timeline, and case report |
 | [Portfolio Regression Harness](portfolio-regression-harness/README.md) | Do saved cases still link to their source events and expected fixture outcomes? | Six cross-project checks, mutation tests, drift baseline, and CI report |
 | [SOAR Workflow Simulator](soar-workflow-simulator/README.md) | How should an alert move through enrichment, approval, response, and reversal? | Four local tickets, four simulated action states, hash-linked audit, and tests |
+| [Web Attack Log Investigation](web-attack-log-investigation/README.md) | Which web requests form review leads, and which are approved maintenance? | Three evidence-linked leads, a separate scanner change record, benign controls, and tests |
 
 ## Run the projects
 
@@ -90,6 +91,10 @@ portfolio-regression-harness/
 soar-workflow-simulator/
   python -m unittest discover -s tests -v
   python simulator.py
+
+web-attack-log-investigation/
+  python -m unittest discover -s tests -v
+  python web_case.py
 ```
 
 The folders include pre-generated demo reports so a reviewer can inspect the results without running code. For SignalDesk, see the [analyst case study](signaldesk-soc-lab/docs/analyst-case-study.md) and [HTML dashboard](signaldesk-soc-lab/examples/demo/dashboard.html). The KQL lab has [exported validation results](sentinel-kql-detection-lab/build/demo_validation.json). For the other projects, see the `build/demo` folders.
