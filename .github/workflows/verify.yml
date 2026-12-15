@@ -72,3 +72,6 @@ jobs:
       - name: Test data-transfer investigation
         working-directory: data-transfer-investigation
         run: python -m unittest discover -s tests -v
+      - name: Test Linux host investigation
+        working-directory: linux-host-investigation
+        run: python -m unittest discover -s tests -v

@@ -1,0 +1,4 @@
+{"id":"HOST-001","time_utc":"2026-12-15T07:06:00Z","host":"lab-app","kind":"cron_write","user":"deploy","path":"/etc/cron.d/diag-sync","result":"success"}
+{"id":"HOST-002","time_utc":"2026-12-15T07:08:00Z","host":"lab-app","kind":"outbound_connection","user":"deploy","process":"diag-sync","destination_ip":"203.0.113.200","destination_port":443,"result":"established"}
+{"id":"HOST-003","time_utc":"2026-12-15T07:26:00Z","host":"lab-backup","kind":"cron_write","user":"maint","path":"/etc/cron.d/backup-check","result":"success"}
+{"id":"HOST-004","time_utc":"2026-12-15T07:28:00Z","host":"lab-backup","kind":"outbound_connection","user":"maint","process":"backup-check","destination_ip":"203.0.113.210","destination_port":443,"result":"established"}

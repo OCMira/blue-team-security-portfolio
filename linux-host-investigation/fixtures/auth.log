@@ -1,0 +1,12 @@
+Dec 15 07:00:00 lab-app sshd[1201]: Failed password for invalid user admin from 198.51.100.77 port 45001 ssh2
+Dec 15 07:01:00 lab-app sshd[1202]: Failed password for invalid user backup from 198.51.100.77 port 45002 ssh2
+Dec 15 07:02:00 lab-app sshd[1203]: Failed password for deploy from 198.51.100.77 port 45003 ssh2
+Dec 15 07:04:00 lab-app sshd[1204]: Accepted publickey for deploy from 198.51.100.77 port 45004 ssh2
+Dec 15 07:05:00 lab-app sudo: deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/crontab /tmp/diag-job
+Dec 15 07:20:00 lab-backup sshd[1301]: Failed password for invalid user admin from 203.0.113.10 port 46001 ssh2
+Dec 15 07:21:00 lab-backup sshd[1302]: Failed password for invalid user backup from 203.0.113.10 port 46002 ssh2
+Dec 15 07:22:00 lab-backup sshd[1303]: Failed password for maint from 203.0.113.10 port 46003 ssh2
+Dec 15 07:24:00 lab-backup sshd[1304]: Accepted publickey for maint from 203.0.113.10 port 46004 ssh2
+Dec 15 07:25:00 lab-backup sudo: maint : TTY=pts/1 ; PWD=/home/maint ; USER=root ; COMMAND=/usr/bin/crontab /tmp/test-job
+Dec 15 07:40:00 lab-dev sshd[1401]: Failed password for invalid user admin from 198.51.100.88 port 47001 ssh2
+Dec 15 07:41:00 lab-dev sshd[1402]: Accepted publickey for dev from 198.51.100.88 port 47002 ssh2

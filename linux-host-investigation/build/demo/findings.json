@@ -1,0 +1,40 @@
+{
+  "scope": "Synthetic Linux host records only; compromise unverified",
+  "events_reviewed": 16,
+  "leads": [
+    {
+      "host": "lab-app",
+      "account": "deploy",
+      "source_ip": "198.51.100.77",
+      "evidence_ids": [
+        "AUTH-001",
+        "AUTH-002",
+        "AUTH-003",
+        "AUTH-004",
+        "AUTH-005",
+        "HOST-001",
+        "HOST-002"
+      ],
+      "first_utc": "2026-12-15T07:00:00+00:00",
+      "last_utc": "2026-12-15T07:08:00Z",
+      "reason": "multi-user SSH failures followed by accepted key, sudo, cron write, and outbound connection",
+      "next_check": "Verify key ownership, command effect, cron content, destination context, and change authorization before containment"
+    }
+  ],
+  "approved_controls": [
+    {
+      "host": "lab-backup",
+      "source_ip": "203.0.113.10",
+      "change_id": "CHG-EXERCISE-09",
+      "evidence_ids": [
+        "AUTH-006",
+        "AUTH-007",
+        "AUTH-008",
+        "AUTH-009",
+        "AUTH-010",
+        "HOST-003",
+        "HOST-004"
+      ]
+    }
+  ]
+}

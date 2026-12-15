@@ -1,6 +1,6 @@
 # Blue Team Security Portfolio
 
-Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The nineteen projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
+Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The twenty projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
 
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
@@ -23,6 +23,7 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | [Web Attack Log Investigation](web-attack-log-investigation/README.md) | Which web requests form review leads, and which are approved maintenance? | Three evidence-linked leads, a separate scanner change record, benign controls, and tests |
 | [Ransomware Precursor Hunt](ransomware-precursor-hunt/README.md) | Do process, service, backup, and file events form a concerning sequence? | Four-stage synthetic lead, approved maintenance control, partial-sequence control, and tests |
 | [Data-Transfer Investigation](data-transfer-investigation/README.md) | Does outbound volume plus DNS and file activity warrant exfiltration review? | Per-host baseline, three-source lead, sanctioned control, missing-history gap, and tests |
+| [Linux Host Investigation](linux-host-investigation/README.md) | Do SSH, sudo, cron, and connection records form a review sequence? | Parsed syslog, evidence-linked host case, approved exercise control, and tests |
 
 ## Run the projects
 
@@ -105,6 +106,10 @@ ransomware-precursor-hunt/
 data-transfer-investigation/
   python -m unittest discover -s tests -v
   python investigate.py
+
+linux-host-investigation/
+  python -m unittest discover -s tests -v
+  python linux_case.py
 ```
 
 The folders include pre-generated demo reports so a reviewer can inspect the results without running code. For SignalDesk, see the [analyst case study](signaldesk-soc-lab/docs/analyst-case-study.md) and [HTML dashboard](signaldesk-soc-lab/examples/demo/dashboard.html). The KQL lab has [exported validation results](sentinel-kql-detection-lab/build/demo_validation.json). For the other projects, see the `build/demo` folders.
