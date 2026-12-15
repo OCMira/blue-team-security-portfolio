@@ -1,0 +1,12 @@
+{"id":"RW-001","time_utc":"2026-12-15T05:00:00Z","host":"WS-104","source":"process","indicator":"unusual_script_launch","result":"success"}
+{"id":"RW-002","time_utc":"2026-12-15T05:02:00Z","host":"WS-104","source":"service","service":"VSS","action":"stop","result":"success"}
+{"id":"RW-003","time_utc":"2026-12-15T05:04:00Z","host":"WS-104","source":"backup","action":"delete_snapshot","result":"success"}
+{"id":"RW-004","time_utc":"2026-12-15T05:07:00Z","host":"WS-104","source":"file","rename_count":840,"window_minutes":5,"result":"success"}
+{"id":"RW-005","time_utc":"2026-12-15T05:10:00Z","host":"APP-02","source":"process","indicator":"unusual_script_launch","result":"success"}
+{"id":"RW-006","time_utc":"2026-12-15T05:12:00Z","host":"APP-02","source":"service","service":"BackupAgent","action":"stop","result":"success"}
+{"id":"RW-007","time_utc":"2026-12-15T05:14:00Z","host":"APP-02","source":"backup","action":"delete_snapshot","result":"success"}
+{"id":"RW-008","time_utc":"2026-12-15T05:16:00Z","host":"APP-02","source":"file","rename_count":180,"window_minutes":8,"result":"success"}
+{"id":"RW-009","time_utc":"2026-12-15T05:20:00Z","host":"WS-105","source":"process","indicator":"unusual_script_launch","result":"success"}
+{"id":"RW-010","time_utc":"2026-12-15T05:21:00Z","host":"WS-105","source":"service","service":"VSS","action":"stop","result":"success"}
+{"id":"RW-011","time_utc":"2026-12-15T05:22:00Z","host":"WS-105","source":"backup","action":"delete_snapshot","result":"denied"}
+{"id":"RW-012","time_utc":"2026-12-15T05:23:00Z","host":"WS-105","source":"file","rename_count":40,"window_minutes":5,"result":"success"}

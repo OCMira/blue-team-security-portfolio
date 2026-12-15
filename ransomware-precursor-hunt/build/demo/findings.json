@@ -1,0 +1,39 @@
+{
+  "scope": "Synthetic precursor events only; no ransomware or destructive commands",
+  "events_reviewed": 12,
+  "findings": [
+    {
+      "host": "WS-104",
+      "priority": "urgent review",
+      "evidence_ids": [
+        "RW-001",
+        "RW-002",
+        "RW-003",
+        "RW-004"
+      ],
+      "categories": [
+        "suspicious_process",
+        "backup_service_stopped",
+        "snapshot_deleted",
+        "mass_rename"
+      ],
+      "first_utc": "2026-12-15T05:00:00Z",
+      "last_utc": "2026-12-15T05:07:00Z",
+      "assessment": "four precursor categories in 20 minutes; ransomware intent and impact unverified",
+      "next_check": "Preserve host and backup evidence; validate process parentage, change context, file impact, and recovery status before containment"
+    }
+  ],
+  "approved_controls": [
+    {
+      "host": "APP-02",
+      "change_id": "CHG-BACKUP-42",
+      "evidence_ids": [
+        "RW-005",
+        "RW-006",
+        "RW-007",
+        "RW-008"
+      ],
+      "reason": "separate approved backup-test window covers all four indicators"
+    }
+  ]
+}
