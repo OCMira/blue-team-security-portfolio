@@ -1,0 +1,43 @@
+{
+  "scope": "Synthetic transfer investigation; no network connection made",
+  "events_reviewed": 10,
+  "leads": [
+    {
+      "host": "WS-104",
+      "destination": "archive-sync.example",
+      "bytes_out": 681574400,
+      "baseline_median_bytes": 20971520,
+      "ratio": 32.5,
+      "evidence_ids": [
+        "DX-001",
+        "DX-002",
+        "DX-003"
+      ],
+      "assessment": "large outbound transfer after DNS and bulk file-read events; data content and exfiltration unverified",
+      "next_check": "Validate proxy direction, destination ownership, process identity, file access, user intent, and approved transfer records"
+    }
+  ],
+  "controls": [
+    {
+      "host": "APP-02",
+      "proxy_id": "DX-006",
+      "reason": "sanctioned destination requires routine validation",
+      "ratio": 14.0
+    },
+    {
+      "host": "WS-105",
+      "proxy_id": "DX-007",
+      "reason": "below volume threshold",
+      "ratio": 1.1
+    }
+  ],
+  "data_gaps": [
+    {
+      "host": "WS-106",
+      "reason": "fewer than five baseline days; manual volume review needed",
+      "proxy_ids": [
+        "DX-008"
+      ]
+    }
+  ]
+}

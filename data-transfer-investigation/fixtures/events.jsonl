@@ -1,0 +1,10 @@
+{"id":"DX-001","time_utc":"2026-12-15T06:00:00Z","host":"WS-104","source":"dns","query":"archive-sync.example"}
+{"id":"DX-002","time_utc":"2026-12-15T06:03:00Z","host":"WS-104","source":"endpoint","activity":"bulk_file_read","file_count":630,"process":"archiver.exe"}
+{"id":"DX-003","time_utc":"2026-12-15T06:10:00Z","host":"WS-104","source":"proxy","destination":"archive-sync.example","bytes_out":681574400}
+{"id":"DX-004","time_utc":"2026-12-15T06:20:00Z","host":"APP-02","source":"dns","query":"backup.internal.example"}
+{"id":"DX-005","time_utc":"2026-12-15T06:23:00Z","host":"APP-02","source":"endpoint","activity":"bulk_file_read","file_count":900,"process":"backup-agent.exe"}
+{"id":"DX-006","time_utc":"2026-12-15T06:30:00Z","host":"APP-02","source":"proxy","destination":"backup.internal.example","bytes_out":734003200}
+{"id":"DX-007","time_utc":"2026-12-15T06:35:00Z","host":"WS-105","source":"proxy","destination":"files.internal.example","bytes_out":419430400}
+{"id":"DX-008","time_utc":"2026-12-15T06:40:00Z","host":"WS-106","source":"proxy","destination":"new-service.example","bytes_out":838860800}
+{"id":"DX-009","time_utc":"2026-12-15T06:42:00Z","host":"WS-107","source":"dns","query":"ordinary.example"}
+{"id":"DX-010","time_utc":"2026-12-15T06:43:00Z","host":"WS-107","source":"endpoint","activity":"normal_document_open","file_count":1,"process":"reader.exe"}
