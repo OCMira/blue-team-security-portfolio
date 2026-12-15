@@ -1,6 +1,6 @@
 # Blue Team Security Portfolio
 
-Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The twelve projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
+Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The thirteen projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
 
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | [Sigma Detection Pack](sigma-detection-pack/README.md) | Which Windows and AWS behaviors should generate review leads? | Ten pySigma-parsed rules, 20 labeled fixtures, regression tests, and false-positive notes |
 | [Entra Identity Investigation](entra-identity-investigation/README.md) | Do sign-in and audit changes form a possible account-abuse sequence? | Spray lead, risky sign-in, security-info reset, role grant, app consent, timeline, controls, and tests |
 | [Threat-Hunting Notebook](threat-hunting-notebook/README.md) | What do explicit cloud, endpoint, identity, and DNS hypotheses find? | Four executed SQL hunts, source hashes, three review leads, a negative hunt, and regression tests |
+| [SOC Alert Quality](soc-alert-quality/README.md) | How do labeled challenge cases change detection precision and recall? | Confusion matrix, false-positive and missed-case analysis, illustrative triage timing, and HTML dashboard |
 
 ## Run the projects
 
@@ -69,6 +70,11 @@ entra-identity-investigation/
 threat-hunting-notebook/
   python -m unittest discover -s tests -v
   python hunt.py
+
+soc-alert-quality/
+  python -m pip install -r ../sigma-detection-pack/requirements.txt
+  python -m unittest discover -s tests -v
+  python quality.py
 ```
 
 The folders include pre-generated demo reports so a reviewer can inspect the results without running code. For SignalDesk, see the [analyst case study](signaldesk-soc-lab/docs/analyst-case-study.md) and [HTML dashboard](signaldesk-soc-lab/examples/demo/dashboard.html). The KQL lab has [exported validation results](sentinel-kql-detection-lab/build/demo_validation.json). For the other projects, see the `build/demo` folders.

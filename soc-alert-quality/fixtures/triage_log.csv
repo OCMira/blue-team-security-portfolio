@@ -1,0 +1,13 @@
+event_id,state,triage_minutes,open_age_minutes
+P01,closed,6,
+P02,closed,9,
+P03,closed,8,
+P04,closed,7,
+P05,closed,5,
+P06,closed,10,
+P07,closed,12,
+P08,closed,6,
+P09,closed,9,
+P10,closed,11,
+C01,closed,14,
+C03,open,,45

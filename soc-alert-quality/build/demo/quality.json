@@ -1,0 +1,221 @@
+{
+  "scope": "Synthetic labeled fixture quality only",
+  "metrics": {
+    "TP": 10,
+    "FP": 2,
+    "FN": 2,
+    "TN": 11,
+    "precision": 0.833,
+    "recall": 0.833,
+    "f1": 0.833
+  },
+  "triage": {
+    "alert_count": 12,
+    "closed_count": 11,
+    "open_count": 1,
+    "median_closed_triage_minutes": 9,
+    "oldest_open_minutes": 45,
+    "timing_scope": "Illustrative manually assigned fixture times, not observed analyst performance"
+  },
+  "events": [
+    {
+      "event_id": "P01",
+      "truth_review_required": true,
+      "matched_rules": [
+        "01_encoded_powershell"
+      ],
+      "classification": "TP",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "N01",
+      "truth_review_required": false,
+      "matched_rules": [],
+      "classification": "TN",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "P02",
+      "truth_review_required": true,
+      "matched_rules": [
+        "02_office_wscript"
+      ],
+      "classification": "TP",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "N02",
+      "truth_review_required": false,
+      "matched_rules": [],
+      "classification": "TN",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "P03",
+      "truth_review_required": true,
+      "matched_rules": [
+        "03_run_key_write"
+      ],
+      "classification": "TP",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "N03",
+      "truth_review_required": false,
+      "matched_rules": [],
+      "classification": "TN",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "P04",
+      "truth_review_required": true,
+      "matched_rules": [
+        "04_public_task"
+      ],
+      "classification": "TP",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "N04",
+      "truth_review_required": false,
+      "matched_rules": [],
+      "classification": "TN",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "P05",
+      "truth_review_required": true,
+      "matched_rules": [
+        "05_security_log_clear"
+      ],
+      "classification": "TP",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "N05",
+      "truth_review_required": false,
+      "matched_rules": [],
+      "classification": "TN",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "P06",
+      "truth_review_required": true,
+      "matched_rules": [
+        "06_domain_admin_add"
+      ],
+      "classification": "TP",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "N06",
+      "truth_review_required": false,
+      "matched_rules": [],
+      "classification": "TN",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "P07",
+      "truth_review_required": true,
+      "matched_rules": [
+        "07_public_service"
+      ],
+      "classification": "TP",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "N07",
+      "truth_review_required": false,
+      "matched_rules": [],
+      "classification": "TN",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "P08",
+      "truth_review_required": true,
+      "matched_rules": [
+        "08_cloudtrail_stop_logging"
+      ],
+      "classification": "TP",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "N08",
+      "truth_review_required": false,
+      "matched_rules": [],
+      "classification": "TN",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "P09",
+      "truth_review_required": true,
+      "matched_rules": [
+        "09_iam_access_key"
+      ],
+      "classification": "TP",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "N09",
+      "truth_review_required": false,
+      "matched_rules": [],
+      "classification": "TN",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "P10",
+      "truth_review_required": true,
+      "matched_rules": [
+        "10_admin_policy_attachment"
+      ],
+      "classification": "TP",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "N10",
+      "truth_review_required": false,
+      "matched_rules": [],
+      "classification": "TN",
+      "reason": "Original Sigma labeled fixture"
+    },
+    {
+      "event_id": "C01",
+      "truth_review_required": false,
+      "matched_rules": [
+        "01_encoded_powershell"
+      ],
+      "classification": "FP",
+      "reason": "Approved admin script in this fictional change record; the rule only excludes a different account."
+    },
+    {
+      "event_id": "C02",
+      "truth_review_required": true,
+      "matched_rules": [],
+      "classification": "FN",
+      "reason": "Abbreviated encoded-command switch is missed by the exact rule string."
+    },
+    {
+      "event_id": "C03",
+      "truth_review_required": false,
+      "matched_rules": [
+        "05_security_log_clear"
+      ],
+      "classification": "FP",
+      "reason": "Approved log-reset maintenance in this fictional change record; event ID alone cannot see approval."
+    },
+    {
+      "event_id": "C04",
+      "truth_review_required": true,
+      "matched_rules": [],
+      "classification": "FN",
+      "reason": "A different cloud logging impairment action is outside the StopLogging-only rule."
+    },
+    {
+      "event_id": "C05",
+      "truth_review_required": false,
+      "matched_rules": [],
+      "classification": "TN",
+      "reason": "Ordinary document-to-browser action in this fixture."
+    }
+  ]
+}
