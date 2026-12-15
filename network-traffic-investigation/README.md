@@ -2,6 +2,8 @@
 
 This lab builds a **harmless, synthetic 30-packet PCAP** and analyzes it offline with real `tshark` and Suricata tools. The review sequence has DNS resolution, an HTTP text fetch, an HTTP POST with the literal body `demo=synthetic`, and a TLS ClientHello SNI for the same `.test` domain. A second client performs a benign DNS, HTTP health check, and TLS sequence. No socket is opened by the generator.
 
+A [second stage](public_capture/README.md) investigates a licensed public attack-simulation PCAPNG from OTRF with tshark. It preserves source hashes and packet-frame evidence, and documents a capture-length anomaly that would distort traffic-volume analysis.
+
 See the [analyst case report](build/case_report.md), [packet evidence CSV](build/packet_evidence.csv), [four Suricata alert summaries](build/suricata_alerts.json), [validation JSON](build/validation.json), and [PCAP](samples/synthetic_network.pcap). The report identifies each observation by frame number and states what cannot be concluded from this capture.
 
 ## Reproduce

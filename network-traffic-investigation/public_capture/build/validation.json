@@ -1,0 +1,31 @@
+{
+  "source_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/3b56ac68dc92608f79598439ef6dee60e77b53ef/datasets/atomic/windows/credential_access/network/empire_ninjacopy_dumping_ntds_dit_file_pcap.zip",
+  "archive_sha256": "323c0c0edb5fe6b8d93cc7dd2e2074ad3837cba70a6d4be0098840b9b7115597",
+  "pcap_sha256": "988d68afa7a6caa415cb153ea3769b5b001950575da680c757de2162ca876b46",
+  "capture_packets": 961,
+  "http_requests": 24,
+  "http_responses": 24,
+  "methods": {
+    "GET": 20,
+    "POST": 4
+  },
+  "paths": [
+    "/admin/get.php",
+    "/login/process.php",
+    "/news.php"
+  ],
+  "request_direction_consistent": true,
+  "response_direction_consistent": true,
+  "response_codes": [
+    "200"
+  ],
+  "median_get_interval_seconds": 5.125,
+  "large_response_frames": [
+    793
+  ],
+  "implausible_length_frames": [
+    306,
+    307
+  ],
+  "frame_count_warning": "Reported frame.len is implausible for two 42/60-byte captured ARP records; do not sum frame.len for traffic volume"
+}

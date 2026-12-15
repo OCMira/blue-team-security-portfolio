@@ -30,6 +30,9 @@ jobs:
       - name: Test network case regression
         working-directory: network-traffic-investigation
         run: python -m unittest discover -s tests -v
+      - name: Test public packet evidence export
+        working-directory: network-traffic-investigation/public_capture
+        run: python -m unittest discover -s tests -v
       - name: Test vulnerability operations
         working-directory: vulnerability-operations-lab
         run: python -m unittest discover -s tests -v

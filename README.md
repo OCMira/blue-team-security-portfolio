@@ -10,7 +10,7 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | [CaseWeaver Incident Capstone](caseweaver-incident-capstone/README.md) | Do email, endpoint, and cloud events form an escalation lead? | Two evidence-linked review cases, benign control, response playbook, and tests |
 | [KQL Detection Lab](sentinel-kql-detection-lab/README.md) | Which identity, Windows, and Entra audit events merit review? | Ten KQL queries executed against the public Log Analytics demo engine with synthetic data, exported results, and an analyst case |
 | [Endpoint Investigation Lab](endpoint-investigation-lab/README.md) | How do process trees, outbound connections, and persistence events form review leads? | Three synthetic attack paths, three benign controls, evidence-linked case report, and tests |
-| [Network Traffic Investigation](network-traffic-investigation/README.md) | Do DNS, HTTP, and TLS packets form a review sequence? | Synthetic PCAP, tshark frame evidence, Suricata alerts, benign control, and case report |
+| [Network Traffic Investigation](network-traffic-investigation/README.md) | What do synthetic and public packet captures actually show? | Synthetic DNS/HTTP/TLS case with Suricata controls, plus OTRF public PCAPNG review and capture-quality finding |
 | [Vulnerability Operations](vulnerability-operations-lab/README.md) | Which findings should owners fix first, and what proves closure? | Deduplicated scanner imports, risk-ranked owner queue, SLA dashboard, recheck decisions, and tests |
 | [Incident Response Desk Exercise](incident-response-tabletop/README.md) | How should a suspected phishing-to-cloud case be escalated and handled? | Two playbooks, scripted injects and decisions, evidence register, approval gate, situation report, and after-action review |
 | [Sigma Detection Pack](sigma-detection-pack/README.md) | Which Windows and AWS behaviors should generate review leads? | Ten pySigma-parsed rules, 20 labeled fixtures, regression tests, and false-positive notes |
@@ -121,7 +121,7 @@ The folders include pre-generated demo reports so a reviewer can inspect the res
 
 ## Scope and limitations
 
-- All homegrown sample emails, events, accounts, and findings are synthetic. The public telemetry case uses OTRF's captured attack-simulation logs with source attribution and an included licence.
+- All homegrown sample emails, events, accounts, and findings are synthetic. The public Windows telemetry and network cases use OTRF's captured attack-simulation data with source attribution and licence links.
 - The detection counts and test results describe these small fixtures only. They are not claims of production accuracy.
 - The tools produce analyst leads that require human validation before any response action.
 - No credentials or live customer logs are included.
