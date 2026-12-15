@@ -1,0 +1,63 @@
+{
+  "source_url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip",
+  "archive_sha256": "0af9e920220d746432f0972be83ad057629695540aecd68c15869d190786e1ae",
+  "records_reviewed": 184,
+  "event_counts": {
+    "Microsoft-Windows-Sysmon/Operational:1": 1,
+    "Microsoft-Windows-Sysmon/Operational:5": 3,
+    "Microsoft-Windows-Sysmon/Operational:7": 30,
+    "Microsoft-Windows-Sysmon/Operational:10": 68,
+    "Microsoft-Windows-Sysmon/Operational:11": 2,
+    "Microsoft-Windows-Sysmon/Operational:12": 29,
+    "Microsoft-Windows-Sysmon/Operational:13": 15,
+    "Security:1102": 1,
+    "Security:4656": 5,
+    "Security:4658": 10,
+    "Security:4663": 5,
+    "Security:4688": 1,
+    "Security:4689": 3,
+    "Security:4690": 5,
+    "Security:5156": 3,
+    "Security:5158": 3
+  },
+  "findings": [
+    {
+      "host": "WORKSTATION5",
+      "account": "WORKSTATION5\\wardog",
+      "process_guid": "{39e4a257-d4ad-5f8c-3303-000000000700}",
+      "process_id": "4824",
+      "parent_image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "\"C:\\Windows\\System32\\rundll32.exe\" C:\\windows\\System32\\comsvcs.dll MiniDump 756 C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp full",
+      "target": "lsass.exe",
+      "dump_path": "C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp",
+      "evidence_ids": [
+        "R017",
+        "R107",
+        "R075",
+        "R076",
+        "R074"
+      ],
+      "access_ids": [
+        "R074",
+        "R076"
+      ],
+      "file_ids": [
+        "R075"
+      ],
+      "assessment": "Process creation, LSASS access, and dump-file creation share a process GUID; dump contents and credential exposure are unverified"
+    }
+  ],
+  "other_process_access_events": 66,
+  "security_log_clear_context_ids": [
+    "R036"
+  ],
+  "clock_mismatch_count": 148,
+  "clock_mismatch_example_ids": [
+    "R037",
+    "R038",
+    "R039",
+    "R040",
+    "R041"
+  ],
+  "time_basis": "TimeCreated source-local values for order only; timezone and UtcTime disagreement unresolved"
+}

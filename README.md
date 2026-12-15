@@ -1,6 +1,6 @@
 # Blue Team Security Portfolio
 
-Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The twenty projects use synthetic data so their code, tests, and investigation outputs can be reviewed safely. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
+Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. Twenty projects use synthetic fixtures, and one investigates a public captured attack-simulation dataset. Their code, tests, and investigation outputs can be reviewed. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
 
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
@@ -24,6 +24,7 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | [Ransomware Precursor Hunt](ransomware-precursor-hunt/README.md) | Do process, service, backup, and file events form a concerning sequence? | Four-stage synthetic lead, approved maintenance control, partial-sequence control, and tests |
 | [Data-Transfer Investigation](data-transfer-investigation/README.md) | Does outbound volume plus DNS and file activity warrant exfiltration review? | Per-host baseline, three-source lead, sanctioned control, missing-history gap, and tests |
 | [Linux Host Investigation](linux-host-investigation/README.md) | Do SSH, sudo, cron, and connection records form a review sequence? | Parsed syslog, evidence-linked host case, approved exercise control, and tests |
+| [Public Telemetry Credential-Access Case](public-telemetry-credential-access/README.md) | What do captured Windows and Sysmon events establish about an LSASS dump attempt? | 184 OTRF lab records, five linked source rows, archive hash, timestamp-quality finding, and tests |
 
 ## Run the projects
 
@@ -110,13 +111,17 @@ data-transfer-investigation/
 linux-host-investigation/
   python -m unittest discover -s tests -v
   python linux_case.py
+
+public-telemetry-credential-access/
+  python -m unittest discover -s tests -v
+  python analyze.py
 ```
 
 The folders include pre-generated demo reports so a reviewer can inspect the results without running code. For SignalDesk, see the [analyst case study](signaldesk-soc-lab/docs/analyst-case-study.md) and [HTML dashboard](signaldesk-soc-lab/examples/demo/dashboard.html). The KQL lab has [exported validation results](sentinel-kql-detection-lab/build/demo_validation.json). For the other projects, see the `build/demo` folders.
 
 ## Scope and limitations
 
-- All sample emails, events, accounts, and findings are synthetic.
+- All homegrown sample emails, events, accounts, and findings are synthetic. The public telemetry case uses OTRF's captured attack-simulation logs with source attribution and an included licence.
 - The detection counts and test results describe these small fixtures only. They are not claims of production accuracy.
 - The tools produce analyst leads that require human validation before any response action.
 - No credentials or live customer logs are included.

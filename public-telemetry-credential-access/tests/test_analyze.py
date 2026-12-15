@@ -1,0 +1,39 @@
+import copy
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from analyze import ARCHIVE, analyze, load_capture
+
+
+class PublicTelemetryTests(unittest.TestCase):
+    def test_exact_evidence_chain_and_unmatched_access_events(self):
+        result = analyze(load_capture())
+        self.assertEqual(result["records_reviewed"], 184)
+        self.assertEqual(len(result["findings"]), 1)
+        self.assertEqual(result["findings"][0]["evidence_ids"], ["R017", "R107", "R075", "R076", "R074"])
+        self.assertEqual(result["findings"][0]["access_ids"], ["R074", "R076"])
+        self.assertEqual(result["other_process_access_events"], 66)
+        self.assertEqual(result["security_log_clear_context_ids"], ["R036"])
+        self.assertGreater(result["clock_mismatch_count"], 0)
+
+    def test_dump_file_or_process_guid_mismatch_breaks_chain(self):
+        records = load_capture()
+        missing_file = [item for item in records if item["source_row"] != 75]
+        self.assertEqual(analyze(missing_file)["findings"], [])
+        changed = copy.deepcopy(records)
+        next(item for item in changed if item["source_row"] == 107)["ProcessGuid"] = "different-guid"
+        self.assertEqual(analyze(changed)["findings"], [])
+
+    def test_archive_integrity_checked_before_analysis(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "changed.zip"
+            target.write_bytes(ARCHIVE.read_bytes() + b"changed")
+            with self.assertRaisesRegex(ValueError, "SHA-256 differs"):
+                load_capture(target)
+
+
+if __name__ == "__main__":
+    unittest.main()
