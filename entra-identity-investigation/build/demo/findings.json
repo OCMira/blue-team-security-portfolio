@@ -1,0 +1,120 @@
+{
+  "source": "Synthetic Entra-like normalized events, not a tenant export",
+  "event_count": 18,
+  "spray_leads": [
+    {
+      "ip": "203.0.113.60",
+      "users": [
+        "alice@northstar.test",
+        "bob@northstar.test",
+        "carol@northstar.test"
+      ],
+      "evidence": [
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "ENTRA-001",
+      "identity": "alice@northstar.test",
+      "priority": "high review",
+      "assessment": "Correlated lead; account compromise and causality remain unverified",
+      "stages": [
+        "failures_then_risky_success",
+        "app_consent",
+        "delegated_grant",
+        "role_grant",
+        "security_info",
+        "security_info_reset"
+      ],
+      "evidence": [
+        "S02",
+        "S03",
+        "S06",
+        "A00",
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "timeline": [
+        {
+          "id": "S02",
+          "time": "2026-12-15T09:04:00Z",
+          "source": "sign_in",
+          "activity": "failure",
+          "actor": "alice@northstar.test",
+          "target": "alice@northstar.test",
+          "detail": "IP=203.0.113.60; country=US; risk=none"
+        },
+        {
+          "id": "S03",
+          "time": "2026-12-15T09:05:00Z",
+          "source": "sign_in",
+          "activity": "failure",
+          "actor": "alice@northstar.test",
+          "target": "alice@northstar.test",
+          "detail": "IP=203.0.113.60; country=US; risk=none"
+        },
+        {
+          "id": "S06",
+          "time": "2026-12-15T09:10:00Z",
+          "source": "sign_in",
+          "activity": "success",
+          "actor": "alice@northstar.test",
+          "target": "alice@northstar.test",
+          "detail": "IP=203.0.113.60; country=US; risk=high"
+        },
+        {
+          "id": "A00",
+          "time": "2026-12-15T09:14:00Z",
+          "source": "audit",
+          "activity": "Admin deleted security info",
+          "actor": "admin@northstar.test",
+          "target": "alice@northstar.test",
+          "detail": "method=Authenticator app; approved_change=False"
+        },
+        {
+          "id": "A01",
+          "time": "2026-12-15T09:15:00Z",
+          "source": "audit",
+          "activity": "User registered security info",
+          "actor": "alice@northstar.test",
+          "target": "alice@northstar.test",
+          "detail": "method=Authenticator app; approved_change=False"
+        },
+        {
+          "id": "A02",
+          "time": "2026-12-15T09:20:00Z",
+          "source": "audit",
+          "activity": "Add member to role",
+          "actor": "admin@northstar.test",
+          "target": "alice@northstar.test",
+          "detail": "role=Global Administrator; approved_change=False"
+        },
+        {
+          "id": "A03",
+          "time": "2026-12-15T09:24:00Z",
+          "source": "audit",
+          "activity": "Consent to application",
+          "actor": "alice@northstar.test",
+          "target": "SyncBridge",
+          "detail": "scopes=['Mail.Read', 'offline_access']; approved_change=False"
+        },
+        {
+          "id": "A04",
+          "time": "2026-12-15T09:25:00Z",
+          "source": "audit",
+          "activity": "Add delegated permission grant",
+          "actor": "alice@northstar.test",
+          "target": "SyncBridge",
+          "detail": "scopes=['Mail.Read', 'offline_access']; approved_change=False"
+        }
+      ]
+    }
+  ]
+}
