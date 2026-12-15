@@ -1,0 +1,2 @@
+case_id,occurred_at_utc,discovered_at_utc,description,status,actions,reported_to
+CW-001,2026-12-01T09:00:00Z,2026-12-15T09:00:00Z,"Synthetic email, endpoint, and cloud review sequence",suspected incident in scripted exercise,evidence preserved; escalated; simulated containment approved; recovery checks requested,exercise_incident_lead

@@ -1,0 +1,11 @@
+id,at,inject_id,actor_role,action,evidence_ids,approval_id,rationale
+D01,2026-12-15T09:02:00Z,I01,exercise_analyst,preserve_evidence,M-001,,Retain the synthetic message record and header indicators before deciding scope.
+D02,2026-12-15T09:06:00Z,I02,exercise_analyst,preserve_evidence,E-001;E-002,,Retain process and network source records with timestamps.
+D03,2026-12-15T09:07:00Z,I02,exercise_analyst,escalate,M-001;E-001;E-002,,Email and endpoint correlation makes this a high-priority review lead; causality remains unproved.
+D04,2026-12-15T09:12:00Z,I03,exercise_analyst,preserve_evidence,C-001;C-002,,Preserve key creation and policy change before proposing access changes.
+D05,2026-12-15T09:17:00Z,I04,exercise_analyst,preserve_evidence,C-003,,Preserve the logging stop record and request independent log-source checks.
+D06,2026-12-15T09:22:00Z,I05,exercise_incident_lead,classify_suspected_incident,M-001;E-001;E-002;C-001;C-002;C-003,,Several concerning observations and a stated lack of approval warrant suspected-incident handling; the statement still needs verification.
+D07,2026-12-15T09:27:00Z,I06,exercise_analyst,propose_containment,E-001;E-002;C-001;C-002;C-003,,Propose staged host isolation and key revocation; preserve evidence and consult the service owner about business impact.
+D08,2026-12-15T09:29:00Z,I06,exercise_incident_lead,approve_containment,E-001;C-001;C-003,,"In this scripted exercise, authorize the limited simulated actions after the service-owner impact check."
+D09,2026-12-15T09:31:00Z,I06,exercise_analyst,simulate_containment,M-001;E-001;E-002;C-001;C-002;C-003,D08,Record a simulated isolation/key revocation step only; no system or account was changed.
+D10,2026-12-15T09:40:00Z,I06,exercise_incident_lead,request_recovery_validation,C-001;C-002;C-003,,"Require access-key inventory, role review, logging restoration, endpoint assessment, and enhanced monitoring before closure."

@@ -1,0 +1,7 @@
+evidence_id,source,source_time,preserved_at,custodian_role,decision_id,sha256_canonical_json,storage_note
+C-001,cloud,2026-12-01T09:20:00Z,2026-12-15T09:12:00Z,exercise_analyst,D04,12d8dc96c6adf2c46ffa428e06f419a6bc75ac0558ad5d2dae7af3afeae9a282,build/demo/evidence_items/C-001.json (synthetic canonical copy)
+C-002,cloud,2026-12-01T09:25:00Z,2026-12-15T09:12:00Z,exercise_analyst,D04,b0ce1c476b14f472999d5c87c79b39cf397ea04bb0b2aac6eba7ecc7d060ea5f,build/demo/evidence_items/C-002.json (synthetic canonical copy)
+C-003,cloud,2026-12-01T09:30:00Z,2026-12-15T09:17:00Z,exercise_analyst,D05,5cb80a7c1bfdfc7b1b26617ec4d53e81965e787291f67ee212d6be88de1c8be3,build/demo/evidence_items/C-003.json (synthetic canonical copy)
+E-001,endpoint,2026-12-01T09:05:00Z,2026-12-15T09:06:00Z,exercise_analyst,D02,dd32ff9767313ec28d41bf24d431ecd77b393b7c4ff18c8673bc813c5a7bbbe2,build/demo/evidence_items/E-001.json (synthetic canonical copy)
+E-002,endpoint,2026-12-01T09:08:00Z,2026-12-15T09:06:00Z,exercise_analyst,D02,0a37f4c21bbe18ec9632e17b6ed0b6c9c4c1f26e1feee3f2467a77e4aefa06ba,build/demo/evidence_items/E-002.json (synthetic canonical copy)
+M-001,email,2026-12-01T09:00:00Z,2026-12-15T09:02:00Z,exercise_analyst,D01,acd4d5692477ac852bd45bfc39e22c0a4ca0e4b533e1601e23ddbc7790625a48,build/demo/evidence_items/M-001.json (synthetic canonical copy)

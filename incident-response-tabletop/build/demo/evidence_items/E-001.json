@@ -1,0 +1,1 @@
+{"details":{"encoded_command":true,"host":"ws-17","image":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","parent_image":"WINWORD.EXE"},"id":"E-001","kind":"process_create","source":"endpoint","timestamp":"2026-12-01T09:05:00Z","user":"alex@northstar.test"}

@@ -1,0 +1,6 @@
+{"id":"I01","at":"2026-12-15T09:00:00Z","evidence_ids":["M-001"],"prompt":"A payroll-themed email was delivered. Decide whether to preserve and triage it."}
+{"id":"I02","at":"2026-12-15T09:05:00Z","evidence_ids":["E-001","E-002"],"prompt":"Endpoint telemetry shows encoded PowerShell and a connection to the email URL host."}
+{"id":"I03","at":"2026-12-15T09:10:00Z","evidence_ids":["C-001","C-002"],"prompt":"Cloud audit shows access-key creation and an administrator policy attachment for the same user."}
+{"id":"I04","at":"2026-12-15T09:15:00Z","evidence_ids":["C-003"],"prompt":"A cloud logging stop event appears. Consider evidence integrity and escalation."}
+{"id":"I05","at":"2026-12-15T09:20:00Z","evidence_ids":[],"prompt":"Facilitator statement: the change owner reports no approved ticket. This statement is unverified exercise context, not a source log."}
+{"id":"I06","at":"2026-12-15T09:25:00Z","evidence_ids":[],"prompt":"Facilitator statement: isolating ws-17 may interrupt a payroll deadline. State who can authorize containment and how to preserve evidence."}

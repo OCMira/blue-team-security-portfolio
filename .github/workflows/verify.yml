@@ -33,3 +33,6 @@ jobs:
       - name: Test vulnerability operations
         working-directory: vulnerability-operations-lab
         run: python -m unittest discover -s tests -v
+      - name: Test incident response exercise
+        working-directory: incident-response-tabletop
+        run: python -m unittest discover -s tests -v
