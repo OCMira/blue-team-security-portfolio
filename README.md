@@ -1,6 +1,6 @@
 # Blue Team Security Portfolio
 
-Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The portfolio has 22 projects: 21 use synthetic fixtures or controlled demos, and four also investigate public captured attack-simulation datasets. Their code, tests, and investigation outputs can be reviewed. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
+Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The portfolio has 23 projects: 21 use synthetic fixtures or controlled demos, and five also investigate public captured attack-simulation datasets. Their code, tests, and investigation outputs can be reviewed. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
 
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
@@ -26,6 +26,7 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | [Linux Host Investigation](linux-host-investigation/README.md) | Do SSH, sudo, cron, and connection records form a review sequence? | Parsed syslog, evidence-linked host case, approved exercise control, and tests |
 | [Security Event Ingestion Quality](ingestion-quality-lab/README.md) | Can captured logs from different systems be normalized without losing provenance or hiding clock problems? | 14,076 safe normalized records, three public source hashes, two Sysmon clock-offset clusters, AWS and Linux quality checks, tests |
 | [Public Telemetry Credential-Access Case](public-telemetry-credential-access/README.md) | What do captured Windows and Sysmon events establish about an LSASS dump attempt? | 184 OTRF lab records, five linked source rows, archive hash, timestamp-quality finding, and tests |
+| [SOC Shift Handover Pack](soc-handover-pack/README.md) | How can an incoming analyst take over two captured lab leads without losing uncertainty or source links? | Two handovers, 12 validated source references, priority rubric, escalation triggers, template, and tests |
 
 ## Run the projects
 
@@ -116,6 +117,10 @@ linux-host-investigation/
 public-telemetry-credential-access/
   python -m unittest discover -s tests -v
   python analyze.py
+
+soc-handover-pack/
+  python -m unittest discover -s tests -v
+  python validate_handover.py
 ```
 
 The folders include pre-generated demo reports so a reviewer can inspect the results without running code. For SignalDesk, see the [analyst case study](signaldesk-soc-lab/docs/analyst-case-study.md) and [HTML dashboard](signaldesk-soc-lab/examples/demo/dashboard.html). The KQL lab has [exported validation results](sentinel-kql-detection-lab/build/demo_validation.json). For the other projects, see the `build/demo` folders.

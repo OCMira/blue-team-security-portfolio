@@ -1,0 +1,180 @@
+{
+  "prepared_for": "SOC shift handover practice using public lab captures",
+  "prepared_date": "2026-12-16",
+  "cases": [
+    {
+      "case_id": "OTRF-WIN-001",
+      "title": "PowerShell network flow and named NTDS copy target",
+      "review_priority": "urgent_review",
+      "status": "open_for_validation",
+      "summary": "A captured lab PowerShell process owns an HTTP flow, logs a NinjaCopy command naming ntds.dit, and creates the named copy target. The copied bytes and outbound file transfer are unverified.",
+      "evidence": [
+        {
+          "dataset": "packet",
+          "ref": "8",
+          "field": "http.request.method",
+          "equals": "GET",
+          "observation": "First reviewed HTTP request on the flow."
+        },
+        {
+          "dataset": "host",
+          "ref": "123",
+          "field": "event_id",
+          "equals": "5156",
+          "observation": "Windows Filtering Platform ties the flow to PID 6448.",
+          "checks": {
+            "process_id": "6448"
+          }
+        },
+        {
+          "dataset": "host",
+          "ref": "1478",
+          "field": "event_id",
+          "equals": "1",
+          "observation": "Sysmon process start for the same PID and process GUID.",
+          "checks": {
+            "process_id": "6448",
+            "process_guid": "{fe86be69-80bd-64b8-d804-000000001000}"
+          }
+        },
+        {
+          "dataset": "host",
+          "ref": "9153",
+          "field": "target_filename",
+          "equals": "C:\\Windows\\Temp\\ntds-copy.dit",
+          "observation": "Sysmon file-create record for the named target.",
+          "checks": {
+            "event_id": "11",
+            "process_id": "6448",
+            "process_guid": "{fe86be69-80bd-64b8-d804-000000001000}"
+          }
+        },
+        {
+          "dataset": "host",
+          "ref": "12210",
+          "field": "source_path_named",
+          "equals": "True",
+          "observation": "PowerShell 800 logs a NinjaCopy command naming the source and target.",
+          "checks": {
+            "event_id": "800"
+          }
+        },
+        {
+          "dataset": "packet",
+          "ref": "28",
+          "field": "frame.comment",
+          "equals": "PID=4596",
+          "observation": "Packet PID comment conflicts with the host flow owner."
+        },
+        {
+          "dataset": "packet",
+          "ref": "832",
+          "field": "frame.comment",
+          "equals": "PID=2088",
+          "observation": "A second packet PID comment conflicts with the host flow owner."
+        }
+      ],
+      "known_limitations": [
+        "The host export and packet capture have conflicting clock representations; do not apply one global time correction.",
+        "File contents and hashes are unavailable, so this case does not prove copied database bytes or exfiltration.",
+        "Packet PID comments are annotations and cannot replace the WFP and Sysmon flow attribution."
+      ],
+      "next_actions": [
+        {
+          "owner_role": "incoming analyst",
+          "action": "Preserve and hash the named target if available in an authorized lab; compare it with the source file.",
+          "approval_required": true
+        },
+        {
+          "owner_role": "incident lead",
+          "action": "Request server-side logs and review HTTP body evidence in an isolated workflow.",
+          "approval_required": true
+        }
+      ],
+      "escalation_trigger": "Escalate promptly if an authorized review confirms sensitive file contents, credential exposure, or continued outbound activity.",
+      "actions_performed": "None; retrospective public lab analysis only."
+    },
+    {
+      "case_id": "OTRF-AWS-001",
+      "title": "Instance-role S3 object access review",
+      "review_priority": "standard_review",
+      "status": "open_for_validation",
+      "summary": "A captured AWS lab export links an EC2 role session to S3 list and GetObject requests. It does not show how the CLI obtained credentials or how many bytes, if any, were transferred.",
+      "evidence": [
+        {
+          "dataset": "aws",
+          "ref": "42",
+          "field": "event_name",
+          "equals": "AssumeRole",
+          "observation": "EC2 service assumes the instance role later seen in S3 records.",
+          "checks": {
+            "role_session": "i-0317f6c6b66ae9c40"
+          }
+        },
+        {
+          "dataset": "aws",
+          "ref": "45",
+          "field": "event_name",
+          "equals": "ListObjects",
+          "observation": "Assumed-role S3 bucket listing.",
+          "checks": {
+            "identity_arn": "arn:aws:sts::123456789123:assumed-role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0/i-0317f6c6b66ae9c40"
+          }
+        },
+        {
+          "dataset": "aws",
+          "ref": "80",
+          "field": "event_name",
+          "equals": "GetObject",
+          "observation": "First request naming ring.txt.",
+          "checks": {
+            "identity_arn": "arn:aws:sts::123456789123:assumed-role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0/i-0317f6c6b66ae9c40",
+            "object_key": "ring.txt"
+          }
+        },
+        {
+          "dataset": "aws",
+          "ref": "103",
+          "field": "event_name",
+          "equals": "GetObject",
+          "observation": "Second request naming ring.txt.",
+          "checks": {
+            "identity_arn": "arn:aws:sts::123456789123:assumed-role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0/i-0317f6c6b66ae9c40",
+            "object_key": "ring.txt"
+          }
+        }
+      ],
+      "control_evidence": [
+        {
+          "dataset": "aws",
+          "ref": "40",
+          "field": "role_session",
+          "equals": "i-044b1baf4c96e1b62",
+          "observation": "A different collector-role session is excluded from this S3 lead.",
+          "checks": {
+            "role_arn": "arn:aws:iam::123456789123:role/MordorLogCollectorStack-LogCollectorRole-1JJTG88NNY4KN"
+          }
+        }
+      ],
+      "known_limitations": [
+        "The source IP value is shared by IAM-user and assumed-role records; it cannot identify the caller here.",
+        "GetObject response fields are null and no object content or byte count is present.",
+        "Five source STS credential-response objects are excluded from the published safe export."
+      ],
+      "next_actions": [
+        {
+          "owner_role": "incoming analyst",
+          "action": "Confirm object access outcome, version, and request metrics in authoritative S3 and CloudTrail records.",
+          "approval_required": false
+        },
+        {
+          "owner_role": "cloud owner",
+          "action": "Check whether the role/session and AWS CLI use were approved for the instance.",
+          "approval_required": false
+        }
+      ],
+      "escalation_trigger": "Escalate if object content or destination evidence confirms unauthorized data access or role-credential misuse.",
+      "actions_performed": "None; retrospective public lab analysis only."
+    }
+  ]
+}
