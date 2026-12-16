@@ -1,6 +1,6 @@
 # Blue Team Security Portfolio
 
-Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. Twenty projects use synthetic fixtures, and three projects also investigate public captured attack-simulation datasets. Their code, tests, and investigation outputs can be reviewed. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
+Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The portfolio has 22 projects: 21 use synthetic fixtures or controlled demos, and four also investigate public captured attack-simulation datasets. Their code, tests, and investigation outputs can be reviewed. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
 
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
@@ -24,11 +24,12 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | [Ransomware Precursor Hunt](ransomware-precursor-hunt/README.md) | Do process, service, backup, and file events form a concerning sequence? | Four-stage synthetic lead, approved maintenance control, partial-sequence control, and tests |
 | [Data-Transfer Investigation](data-transfer-investigation/README.md) | Does outbound volume plus DNS and file activity warrant exfiltration review? | Per-host baseline, three-source lead, sanctioned control, missing-history gap, and tests |
 | [Linux Host Investigation](linux-host-investigation/README.md) | Do SSH, sudo, cron, and connection records form a review sequence? | Parsed syslog, evidence-linked host case, approved exercise control, and tests |
+| [Security Event Ingestion Quality](ingestion-quality-lab/README.md) | Can captured logs from different systems be normalized without losing provenance or hiding clock problems? | 14,076 safe normalized records, three public source hashes, two Sysmon clock-offset clusters, AWS and Linux quality checks, tests |
 | [Public Telemetry Credential-Access Case](public-telemetry-credential-access/README.md) | What do captured Windows and Sysmon events establish about an LSASS dump attempt? | 184 OTRF lab records, five linked source rows, archive hash, timestamp-quality finding, and tests |
 
 ## Run the projects
 
-Each project uses Python 3.10+ and the standard library. Start in the relevant folder:
+Most projects use Python 3.10+; see each README for tool and package requirements. Start in the relevant folder:
 
 ```text
 signaldesk-soc-lab/
@@ -121,7 +122,7 @@ The folders include pre-generated demo reports so a reviewer can inspect the res
 
 ## Scope and limitations
 
-- All homegrown sample emails, events, accounts, and findings are synthetic. The public Windows, network, and AWS cases use OTRF's captured attack-simulation data with source attribution and licence links.
+- All homegrown sample emails, events, accounts, and findings are synthetic. The public Windows, network, AWS, and ingestion cases use OTRF's captured attack-simulation data with source attribution and licence links.
 - The detection counts and test results describe these small fixtures only. They are not claims of production accuracy.
 - The tools produce analyst leads that require human validation before any response action.
 - No credentials or live customer logs are included.

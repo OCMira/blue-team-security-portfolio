@@ -1,0 +1,38 @@
+{
+  "normalized_records": 14076,
+  "unique_record_ids": 14076,
+  "source_counts": {
+    "aws": 103,
+    "email_synthetic": 2,
+    "linux": 2,
+    "windows": 13969
+  },
+  "time_quality_counts": {
+    "audit_epoch_complete": 2,
+    "exported_timestamp_only": 3626,
+    "untrusted_email_date_header": 2,
+    "utc_time_offset_+19h": 10121,
+    "utc_time_offset_-14h41m": 325
+  },
+  "time_quality_by_source": {
+    "aws": {
+      "exported_timestamp_only": 103
+    },
+    "email_synthetic": {
+      "untrusted_email_date_header": 2
+    },
+    "linux": {
+      "audit_epoch_complete": 2
+    },
+    "windows": {
+      "exported_timestamp_only": 3523,
+      "utc_time_offset_+19h": 10121,
+      "utc_time_offset_-14h41m": 325
+    }
+  },
+  "rejected_records": 0,
+  "aws_credential_response_records_omitted": 5,
+  "aws_source_order_time_inversions": 28,
+  "linux_raw_audit_lines": 12,
+  "linux_audit_groups": 2
+}

@@ -1,0 +1,23 @@
+{
+  "sources": {
+    "windows": {
+      "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/3b56ac68dc92608f79598439ef6dee60e77b53ef/datasets/atomic/windows/credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip",
+      "zip_sha256": "89bf86818a94eb093c8cc22482ea768b2595a807e86f8d557a44ce4c71bbe8c1",
+      "inner_sha256": "3133461c34c154c854fde13b440c83b0b457955d13c58c828a137bc2499f733f"
+    },
+    "aws": {
+      "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/3b56ac68dc92608f79598439ef6dee60e77b53ef/datasets/atomic/aws/collection/ec2_proxy_s3_exfiltration.zip",
+      "zip_sha256": "83cc349afa5672ae46fc38a824946b470f2f3fa39f22889b59dce9fda43fe74d",
+      "inner_sha256": "9cfc6675f59b666cee6e6f0bcb72b1034ea4bbcdaf19c0f02b3092317128289b"
+    },
+    "linux": {
+      "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/3b56ac68dc92608f79598439ef6dee60e77b53ef/datasets/atomic/linux/discovery/host/sh_arp_cache.zip",
+      "zip_sha256": "6527c420ed81314c1580542decb6a996e312673434e9fed2389035b06a3430b1",
+      "inner_sha256": "6a938e0a94f2f26c153e4c8a37ef0df960b2cb46147407fda00d0344e8f375fc"
+    }
+  },
+  "email_fixtures": {
+    "01_invoice_lure.eml": "9c13fa18af7c23707e51cb03ca9d904abc3b8c9b8679f89b544646aa435e965e",
+    "02_benign_notification.eml": "80fb39dbc162b1bdf08eeb421aad417effcf7cdce5c5d6d05162c5579062dfd5"
+  }
+}
