@@ -21,4 +21,6 @@ Three EC2 service `AssumeRole` records name the role/session later seen in eleve
 
 The dataset name describes exfiltration. These records alone do not show file contents, transferred bytes, an external destination, or how the CLI obtained role credentials. The case documents what to collect next before making an incident conclusion.
 
+The report renderer is also checked against altered lab rows. If a principal changes, an object key differs, an object request has an error, or a `GetObject` record is absent, it changes or withdraws the role/object-access conclusion instead of repeating the captured case's wording.
+
 **Interview summary:** “I verified a public 103-event AWS lab export, excluded five credential-response objects from my published evidence, and linked an EC2 instance role to eleven S3 API records. Two `GetObject` calls name one object, but the export has no response bytes or destination proof. I also found 28 timestamp-order reversals and an IP value shared by different identities, so I used event IDs and role/session fields to build the case.”

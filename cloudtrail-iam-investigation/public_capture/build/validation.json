@@ -24,6 +24,7 @@
   "s3_role_name": "MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0",
   "s3_role_session": "i-0317f6c6b66ae9c40",
   "s3_principal_consistent": true,
+  "s3_principal_count": 1,
   "s3_agent_families": [
     "aws-cli (Darwin user-agent)"
   ],

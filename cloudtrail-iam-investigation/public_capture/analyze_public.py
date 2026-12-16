@@ -89,12 +89,13 @@ def assess(rows: list[dict], credential_response_count: int) -> dict:
             "assume_role_count": len(assume), "matching_instance_role_assume_count": len(matching_assume),
             "other_role_assume_count": len(assume) - len(matching_assume),
             "s3_event_count": len(s3), "s3_action_counts": dict(sorted(Counter(row["event_name"] for row in s3).items())),
-            "s3_role_name": role, "s3_role_session": session, "s3_principal_consistent": len(roles) == 1,
+            "s3_role_name": role, "s3_role_session": session, "s3_principal_consistent": len(roles) == 1 and bool(role and session),
+            "s3_principal_count": len(roles),
             "s3_agent_families": sorted({row["agent_family"] for row in s3}),
             "get_object_keys": sorted({row["object_key"] for row in get}),
             "get_object_lines": [int(row["source_line"]) for row in get],
-            "get_object_no_error_code": all(not row["error_code"] for row in get),
-            "get_object_response_null": all(row["response_null"] in (True, "True") for row in get),
+            "get_object_no_error_code": bool(get) and all(not row["error_code"] for row in get),
+            "get_object_response_null": bool(get) and all(row["response_null"] in (True, "True") for row in get),
             "shared_source_ip_between_iam_user_and_role": bool({row["source_ip"] for row in human} & {row["source_ip"] for row in s3}),
             "credential_response_records_excluded_from_export": credential_response_count}
 
@@ -107,7 +108,7 @@ def report(result: dict, rows: list[dict]) -> str:
              f"- Source ZIP SHA-256: `{ARCHIVE_SHA256}`", f"- Inner JSON SHA-256: `{JSON_SHA256}`",
              f"- Captured records: {result['record_count']}; unique `eventID` values: {result['unique_event_id_count']}",
              f"- Export order has {result['source_order_time_inversions']} timestamp reversals; the timeline below is sorted by exported `@timestamp`.",
-             f"- Identity types: {result['identity_type_counts']['IAMUser']} IAM-user, {result['identity_type_counts']['AssumedRole']} assumed-role, and {result['identity_type_counts']['AWSService']} AWS-service records.", "", "## Evidence timeline", "",
+             f"- Identity types: {result['identity_type_counts'].get('IAMUser', 0)} IAM-user, {result['identity_type_counts'].get('AssumedRole', 0)} assumed-role, and {result['identity_type_counts'].get('AWSService', 0)} AWS-service records.", "", "## Evidence timeline", "",
              "| UTC (exported) | JSON line | Event ID | Action | Identity / target |", "| --- | ---: | --- | --- | --- |"]
     for row in selected:
         if row["event_name"] == "AssumeRole":
@@ -117,11 +118,30 @@ def report(result: dict, rows: list[dict]) -> str:
         elif row["event_name"] == "ListObjects":
             target = row["bucket"]
         else:
-            target = result["s3_role_name"] + " role"
+            target = role_and_session(row["identity_arn"])[0] + " role"
         lines.append(f"| {row['timestamp']} | {row['source_line']} | `{row['event_id']}` | {row['event_name']} | {target} |")
     lines += ["", "## Analyst assessment", "",
-              f"Five EC2 service `AssumeRole` records appear: {result['matching_instance_role_assume_count']} for the instance role/session later seen in S3 events and {result['other_role_assume_count']} for a separate collector role. All {result['s3_event_count']} S3 records use one assumed-role principal and an AWS CLI Darwin user-agent. They include {result['s3_action_counts']['ListBuckets']} `ListBuckets`, {result['s3_action_counts']['ListObjects']} `ListObjects`, and {result['s3_action_counts']['GetObject']} `GetObject` calls. Both `GetObject` records name `{result['get_object_keys'][0]}` and have no `errorCode`, but their `responseElements` are null. This supports a review lead for access to that object; it does not establish copied bytes or an off-account transfer.", "",
-              "The same `sourceIPAddress` value occurs in IAM-user and assumed-role records, so it cannot distinguish the origin of the S3 activity in this export. The AWS CLI Darwin user-agent differs from the EC2 service user-agent, but the capture does not show how credentials reached the CLI. An EC2 service assuming its instance role is not, by itself, proof of compromise. Verify instance profile ownership, role permissions, object access logs and any network or endpoint evidence before assigning intent.", "",
+              f"{result['assume_role_count']} `AssumeRole` records appear. {result['s3_event_count']} S3 records include {result['s3_action_counts'].get('ListBuckets', 0)} `ListBuckets`, {result['s3_action_counts'].get('ListObjects', 0)} `ListObjects`, and {result['s3_action_counts'].get('GetObject', 0)} `GetObject` calls."]
+    if result["s3_principal_consistent"]:
+        lines.append(f"All S3 records share one assumed-role principal. {result['matching_instance_role_assume_count']} role-assumption records match that role/session; {result['other_role_assume_count']} name another role/session.")
+    else:
+        lines.append(f"The S3 records have {result['s3_principal_count']} distinct principal value(s), but no single valid assumed-role/session chain is supported. Review each principal separately.")
+    if result["s3_agent_families"] == ["aws-cli (Darwin user-agent)"]:
+        lines.append("All S3 records carry an AWS CLI Darwin user-agent; this field alone does not establish how the CLI obtained credentials.")
+    else:
+        lines.append("S3 user-agent families: " + ", ".join(result["s3_agent_families"]) + ". Do not infer one client or credential path.")
+    get_count = result["s3_action_counts"].get("GetObject", 0)
+    if get_count:
+        keys = ", ".join(f"`{key}`" for key in result["get_object_keys"])
+        lines.append(f"The {get_count} `GetObject` records name {keys}. " +
+                     ("None has an `errorCode`. " if result["get_object_no_error_code"] else "At least one has an `errorCode`. ") +
+                     ("All have null `responseElements`. " if result["get_object_response_null"] else "Response fields are not uniformly null. ") +
+                     "The export does not establish copied bytes or an off-account transfer.")
+    else:
+        lines.append("No `GetObject` record is present; this export does not support an object-access lead.")
+    lines += ["",
+              ("The same `sourceIPAddress` value occurs in IAM-user and assumed-role records, so it cannot distinguish the origin of the S3 activity in this export. " if result["shared_source_ip_between_iam_user_and_role"] else "The exported IAM-user and assumed-role source IPs do not overlap. ") +
+              "An EC2 service assuming its instance role is not, by itself, proof of compromise. Verify instance profile ownership, role permissions, object access logs and any network or endpoint evidence before assigning intent.", "",
               "## Evidence handling and limits", "",
               f"The source contains {result['credential_response_records_excluded_from_export']} STS credential-response objects. The committed [safe event export](events.csv) excludes response bodies, session tokens, and access key IDs. It retains source line numbers and CloudTrail `eventID` references for reproduction. This is a selected public lab export with `@timestamp`, not a verified complete AWS account trail; event coverage, object contents, bytes, downstream destination, and authorization cannot be established here.", "",
               "For a permitted case, preserve authoritative CloudTrail data-event logs and S3 server access or request metrics, confirm the object version and request outcome, review instance telemetry and role credential use, and ask the account owner whether the CLI activity was approved. [AWS CloudTrail field guidance](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html) explains `eventID`, identity, source IP, and user-agent fields.", ""]

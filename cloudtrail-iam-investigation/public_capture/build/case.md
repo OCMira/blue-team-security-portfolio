@@ -31,9 +31,12 @@ Source: [OTRF AWS Cloud Bank Breach S3 lab export](https://raw.githubusercontent
 
 ## Analyst assessment
 
-Five EC2 service `AssumeRole` records appear: 3 for the instance role/session later seen in S3 events and 2 for a separate collector role. All 11 S3 records use one assumed-role principal and an AWS CLI Darwin user-agent. They include 2 `ListBuckets`, 7 `ListObjects`, and 2 `GetObject` calls. Both `GetObject` records name `ring.txt` and have no `errorCode`, but their `responseElements` are null. This supports a review lead for access to that object; it does not establish copied bytes or an off-account transfer.
+5 `AssumeRole` records appear. 11 S3 records include 2 `ListBuckets`, 7 `ListObjects`, and 2 `GetObject` calls.
+All S3 records share one assumed-role principal. 3 role-assumption records match that role/session; 2 name another role/session.
+All S3 records carry an AWS CLI Darwin user-agent; this field alone does not establish how the CLI obtained credentials.
+The 2 `GetObject` records name `ring.txt`. None has an `errorCode`. All have null `responseElements`. The export does not establish copied bytes or an off-account transfer.
 
-The same `sourceIPAddress` value occurs in IAM-user and assumed-role records, so it cannot distinguish the origin of the S3 activity in this export. The AWS CLI Darwin user-agent differs from the EC2 service user-agent, but the capture does not show how credentials reached the CLI. An EC2 service assuming its instance role is not, by itself, proof of compromise. Verify instance profile ownership, role permissions, object access logs and any network or endpoint evidence before assigning intent.
+The same `sourceIPAddress` value occurs in IAM-user and assumed-role records, so it cannot distinguish the origin of the S3 activity in this export. An EC2 service assuming its instance role is not, by itself, proof of compromise. Verify instance profile ownership, role permissions, object access logs and any network or endpoint evidence before assigning intent.
 
 ## Evidence handling and limits
 
