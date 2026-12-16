@@ -11,9 +11,11 @@ python -m unittest discover -s tests -v
 python analyze.py
 ```
 
-Read the [case report](build/demo/case.md) and [JSON analysis](build/demo/analysis.json). The script verifies the source archive checksum, numbers its rows, and links a Security 4688 process-creation record, Sysmon 1 process creation, two Sysmon 10 LSASS access records, and a Sysmon 11 dump-file creation through PID and process GUID. It excludes 66 other process-access events from that chain. Tests remove or corrupt the linking evidence to ensure the chain breaks.
+Read the [case report](build/demo/case.md) and [JSON analysis](build/demo/analysis.json). The script verifies the source archive checksum, numbers its rows, and links a Security 4688 process-creation record, Sysmon 1 process creation, two Sysmon 10 LSASS access records, and a Sysmon 11 dump-file creation. The Security/Sysmon process join checks host, PID, image, command line, and a five-second source-local time window; the access and file events also require matching host and process GUID. It excludes 66 other process-access events from that chain. Tests remove or corrupt the linking evidence, including same-PID records on a different host or outside the time window.
 
 One Security 1102 log-clear event appears earlier in the archive. It is retained as context rather than assigned to the process chain. `TimeCreated` and `UtcTime` disagree substantially in many records, so the report uses source-local `TimeCreated` for ordering only and makes no claim about exact UTC time.
+
+The five-second Security/Sysmon join window is suitable for this captured sequence, whose matching records are seven milliseconds apart. It is an analysis parameter, not a general rule for different log pipelines.
 
 **Analyst conclusion:** The linked records support a strong credential-dump *review lead*. The capture does not contain dump contents or prove credentials were recovered or used. A real analyst would validate process ancestry, file content/hash under safe handling, account activity, and log completeness before final disposition.
 

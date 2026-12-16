@@ -23,7 +23,8 @@ Source: [OTRF Security-Datasets attack-simulation capture](https://github.com/OT
 | 2020-10-18 07:50:06.001 | R076 | Microsoft-Windows-Sysmon/Operational / 10 | access to LSASS process |
 | 2020-10-18 07:50:06.025 | R074 | Microsoft-Windows-Sysmon/Operational / 10 | access to LSASS process |
 
-The Security 4688 record and Sysmon 1 record both identify PID 4824. The Sysmon 10 and 11 events link through the process GUID, avoiding a broad claim based on `rundll32.exe` alone.
+The Security 4688 and Sysmon 1 records match on host, PID 4824, image, command line, and a five-second source-local time window.
+The Sysmon 10 and 11 events link through the process GUID and host, avoiding a broad claim based on `rundll32.exe` alone.
 
 ## Context and limits
 

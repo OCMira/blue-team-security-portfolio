@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from analyze import ARCHIVE, analyze, load_capture
+from analyze import ARCHIVE, analyze, load_capture, report
 
 
 class PublicTelemetryTests(unittest.TestCase):
@@ -14,6 +14,7 @@ class PublicTelemetryTests(unittest.TestCase):
         self.assertEqual(result["records_reviewed"], 184)
         self.assertEqual(len(result["findings"]), 1)
         self.assertEqual(result["findings"][0]["evidence_ids"], ["R017", "R107", "R075", "R076", "R074"])
+        self.assertEqual(result["findings"][0]["security_ids"], ["R017"])
         self.assertEqual(result["findings"][0]["access_ids"], ["R074", "R076"])
         self.assertEqual(result["other_process_access_events"], 66)
         self.assertEqual(result["security_log_clear_context_ids"], ["R036"])
@@ -25,6 +26,23 @@ class PublicTelemetryTests(unittest.TestCase):
         self.assertEqual(analyze(missing_file)["findings"], [])
         changed = copy.deepcopy(records)
         next(item for item in changed if item["source_row"] == 107)["ProcessGuid"] = "different-guid"
+        self.assertEqual(analyze(changed)["findings"], [])
+
+    def test_reused_pid_or_wrong_host_does_not_link_security_record(self):
+        for field, value in (("Hostname", "OTHER-HOST"), ("CommandLine", "unrelated process"),
+                             ("TimeCreated", "2020-10-18 08:50:05.910"), ("NewProcessName", "C:\\Other.exe")):
+            changed = copy.deepcopy(load_capture())
+            next(item for item in changed if item["source_row"] == 17)[field] = value
+            evidence = analyze(changed)["findings"][0]["evidence_ids"]
+            self.assertNotIn("R017", evidence, field)
+            self.assertEqual(analyze(changed)["findings"][0]["security_ids"], [])
+            self.assertIn("No independent Security 4688 record", report(analyze(changed), changed))
+
+    def test_cross_host_access_and_file_do_not_link(self):
+        changed = copy.deepcopy(load_capture())
+        for item in changed:
+            if item["source_row"] in {74, 76, 75}:
+                item["Hostname"] = "OTHER-HOST"
         self.assertEqual(analyze(changed)["findings"], [])
 
     def test_archive_integrity_checked_before_analysis(self):
