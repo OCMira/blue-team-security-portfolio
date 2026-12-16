@@ -1,0 +1,18 @@
+{
+  "source_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/3b56ac68dc92608f79598439ef6dee60e77b53ef/datasets/atomic/windows/credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip",
+  "archive_sha256": "89bf86818a94eb093c8cc22482ea768b2595a807e86f8d557a44ce4c71bbe8c1",
+  "json_sha256": "3133461c34c154c854fde13b440c83b0b457955d13c58c828a137bc2499f733f",
+  "rule": "01_encoded_powershell",
+  "captured_sysmon_process_events": 16,
+  "encoded_switch_frames": [
+    1478
+  ],
+  "baseline_hit_lines": [],
+  "candidate_hit_lines": [
+    1478
+  ],
+  "synthetic_challenge_c02_baseline_hit": false,
+  "synthetic_challenge_c02_candidate_hit": true,
+  "candidate_change": "Add -enc with trailing space as an alternative CommandLine contains value; retain the same Image and approved-user checks",
+  "limits": "One attack-simulation capture and one synthetic challenge; no production precision or recall estimate"
+}

@@ -1,0 +1,17 @@
+source_line,process_guid,process_id,image,user,parent_image,encoded_switch,baseline_rule_hit,candidate_rule_hit
+1398,{fe86be69-80bd-64b8-d504-000000001000},6176,C:\Windows\System32\smartscreen.exe,PANDALAB\Administrator,C:\Windows\System32\svchost.exe,none,False,False
+1455,{fe86be69-80bd-64b8-d604-000000001000},5728,C:\Users\Administrator\Desktop\launcher.exe,PANDALAB\Administrator,C:\Windows\explorer.exe,none,False,False
+1465,{fe86be69-80bd-64b8-d704-000000001000},3680,C:\Windows\System32\svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\services.exe,none,False,False
+1478,{fe86be69-80bd-64b8-d804-000000001000},6448,C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,PANDALAB\Administrator,C:\Users\Administrator\Desktop\launcher.exe,-enc,False,True
+1485,{fe86be69-80bd-64b8-d904-000000001000},5348,C:\Windows\System32\svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\services.exe,none,False,False
+1511,{fe86be69-80bd-64b8-da04-000000001000},6592,C:\Windows\System32\conhost.exe,PANDALAB\Administrator,C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,none,False,False
+1654,{fe86be69-80be-64b8-db04-000000001000},1904,C:\Windows\System32\WerFault.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe,none,False,False
+1812,{fe86be69-80be-64b8-dd04-000000001000},3516,C:\Windows\System32\WerFault.exe,PANDALAB\Administrator,C:\Users\Administrator\Desktop\launcher.exe,none,False,False
+2765,{fe86be69-80c2-64b8-de04-000000001000},5736,C:\Windows\System32\wbem\WmiPrvSE.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe,none,False,False
+3536,{fe86be69-80ca-64b8-df04-000000001000},7164,C:\Windows\System32\wermgr.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe,none,False,False
+4051,{fe86be69-80d1-64b8-e004-000000001000},6904,C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe,NT AUTHORITY\SYSTEM,C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe,none,False,False
+4573,{fe86be69-80d8-64b8-e104-000000001000},5804,C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\services.exe,none,False,False
+6520,{fe86be69-80ec-64b8-e204-000000001000},6516,C:\Windows\System32\wbem\WmiPrvSE.exe,NT AUTHORITY\LOCAL SERVICE,C:\Windows\System32\svchost.exe,none,False,False
+6787,{fe86be69-80ec-64b8-e304-000000001000},6732,C:\Windows\System32\svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\services.exe,none,False,False
+7026,{fe86be69-80ef-64b8-e404-000000001000},824,C:\Windows\System32\wbem\WmiPrvSE.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe,none,False,False
+8674,{fe86be69-8101-64b8-e504-000000001000},2232,C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe,NT AUTHORITY\SYSTEM,C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe,none,False,False

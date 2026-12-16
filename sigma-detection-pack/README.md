@@ -4,6 +4,8 @@ Ten experimental Sigma rules cover Windows process creation, registry and event 
 
 This is a **detection engineering lab**, not deployed SIEM content. pySigma confirms parsing, while `verify_rules.py` checks a small documented subset of Sigma field modifiers and conditions against synthetic records. It does not convert rules for a Splunk, Elastic, or Sentinel backend, and it does not measure performance or false-positive rates in production.
 
+A [captured-event review](build/captured_rule_review.md) checks rule 01 against 16 Sysmon process starts from a pinned OTRF attack-simulation host archive. The existing exact-switch rule misses the one captured `-enc` PowerShell process; an unpromoted candidate alternative matches it and the earlier synthetic abbreviated-switch challenge. This is a coverage finding on a small lab capture, not a production recall estimate. The source archive and encoded command text are not republished.
+
 ## Reproduce
 
 Python 3.10+ with the pinned [requirements](requirements.txt):
@@ -12,9 +14,12 @@ Python 3.10+ with the pinned [requirements](requirements.txt):
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python verify_rules.py
+python captured_rule_review.py
 ```
 
 The pack uses the [Sigma rule specification](https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-rules-specification.md) for metadata, log sources, detections, fields, false-positive notes, severity, and tags. The local matcher supports equality, `contains`, `endswith`, `startswith`, `selection`, and `selection and not filter_approved`; it rejects unsupported expressions rather than silently guessing their meaning.
+
+`captured_rule_review.py` downloads and verifies the pinned OTRF host ZIP and JSON before evaluating captured Sysmon Event 1 records. Pass `--archive PATH` to use a predownloaded ZIP. Its [safe derived event export](build/captured_process_review.csv) preserves source line numbers, process identity, the command switch shape, and both rule outcomes without storing the original encoded command.
 
 ## Analyst review
 
