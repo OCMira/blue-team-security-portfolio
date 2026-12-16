@@ -1,0 +1,104 @@
+source_line,timestamp,event_id,event_name,event_source,identity_type,identity_arn,role_arn,role_session,source_ip,agent_family,bucket,object_key,error_code,response_null
+1,2020-09-14T00:44:23.000Z,fd4f1042-c7f6-4107-a6ee-d841d92596e7,DescribeInstanceTypes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+2,2020-09-14T00:44:24.000Z,a3d34faf-076e-44ff-b2f7-605d76705a81,DescribeInstances,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+3,2020-09-14T00:44:24.000Z,53bb6d95-8860-4dc1-8bd8-be013478fd8b,DescribeAddresses,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+4,2020-09-14T00:44:23.000Z,d51c533f-2427-4474-aef9-4169a23abf08,DescribeInstances,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+5,2020-09-14T00:44:24.000Z,1e2bf051-8907-4aa7-8aed-b67d6eb016d6,DescribeInstanceAttribute,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+6,2020-09-14T00:44:22.000Z,c2ea5356-3919-43de-8cec-0f2bbb83d33b,DescribeAccountAttributes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+7,2020-09-14T00:44:20.000Z,08995520-0ec9-4966-8ff5-22517e5a0a81,DescribeVolumes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+8,2020-09-14T00:44:23.000Z,d346cbee-47c4-4ebe-b8d0-377b75861523,DescribeInstanceCreditSpecifications,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+9,2020-09-14T00:44:20.000Z,5ac3e493-2666-4173-8514-f12b77eb147f,DescribeHosts,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+10,2020-09-14T00:44:20.000Z,2537a6ac-5b7f-461e-a886-6541a8c58291,DescribeInstances,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+11,2020-09-14T00:44:22.000Z,e7cf1dc4-7f77-45d0-968d-ba376307b4c7,DescribeInstances,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+12,2020-09-14T00:44:21.000Z,3403e605-0dc0-45de-a926-9a07386c2c36,DescribeLaunchTemplates,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+13,2020-09-14T00:44:20.000Z,ce9f76cc-8348-4b27-860b-8435f0e77881,DescribeLoadBalancers,elasticloadbalancing.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+14,2020-09-14T00:45:48.000Z,c4f43c05-86df-46ae-9cf6-a62fab8b2d9c,DescribeSnapshots,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+15,2020-09-14T00:45:36.000Z,d8fa1e48-d4ca-466a-9114-5f20f1940afa,DescribeVolumes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+16,2020-09-14T00:45:36.000Z,71700b54-b6cd-4a90-8e6c-e5e188bde594,DescribeVolumeStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+17,2020-09-14T00:45:36.000Z,950dd4fa-b004-405b-97fe-6898b9866ad7,DescribeVolumeStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+18,2020-09-14T00:45:30.000Z,f63d3cf4-5246-4ae6-8da0-5824a317d1f0,DescribeTags,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+19,2020-09-14T00:45:36.000Z,df57e2d9-44fe-4320-bd7c-1aee3a7dd7b2,DescribeVolumes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+20,2020-09-14T00:45:36.000Z,f3526d90-b015-4a09-addc-8c745e0838af,DescribeVolumes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+21,2020-09-14T00:45:36.000Z,97610454-719a-4904-8735-7590bc715f3c,DescribeVolumeStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+22,2020-09-14T00:45:30.000Z,0dfd94a8-7e4f-4f14-8b55-93810280aae8,DescribeTags,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+23,2020-09-14T00:45:30.000Z,b33e9e63-9ad9-412b-8bcb-b509d3756ec6,DescribeTags,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+24,2020-09-14T00:45:36.000Z,898658cd-ffee-4c5c-a504-ee2cec9a0cab,DescribeVolumes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+25,2020-09-14T00:45:36.000Z,4bbed25d-843a-4ad9-811c-835e8067f1b8,DescribeAvailabilityZones,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+26,2020-09-14T00:45:36.000Z,069f5832-34bf-474b-af68-f46af1def90a,DescribeTags,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+27,2020-09-14T00:45:36.000Z,dfb94fa0-1a0b-4641-8f79-87e648dc1bde,DescribeVolumes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+28,2020-09-14T00:45:36.000Z,46123a55-a05a-4795-81be-fcb0306e1486,DescribeVolumeStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+29,2020-09-14T00:45:36.000Z,ad9fac17-866b-4a2e-b15b-84c7c1a7fd7b,DescribeAvailabilityZones,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+30,2020-09-14T00:45:36.000Z,243e1796-b782-462e-b371-16455846443b,DescribeVolumeStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+31,2020-09-14T00:45:36.000Z,a1ad1d2c-4a8d-4804-b1d3-9a4fdedebf3f,DescribeVolumesModifications,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+32,2020-09-14T00:45:36.000Z,a4b522a4-3b1c-4b47-b470-b15b6493991c,DescribeVolumeStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+33,2020-09-14T00:45:36.000Z,af8f962a-79ad-470e-b955-7b4c07ffae6c,DescribeVolumes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+34,2020-09-14T00:44:24.000Z,c893a79b-12c6-4f21-9490-c4920a30fa14,DescribeInstanceStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+35,2020-09-14T00:44:23.000Z,71b87b90-4502-49ba-98cb-773bfb6a402f,DescribeInstanceTypes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+36,2020-09-14T00:44:23.000Z,b1f20335-d4d4-4d9c-a215-4f6e501a6a8b,DescribeAddresses,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+37,2020-09-14T00:44:22.000Z,c4c3837f-8613-49f9-b1b0-e71306f4a71d,DescribeAlarms,monitoring.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,other,,,,True
+38,2020-09-14T00:44:22.000Z,835fa1e2-8872-49f4-a838-eb9b8f14c1ec,DescribeAddresses,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+39,2020-09-14T00:44:24.000Z,56536abf-0dce-480a-afbe-3bc8e1f60198,GetEnrollmentStatus,compute-optimizer.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+40,2020-09-14T00:50:17.000Z,0f902c35-794c-4864-b2e0-3c4564b857b0,AssumeRole,sts.amazonaws.com,AWSService,,arn:aws:iam::123456789123:role/MordorLogCollectorStack-LogCollectorRole-1JJTG88NNY4KN,i-044b1baf4c96e1b62,ec2.amazonaws.com,EC2 service,,,,False
+41,2020-09-14T00:50:17.000Z,c9dd614e-0d2e-4c01-992a-eec74b38399b,AssumeRole,sts.amazonaws.com,AWSService,,arn:aws:iam::123456789123:role/MordorLogCollectorStack-LogCollectorRole-1JJTG88NNY4KN,i-044b1baf4c96e1b62,ec2.amazonaws.com,EC2 service,,,,False
+42,2020-09-14T00:48:30.000Z,1da77391-d4f7-4c3f-bc15-dcb4e5e1e4d8,AssumeRole,sts.amazonaws.com,AWSService,,arn:aws:iam::123456789123:role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0,i-0317f6c6b66ae9c40,ec2.amazonaws.com,EC2 service,,,,False
+43,2020-09-14T00:48:30.000Z,a2de2399-b9c8-494d-b76f-cb0c377784c5,AssumeRole,sts.amazonaws.com,AWSService,,arn:aws:iam::123456789123:role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0,i-0317f6c6b66ae9c40,ec2.amazonaws.com,EC2 service,,,,False
+44,2020-09-14T00:48:30.000Z,a3a3dded-7c27-42c0-a42d-891cdd436278,AssumeRole,sts.amazonaws.com,AWSService,,arn:aws:iam::123456789123:role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0,i-0317f6c6b66ae9c40,ec2.amazonaws.com,EC2 service,,,,False
+45,2020-09-14T01:00:33.000Z,bf575a0c-c344-4302-a468-00e6a84a127a,ListObjects,s3.amazonaws.com,AssumedRole,arn:aws:sts::123456789123:assumed-role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0/i-0317f6c6b66ae9c40,,,1.2.3.4,aws-cli (Darwin user-agent),mordors3stack-s3bucket-llp2yingx64a,,,True
+46,2020-09-14T01:00:53.000Z,5376677f-96d4-468a-9539-f0f7edbec349,ListObjects,s3.amazonaws.com,AssumedRole,arn:aws:sts::123456789123:assumed-role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0/i-0317f6c6b66ae9c40,,,1.2.3.4,aws-cli (Darwin user-agent),mordors3stack-s3bucket-llp2yingx64a,,,True
+47,2020-09-14T01:01:04.000Z,46937d3a-6d68-4ba2-9520-a2ecf06dca32,ListObjects,s3.amazonaws.com,AssumedRole,arn:aws:sts::123456789123:assumed-role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0/i-0317f6c6b66ae9c40,,,1.2.3.4,aws-cli (Darwin user-agent),mordors3stack-s3bucket-llp2yingx64a,,,True
+48,2020-09-14T00:57:43.000Z,eeebe333-536e-415c-841c-d027811f6a90,DescribeInstanceStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+49,2020-09-14T00:57:43.000Z,ed41e310-5179-4c31-a909-2fa5b7db1267,DescribeInstances,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+50,2020-09-14T00:57:43.000Z,0124fdcb-2a12-4352-9630-335728b8d79c,DescribeClassicLinkInstances,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+51,2020-09-14T00:57:41.000Z,ff86143e-b912-40bc-b9b6-2d471ea83d6d,DescribeInstanceAttribute,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+52,2020-09-14T00:57:42.000Z,47d313f7-079d-4297-b697-3f3e01a82c22,DescribeInstanceStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+53,2020-09-14T00:57:41.000Z,ce0f45a3-4711-4bf8-9607-ec78b1f7692e,DescribeInstances,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+54,2020-09-14T00:57:43.000Z,009ff682-4c44-4208-ae06-7672534d7d43,DescribeAddresses,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+55,2020-09-14T00:57:42.000Z,e4200a1e-2ef3-4f65-a63e-d1b3e1e65880,DescribeInstanceStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+56,2020-09-14T00:57:41.000Z,0ed1ffd7-2dba-46c6-abd6-6576a260a2fb,DescribeTags,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+57,2020-09-14T00:57:43.000Z,1135079b-1245-4047-8265-17aba78f4adb,DescribeInstanceAttribute,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+58,2020-09-14T00:57:41.000Z,f52a8af1-93fc-405e-9a8c-044392823255,DescribeInstances,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+59,2020-09-14T00:57:42.000Z,35c4a543-5c42-48f0-a737-b37e6fedf2e8,DescribeAddresses,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+60,2020-09-14T00:57:42.000Z,88ded0b0-4862-4be0-8b1d-e99beb0400a2,DescribeInstances,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+61,2020-09-14T00:57:43.000Z,4d44b8ae-31b8-423f-aeec-5eb293ebe15a,DescribeInstances,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+62,2020-09-14T00:57:42.000Z,f8c5d6b5-90d4-4cc4-931b-4fc6cb6614fb,DescribeVolumes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+63,2020-09-14T00:57:42.000Z,e44840be-9f5c-4ced-ac3a-d0200dcb4315,DescribeVolumeStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+64,2020-09-14T00:57:42.000Z,052b798c-e210-4e2f-8462-34dc448ee26b,DescribeInstanceStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+65,2020-09-14T00:57:43.000Z,61bd7b2e-72c1-455a-9736-c05528bafeb1,DescribeAddresses,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+66,2020-09-14T00:57:41.000Z,80b56b93-acfa-4aa4-8562-c4cd2eae3654,DescribeClassicLinkInstances,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+67,2020-09-14T00:57:43.000Z,c21afb56-c61a-4a4d-8568-0197eac184ea,DescribeInstanceAttribute,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+68,2020-09-14T00:57:44.000Z,bd13bf66-fccc-433f-be89-e54d4c5708d0,DescribeInstanceStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+69,2020-09-14T00:57:43.000Z,47c1b524-8acb-4000-89cc-77666d5c3f42,DescribeInstances,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+70,2020-09-14T00:57:44.000Z,5b7dbaf6-02ae-4cfd-b001-6f686c578836,DescribeVolumes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+71,2020-09-14T00:57:43.000Z,0bd33dc5-e7cf-46a0-80aa-c772fb0a6189,DescribeVolumeStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+72,2020-09-14T00:57:41.000Z,99a6b740-32ad-4038-83f7-033dc2b3b86a,DescribeAddresses,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+73,2020-09-14T00:57:42.000Z,5ddc2c39-e5c7-4130-84fc-11755e9f5f80,DescribeAlarms,monitoring.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,other,,,,True
+74,2020-09-14T00:57:41.000Z,4cc85d0b-89c1-4387-9796-cfec134eb32d,DescribeAccountAttributes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+75,2020-09-14T00:57:43.000Z,0fb7ad6d-d95b-4d7a-92e3-f917ad3a3f23,DescribeClassicLinkInstances,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+76,2020-09-14T00:57:41.000Z,25c6dc97-ec37-4ac0-8b80-73c53c8bced7,DescribeInstanceCreditSpecifications,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+77,2020-09-14T00:57:43.000Z,7404046f-0d0f-42dc-af38-1833120d0593,DescribeInstanceCreditSpecifications,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+78,2020-09-14T00:57:43.000Z,08528807-5f31-4eee-974e-c5a241685bf3,DescribeInstanceCreditSpecifications,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+79,2020-09-14T00:57:43.000Z,dfbb69c0-9279-45bb-91f7-786f7f8ff9ee,GetEnrollmentStatus,compute-optimizer.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+80,2020-09-14T01:02:34.000Z,771299cb-e200-4926-9604-c85358b30499,GetObject,s3.amazonaws.com,AssumedRole,arn:aws:sts::123456789123:assumed-role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0/i-0317f6c6b66ae9c40,,,1.2.3.4,aws-cli (Darwin user-agent),mordors3stack-s3bucket-llp2yingx64a,ring.txt,,True
+81,2020-09-14T01:02:34.000Z,2308e1b4-ed27-49fc-b6e4-cc9a612c1c13,ListObjects,s3.amazonaws.com,AssumedRole,arn:aws:sts::123456789123:assumed-role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0/i-0317f6c6b66ae9c40,,,1.2.3.4,aws-cli (Darwin user-agent),mordors3stack-s3bucket-llp2yingx64a,,,True
+82,2020-09-14T00:53:58.000Z,6b370685-beca-406d-8c8f-12923721a17e,DescribeLaunchTemplates,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+83,2020-09-14T00:53:58.000Z,62409375-a381-4dcd-ad13-cebad66e9244,DescribeAvailabilityZones,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+84,2020-09-14T00:53:58.000Z,735a92c8-4bb5-4cc6-bc76-d4aaca9ebd8b,DescribeVolumes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+85,2020-09-14T00:53:58.000Z,0db359e8-bd02-4328-87c3-5ff2a5e1c5d5,DescribeVolumeStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+86,2020-09-14T00:53:58.000Z,d4ea45a9-8fde-4938-9911-e743cb97a2a3,DescribeKeyPairs,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+87,2020-09-14T00:53:58.000Z,3096b6fd-66f1-49a7-8da8-e9af6b55939e,DescribeHosts,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+88,2020-09-14T00:53:58.000Z,ab9a1cbb-a698-4f6d-85d2-2bdc4b67f12c,DescribeInstanceStatus,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+89,2020-09-14T00:53:58.000Z,6e47bb14-a425-45d8-94da-8f0196ea93b2,DescribeInstances,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+90,2020-09-14T00:53:58.000Z,c573f313-0f35-4c68-a479-6daf7713a6e2,DescribePlacementGroups,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+91,2020-09-14T00:53:58.000Z,e27095b8-a9ed-4e1a-a8ac-0d07bf4cd970,DescribeAccountAttributes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+92,2020-09-14T00:53:58.000Z,2672c09f-b83d-4e9f-8c54-7db32a53c3bd,DescribeAccountAttributes,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+93,2020-09-14T00:53:58.000Z,febafbe4-bc57-412e-8aeb-a9a986f48882,DescribeSecurityGroups,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+94,2020-09-14T00:53:58.000Z,721f56fc-8e20-487a-826e-f0b374c98ac0,DescribeAddresses,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+95,2020-09-14T00:53:58.000Z,97998cf1-fdcf-4d73-9bd3-0a5753d0c6e2,DescribeLoadBalancers,elasticloadbalancing.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+96,2020-09-14T00:53:58.000Z,a4c6a7a0-5b91-4d64-8ac1-229f95f05c67,DescribeSnapshots,ec2.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+97,2020-09-14T00:53:58.000Z,0bfb4a18-6c30-4e64-81eb-0e195693eb69,DescribeLoadBalancers,elasticloadbalancing.amazonaws.com,IAMUser,arn:aws:iam::123456789123:user/pedro,,,1.2.3.4,EC2 console,,,,True
+98,2020-09-14T01:01:50.000Z,19d32cc1-edab-4b96-9a11-2cd7794b2527,ListBuckets,s3.amazonaws.com,AssumedRole,arn:aws:sts::123456789123:assumed-role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0/i-0317f6c6b66ae9c40,,,1.2.3.4,aws-cli (Darwin user-agent),,,,True
+99,2020-09-14T01:00:04.000Z,7d91ac29-614a-4af9-af5c-c5a80e63a0bb,ListBuckets,s3.amazonaws.com,AssumedRole,arn:aws:sts::123456789123:assumed-role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0/i-0317f6c6b66ae9c40,,,1.2.3.4,aws-cli (Darwin user-agent),,,,True
+100,2020-09-14T01:12:40.000Z,40266d7a-ea06-445b-875c-e17ea31b1bb4,ListObjects,s3.amazonaws.com,AssumedRole,arn:aws:sts::123456789123:assumed-role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0/i-0317f6c6b66ae9c40,,,1.2.3.4,aws-cli (Darwin user-agent),mordors3stack-s3bucket-llp2yingx64a,,,True
+101,2020-09-14T01:12:43.000Z,fddb4992-b7e8-4c4a-bce5-31fee5c25667,ListObjects,s3.amazonaws.com,AssumedRole,arn:aws:sts::123456789123:assumed-role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0/i-0317f6c6b66ae9c40,,,1.2.3.4,aws-cli (Darwin user-agent),mordors3stack-s3bucket-llp2yingx64a,,,True
+102,2020-09-14T01:13:20.000Z,e5a92162-e061-4d33-a39c-c2b8ec9dbf83,ListObjects,s3.amazonaws.com,AssumedRole,arn:aws:sts::123456789123:assumed-role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0/i-0317f6c6b66ae9c40,,,1.2.3.4,aws-cli (Darwin user-agent),mordors3stack-s3bucket-llp2yingx64a,,,True
+103,2020-09-14T01:13:20.000Z,edc2222c-5063-47fb-9fc0-c2ffb86b9d15,GetObject,s3.amazonaws.com,AssumedRole,arn:aws:sts::123456789123:assumed-role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0/i-0317f6c6b66ae9c40,,,1.2.3.4,aws-cli (Darwin user-agent),mordors3stack-s3bucket-llp2yingx64a,ring.txt,,True

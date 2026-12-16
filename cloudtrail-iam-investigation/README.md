@@ -2,6 +2,8 @@
 
 An offline SOC workflow for CloudTrail JSONL exports. It validates event IDs and UTC timestamps, identifies investigation leads, and writes a full event timeline plus case report. The original rules cover successful root login without MFA, access-key creation, attachment of the AWS AdministratorAccess policy, a public SSH/RDP ingress rule, and StopLogging. An expansion covers S3 public-access block reduction, a submitted unconditional public-read policy, a broad KMS decrypt policy, cross-account role assumption, DeleteTrail, and management-event selector changes. Failed API calls do not trigger successful-change findings.
 
+A [separate captured AWS lab stage](public_capture/README.md) analyzes 103 OTRF CloudTrail-style records, links an EC2 instance role to S3 list and object requests, and publishes only selected safe fields. Its source and limits differ from the synthetic IAM-change fixtures below.
+
 Run from this folder with Python 3.10+:
 
 ```powershell

@@ -1,12 +1,12 @@
 # Blue Team Security Portfolio
 
-Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. Twenty projects use synthetic fixtures, and two projects also investigate public captured attack-simulation datasets. Their code, tests, and investigation outputs can be reviewed. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
+Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. Twenty projects use synthetic fixtures, and three projects also investigate public captured attack-simulation datasets. Their code, tests, and investigation outputs can be reviewed. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
 
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
 | [SignalDesk SOC Lab](signaldesk-soc-lab/README.md) | Which Windows and Linux events warrant investigation? | Five ATT&CK-mapped alerts, evidence-linked cases, dashboard, and tests |
 | [MailShield Phishing Triage](mailshield-phishing-triage/README.md) | What indicators make an email suspicious? | Header and URL indicators, hashes, triage scores, and sample case notes |
-| [CloudTrail IAM Investigation](cloudtrail-iam-investigation/README.md) | Do cloud identity, storage, KMS, and logging changes form review leads? | Two synthetic cases, 11 findings in total, benign controls, event timelines, and investigation reports |
+| [CloudTrail IAM Investigation](cloudtrail-iam-investigation/README.md) | Do cloud identity, storage, KMS, and logging changes form review leads? | Two synthetic cases with 11 findings, plus a captured 103-event AWS role and S3 access case with safe exports |
 | [CaseWeaver Incident Capstone](caseweaver-incident-capstone/README.md) | Do email, endpoint, and cloud events form an escalation lead? | Two evidence-linked review cases, benign control, response playbook, and tests |
 | [KQL Detection Lab](sentinel-kql-detection-lab/README.md) | Which identity, Windows, and Entra audit events merit review? | Ten KQL queries executed against the public Log Analytics demo engine with synthetic data, exported results, and an analyst case |
 | [Endpoint Investigation Lab](endpoint-investigation-lab/README.md) | How do process trees, outbound connections, and persistence events form review leads? | Three synthetic attack paths, three benign controls, evidence-linked case report, and tests |
@@ -121,7 +121,7 @@ The folders include pre-generated demo reports so a reviewer can inspect the res
 
 ## Scope and limitations
 
-- All homegrown sample emails, events, accounts, and findings are synthetic. The public Windows telemetry and network cases use OTRF's captured attack-simulation data with source attribution and licence links.
+- All homegrown sample emails, events, accounts, and findings are synthetic. The public Windows, network, and AWS cases use OTRF's captured attack-simulation data with source attribution and licence links.
 - The detection counts and test results describe these small fixtures only. They are not claims of production accuracy.
 - The tools produce analyst leads that require human validation before any response action.
 - No credentials or live customer logs are included.
