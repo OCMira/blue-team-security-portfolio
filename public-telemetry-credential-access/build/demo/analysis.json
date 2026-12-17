@@ -47,6 +47,61 @@
       "file_ids": [
         "R075"
       ],
+      "lsass_target_guid": "{39e4a257-f131-5f8b-0c00-000000000700}",
+      "lsass_target_pid": "756",
+      "access_details": [
+        {
+          "source_id": "R074",
+          "granted_access": "0x1fffff",
+          "trace_modules": [
+            "comsvcs.dll",
+            "dbgcore.dll",
+            "kernel32.dll",
+            "ntdll.dll",
+            "rundll32.exe"
+          ]
+        },
+        {
+          "source_id": "R076",
+          "granted_access": "0x1410",
+          "trace_modules": [
+            "comsvcs.dll",
+            "kernel32.dll",
+            "kernelbase.dll",
+            "ntdll.dll",
+            "rundll32.exe"
+          ]
+        }
+      ],
+      "parent_guid": "{39e4a257-d445-5f8c-2c03-000000000700}",
+      "parent_support_ids": [
+        "R094",
+        "R108",
+        "R109",
+        "R110",
+        "R111",
+        "R112",
+        "R113",
+        "R114",
+        "R115",
+        "R116",
+        "R117",
+        "R118",
+        "R119",
+        "R120",
+        "R121",
+        "R122",
+        "R123",
+        "R124",
+        "R125",
+        "R126",
+        "R127",
+        "R128",
+        "R129",
+        "R130",
+        "R131"
+      ],
+      "parent_creation_ids": [],
       "assessment": "Process creation, LSASS access, and dump-file creation share a process GUID; dump contents and credential exposure are unverified"
     }
   ],

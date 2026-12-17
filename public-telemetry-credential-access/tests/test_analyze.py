@@ -16,6 +16,11 @@ class PublicTelemetryTests(unittest.TestCase):
         self.assertEqual(result["findings"][0]["evidence_ids"], ["R017", "R107", "R075", "R076", "R074"])
         self.assertEqual(result["findings"][0]["security_ids"], ["R017"])
         self.assertEqual(result["findings"][0]["access_ids"], ["R074", "R076"])
+        self.assertEqual(result["findings"][0]["lsass_target_pid"], "756")
+        self.assertEqual(result["findings"][0]["parent_creation_ids"], [])
+        self.assertEqual(len(result["findings"][0]["parent_support_ids"]), 25)
+        self.assertIn("comsvcs.dll", result["findings"][0]["access_details"][0]["trace_modules"])
+        self.assertEqual(result["findings"][0]["access_details"][0]["granted_access"], "0x1fffff")
         self.assertEqual(result["other_process_access_events"], 66)
         self.assertEqual(result["security_log_clear_context_ids"], ["R036"])
         self.assertGreater(result["clock_mismatch_count"], 0)
@@ -44,6 +49,37 @@ class PublicTelemetryTests(unittest.TestCase):
             if item["source_row"] in {74, 76, 75}:
                 item["Hostname"] = "OTHER-HOST"
         self.assertEqual(analyze(changed)["findings"], [])
+
+    def test_wrong_channel_source_pid_or_file_image_cannot_complete_chain(self):
+        for row, field, value in ((74, "Channel", "Security"),
+                                  (76, "SourceProcessId", 9999),
+                                  (75, "Channel", "Security"),
+                                  (75, "Image", "C:\\Other.exe")):
+            changed = copy.deepcopy(load_capture())
+            next(item for item in changed if item["source_row"] == row)[field] = value
+            findings = analyze(changed)["findings"]
+            if row == 75:
+                self.assertEqual(findings, [], f"{row} {field}")
+            else:
+                self.assertEqual(len(findings), 1, f"{row} {field}")
+                self.assertNotIn(f"R{row:03d}", findings[0]["access_ids"])
+
+    def test_conflicting_or_missing_lsass_identity_blocks_candidate(self):
+        for field, value in (("TargetProcessGUID", "different-guid"),
+                             ("TargetProcessGUID", None),
+                             ("TargetProcessId", 9999),
+                             ("TargetProcessId", None)):
+            changed = copy.deepcopy(load_capture())
+            next(item for item in changed if item["source_row"] == 76)[field] = value
+            self.assertEqual(analyze(changed)["findings"], [], field)
+
+    def test_non_sysmon_process_access_does_not_change_sysmon_count(self):
+        changed = copy.deepcopy(load_capture())
+        injected = copy.deepcopy(next(item for item in changed if item["source_row"] == 74))
+        injected["source_row"] = 185
+        injected["Channel"] = "Security"
+        changed.append(injected)
+        self.assertEqual(analyze(changed)["other_process_access_events"], 66)
 
     def test_archive_integrity_checked_before_analysis(self):
         with tempfile.TemporaryDirectory() as directory:

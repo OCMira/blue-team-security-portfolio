@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 ARCHIVE = ROOT / "source" / "psh_lsass_memory_dump_comsvcs.zip"
 EXPECTED_SHA256 = "0af9e920220d746432f0972be83ad057629695540aecd68c15869d190786e1ae"
 SOURCE_URL = "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip"
+SYSMON_CHANNEL = "Microsoft-Windows-Sysmon/Operational"
 
 
 def load_capture(path: Path = ARCHIVE) -> list[dict]:
@@ -28,6 +29,12 @@ def load_capture(path: Path = ARCHIVE) -> list[dict]:
 
 def source_id(record: dict) -> str:
     return f"R{record['source_row']:03d}"
+
+
+def call_trace_modules(record: dict) -> list[str]:
+    """Return module names, excluding paths, offsets, and raw stack details."""
+    return sorted({part.split("+", 1)[0].replace("/", "\\").rsplit("\\", 1)[-1].lower()
+                   for part in record.get("CallTrace", "").split("|") if part})
 
 
 def matches_security_process(security: dict, process: dict) -> bool:
@@ -47,21 +54,30 @@ def matches_security_process(security: dict, process: dict) -> bool:
 
 
 def analyze(records: list[dict]) -> dict:
-    processes = [item for item in records if item.get("Channel") == "Microsoft-Windows-Sysmon/Operational" and item.get("EventID") == 1 and
+    processes = [item for item in records if item.get("Channel") == SYSMON_CHANNEL and item.get("EventID") == 1 and
                  item.get("Image", "").lower().endswith("\\rundll32.exe") and "comsvcs.dll" in item.get("CommandLine", "").lower() and
                  "minidump" in item.get("CommandLine", "").lower()]
     findings = []
     for process in processes:
         guid = process["ProcessGuid"]
-        access = [item for item in records if item.get("Hostname") == process.get("Hostname") and
-                  item.get("EventID") == 10 and item.get("SourceProcessGUID") == guid and
+        access = [item for item in records if item.get("Channel") == SYSMON_CHANNEL and
+                  item.get("Hostname") == process.get("Hostname") and item.get("EventID") == 10 and
+                  item.get("SourceProcessGUID") == guid and item.get("SourceProcessId") == process.get("ProcessId") and
                   item.get("TargetImage", "").lower().endswith("\\lsass.exe")]
-        files = [item for item in records if item.get("Hostname") == process.get("Hostname") and
-                 item.get("EventID") == 11 and item.get("ProcessGuid") == guid and
+        files = [item for item in records if item.get("Channel") == SYSMON_CHANNEL and
+                 item.get("Hostname") == process.get("Hostname") and item.get("EventID") == 11 and
+                 item.get("ProcessGuid") == guid and item.get("Image", "").lower() == process.get("Image", "").lower() and
                  item.get("TargetFilename", "").lower().endswith(".dmp")]
-        if not access or not files:
+        target_guids = {item.get("TargetProcessGUID") for item in access}
+        target_pids = {item.get("TargetProcessId") for item in access}
+        if not access or not files or None in target_guids or None in target_pids or len(target_guids) != 1 or len(target_pids) != 1:
             continue
         security = [item for item in records if matches_security_process(item, process)]
+        parent_support = [item for item in records if item.get("Channel") == SYSMON_CHANNEL and
+                          item.get("Hostname") == process.get("Hostname") and
+                          item.get("ProcessGuid") == process.get("ParentProcessGuid") and
+                          item.get("ProcessId") == process.get("ParentProcessId") and
+                          item.get("Image", "").lower() == process.get("ParentImage", "").lower()]
         evidence = sorted([process] + access + files + security, key=lambda item: (item["TimeCreated"], item["source_row"]))
         findings.append({"host": process["Hostname"], "account": process.get("User", "unknown"), "process_guid": guid,
                          "process_id": process["ProcessId"], "parent_image": process.get("ParentImage", "unknown"),
@@ -69,6 +85,12 @@ def analyze(records: list[dict]) -> dict:
                          "evidence_ids": [source_id(item) for item in evidence],
                          "security_ids": [source_id(item) for item in security],
                          "access_ids": [source_id(item) for item in access], "file_ids": [source_id(item) for item in files],
+                         "lsass_target_guid": next(iter(target_guids)), "lsass_target_pid": next(iter(target_pids)),
+                         "access_details": [{"source_id": source_id(item), "granted_access": item.get("GrantedAccess"),
+                                             "trace_modules": call_trace_modules(item)} for item in access],
+                         "parent_guid": process.get("ParentProcessGuid"),
+                         "parent_support_ids": [source_id(item) for item in parent_support],
+                         "parent_creation_ids": [source_id(item) for item in parent_support if item.get("EventID") == 1],
                          "assessment": "Process creation, LSASS access, and dump-file creation share a process GUID; dump contents and credential exposure are unverified"})
     event_counts = {f"{channel}:{event_id}": count for (channel, event_id), count in sorted(Counter(
         (item.get("Channel", "unknown"), item.get("EventID", "unknown")) for item in records).items())}
@@ -80,7 +102,7 @@ def analyze(records: list[dict]) -> dict:
                 clock_mismatches.append(source_id(item))
     log_clear = [source_id(item) for item in records if item.get("Channel") == "Security" and item.get("EventID") == 1102]
     return {"source_url": SOURCE_URL, "archive_sha256": EXPECTED_SHA256, "records_reviewed": len(records), "event_counts": event_counts,
-            "findings": findings, "other_process_access_events": sum(item.get("EventID") == 10 for item in records) - sum(len(item["access_ids"]) for item in findings),
+            "findings": findings, "other_process_access_events": sum(item.get("Channel") == SYSMON_CHANNEL and item.get("EventID") == 10 for item in records) - sum(len(item["access_ids"]) for item in findings),
             "security_log_clear_context_ids": log_clear, "clock_mismatch_count": len(clock_mismatches),
             "clock_mismatch_example_ids": clock_mismatches[:5],
             "time_basis": "TimeCreated source-local values for order only; timezone and UtcTime disagreement unresolved"}
@@ -90,7 +112,7 @@ def report(result: dict, records: list[dict]) -> str:
     by_id = {source_id(item): item for item in records}
     lines = ["# Public telemetry: credential-access investigation", "", "Source: [OTRF Security-Datasets attack-simulation capture](" + result["source_url"] + "). The source archive is MIT-licensed; attribution and licence are included. This is captured lab telemetry, not a production incident or a TryHackMe/HTB completion.", "",
              f"- Archive SHA-256: `{result['archive_sha256']}`", f"- Records reviewed: {result['records_reviewed']}",
-             f"- Candidate process chains: {len(result['findings'])}", f"- Other Sysmon process-access events excluded by process GUID/target match: {result['other_process_access_events']}", ""]
+             f"- Candidate process chains: {len(result['findings'])}", f"- Other Sysmon process-access events outside the selected chain: {result['other_process_access_events']}", ""]
     for finding in result["findings"]:
         lines += [f"## {finding['host']}: LSASS dump review lead", "", f"- Account: `{finding['account']}`",
                   f"- Parent: `{finding['parent_image']}`", f"- Process GUID: `{finding['process_guid']}`; PID {finding['process_id']}",
@@ -106,6 +128,16 @@ def report(result: dict, records: list[dict]) -> str:
         else:
             lines += ["", "No independent Security 4688 record passed the process join; this lead rests on Sysmon evidence alone."]
         lines += ["The Sysmon 10 and 11 events link through the process GUID and host, avoiding a broad claim based on `rundll32.exe` alone.", ""]
+        lines += [f"The {len(finding['access_ids'])} LSASS access record(s) agree on target GUID `{finding['lsass_target_guid']}` and PID {finding['lsass_target_pid']}; their source PID also matches the selected rundll32 process.",
+                  "The access records report these masks and call-trace modules (module names only; a reported stack is not proof of DLL integrity):", "",
+                  "| Source row | GrantedAccess | Selected reported modules |", "| --- | --- | --- |"]
+        for detail in finding["access_details"]:
+            selected = [name for name in ("comsvcs.dll", "dbgcore.dll") if name in detail["trace_modules"]]
+            lines.append(f"| {detail['source_id']} | `{detail['granted_access']}` | {', '.join(selected) or 'neither selected module reported'} |")
+        parent_note = ("No parent Sysmon Event 1 appears in this archive, so its creation time and full ancestry cannot be independently reconstructed here."
+                       if not finding["parent_creation_ids"] else
+                       f"Parent creation is recorded at {', '.join(finding['parent_creation_ids'])}; earlier ancestry still needs separate validation.")
+        lines += ["", f"The child process records parent GUID `{finding['parent_guid']}`. {len(finding['parent_support_ids'])} other Sysmon records agree on that parent GUID, PID, host, and reported parent image (for example {', '.join(finding['parent_support_ids'][:3]) or 'none'}). {parent_note}", ""]
     lines += ["## Context and limits", "", f"A Security 1102 log-clear record appears at {', '.join(result['security_log_clear_context_ids']) or 'none'}. It predates the selected process chain and is context for review, not proven part of the same action.",
               f"{result['clock_mismatch_count']} records have a greater than one-minute difference between `TimeCreated` and `UtcTime`; example source rows: {', '.join(result['clock_mismatch_example_ids'])}. The report uses `TimeCreated` only to order records within this capture and does not assign an absolute UTC time.",
               "The capture records a `.dmp` file path and process access but does not include the file contents, prove valid credentials were recovered, or show who initiated the commands. Validate host image, process ancestry, file hash/content under safe handling, and related authentication activity in a real investigation.", ""]
