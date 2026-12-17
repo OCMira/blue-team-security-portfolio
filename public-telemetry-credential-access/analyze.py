@@ -53,6 +53,50 @@ def matches_security_process(security: dict, process: dict) -> bool:
             seconds_apart <= 5)
 
 
+def security_access_pairs(records: list[dict], process: dict, access: list[dict]) -> list[dict]:
+    """Corroborate Sysmon LSASS access with Security handle and use records."""
+    pairs = []
+    for sysmon in access:
+        requests = []
+        for event in records:
+            if event.get("Channel") != "Security" or event.get("EventID") != 4656:
+                continue
+            try:
+                same_pid = int(event.get("ProcessId", ""), 16) == int(process["ProcessId"])
+                seconds_apart = abs((datetime.fromisoformat(event["TimeCreated"]) -
+                                     datetime.fromisoformat(sysmon["TimeCreated"])).total_seconds())
+            except (TypeError, ValueError, KeyError):
+                continue
+            if (same_pid and seconds_apart <= 5 and event.get("Hostname") == process.get("Hostname") and
+                    (event.get("ProcessName") or "").lower() == (process.get("Image") or "").lower() and
+                    event.get("ObjectType") == "Process" and
+                    (event.get("ObjectName") or "").lower().endswith("\\lsass.exe") and
+                    (event.get("AccessMask") or "").lower() == (sysmon.get("GrantedAccess") or "").lower() and
+                    event.get("HandleId")):
+                requests.append(event)
+        for request in requests:
+            uses = []
+            for event in records:
+                if event.get("Channel") != "Security" or event.get("EventID") != 4663:
+                    continue
+                try:
+                    same_pid = int(event.get("ProcessId", ""), 16) == int(process["ProcessId"])
+                    seconds_apart = abs((datetime.fromisoformat(event["TimeCreated"]) -
+                                         datetime.fromisoformat(request["TimeCreated"])).total_seconds())
+                except (TypeError, ValueError, KeyError):
+                    continue
+                if (same_pid and seconds_apart <= 5 and event.get("Hostname") == request.get("Hostname") and
+                        (event.get("ProcessName") or "").lower() == (request.get("ProcessName") or "").lower() and
+                        event.get("ObjectType") == request.get("ObjectType") and
+                        (event.get("ObjectName") or "").lower() == (request.get("ObjectName") or "").lower() and
+                        event.get("HandleId") == request.get("HandleId") and
+                        event.get("SubjectLogonId") == request.get("SubjectLogonId")):
+                    uses.append(source_id(event))
+            pairs.append({"sysmon_access_id": source_id(sysmon), "request_id": source_id(request),
+                          "use_ids": uses, "handle_id": request["HandleId"], "requested_mask": request["AccessMask"]})
+    return pairs
+
+
 def analyze(records: list[dict]) -> dict:
     processes = [item for item in records if item.get("Channel") == SYSMON_CHANNEL and item.get("EventID") == 1 and
                  item.get("Image", "").lower().endswith("\\rundll32.exe") and "comsvcs.dll" in item.get("CommandLine", "").lower() and
@@ -88,6 +132,7 @@ def analyze(records: list[dict]) -> dict:
                          "lsass_target_guid": next(iter(target_guids)), "lsass_target_pid": next(iter(target_pids)),
                          "access_details": [{"source_id": source_id(item), "granted_access": item.get("GrantedAccess"),
                                              "trace_modules": call_trace_modules(item)} for item in access],
+                         "security_access_pairs": security_access_pairs(records, process, access),
                          "parent_guid": process.get("ParentProcessGuid"),
                          "parent_support_ids": [source_id(item) for item in parent_support],
                          "parent_creation_ids": [source_id(item) for item in parent_support if item.get("EventID") == 1],
@@ -128,12 +173,22 @@ def report(result: dict, records: list[dict]) -> str:
         else:
             lines += ["", "No independent Security 4688 record passed the process join; this lead rests on Sysmon evidence alone."]
         lines += ["The Sysmon 10 and 11 events link through the process GUID and host, avoiding a broad claim based on `rundll32.exe` alone.", ""]
-        lines += [f"The {len(finding['access_ids'])} LSASS access record(s) agree on target GUID `{finding['lsass_target_guid']}` and PID {finding['lsass_target_pid']}; their source PID also matches the selected rundll32 process.",
+        access_word = "record" if len(finding["access_ids"]) == 1 else "records"
+        agree_word = "agrees" if len(finding["access_ids"]) == 1 else "agree"
+        lines += [f"The {len(finding['access_ids'])} LSASS access {access_word} {agree_word} on target GUID `{finding['lsass_target_guid']}` and PID {finding['lsass_target_pid']}; the source PID also matches the selected rundll32 process.",
                   "The access records report these masks and call-trace modules (module names only; a reported stack is not proof of DLL integrity):", "",
                   "| Source row | GrantedAccess | Selected reported modules |", "| --- | --- | --- |"]
         for detail in finding["access_details"]:
             selected = [name for name in ("comsvcs.dll", "dbgcore.dll") if name in detail["trace_modules"]]
             lines.append(f"| {detail['source_id']} | `{detail['granted_access']}` | {', '.join(selected) or 'neither selected module reported'} |")
+        lines += ["", "### Independent Security audit corroboration", "",
+                  "[Security 4656](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4656) records request handles to a Process object named `lsass.exe`; [Security 4663](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4663) records report use of those same handle IDs. The joins check host, hex/decimal PID, process image, object path, handle ID, logon ID, mask, and a five-second source-local window. The masks are reported values, not a claim that credential bytes were recovered.", "",
+                  "| Sysmon 10 | Security 4656 | Security 4663 | Handle | Requested mask |",
+                  "| --- | --- | --- | --- | --- |"]
+        for pair in finding["security_access_pairs"]:
+            lines.append(f"| {pair['sysmon_access_id']} | {pair['request_id']} | {', '.join(pair['use_ids']) or 'none'} | `{pair['handle_id']}` | `{pair['requested_mask']}` |")
+        if not finding["security_access_pairs"]:
+            lines += ["", "No Security 4656 record passed the independent corroboration join."]
         parent_note = ("No parent Sysmon Event 1 appears in this archive, so its creation time and full ancestry cannot be independently reconstructed here."
                        if not finding["parent_creation_ids"] else
                        f"Parent creation is recorded at {', '.join(finding['parent_creation_ids'])}; earlier ancestry still needs separate validation.")

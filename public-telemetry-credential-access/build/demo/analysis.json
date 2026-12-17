@@ -73,6 +73,26 @@
           ]
         }
       ],
+      "security_access_pairs": [
+        {
+          "sysmon_access_id": "R074",
+          "request_id": "R006",
+          "use_ids": [
+            "R005"
+          ],
+          "handle_id": "0x170",
+          "requested_mask": "0x1fffff"
+        },
+        {
+          "sysmon_access_id": "R076",
+          "request_id": "R009",
+          "use_ids": [
+            "R003"
+          ],
+          "handle_id": "0x160",
+          "requested_mask": "0x1410"
+        }
+      ],
       "parent_guid": "{39e4a257-d445-5f8c-2c03-000000000700}",
       "parent_support_ids": [
         "R094",

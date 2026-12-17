@@ -21,6 +21,12 @@ class PublicTelemetryTests(unittest.TestCase):
         self.assertEqual(len(result["findings"][0]["parent_support_ids"]), 25)
         self.assertIn("comsvcs.dll", result["findings"][0]["access_details"][0]["trace_modules"])
         self.assertEqual(result["findings"][0]["access_details"][0]["granted_access"], "0x1fffff")
+        self.assertEqual(result["findings"][0]["security_access_pairs"], [
+            {"sysmon_access_id": "R074", "request_id": "R006", "use_ids": ["R005"],
+             "handle_id": "0x170", "requested_mask": "0x1fffff"},
+            {"sysmon_access_id": "R076", "request_id": "R009", "use_ids": ["R003"],
+             "handle_id": "0x160", "requested_mask": "0x1410"},
+        ])
         self.assertEqual(result["other_process_access_events"], 66)
         self.assertEqual(result["security_log_clear_context_ids"], ["R036"])
         self.assertGreater(result["clock_mismatch_count"], 0)
@@ -80,6 +86,24 @@ class PublicTelemetryTests(unittest.TestCase):
         injected["Channel"] = "Security"
         changed.append(injected)
         self.assertEqual(analyze(changed)["other_process_access_events"], 66)
+
+    def test_security_handle_request_requires_process_object_and_matching_mask(self):
+        for field, value in (("ProcessId", "0x9999"), ("Hostname", "OTHER-HOST"),
+                             ("ObjectName", "\\Device\\HarddiskVolume2\\Windows\\System32\\other.exe"),
+                             ("AccessMask", "0xdead")):
+            changed = copy.deepcopy(load_capture())
+            next(item for item in changed if item["source_row"] == 6)[field] = value
+            pairs = analyze(changed)["findings"][0]["security_access_pairs"]
+            self.assertEqual([pair["request_id"] for pair in pairs], ["R009"], field)
+
+    def test_security_handle_use_requires_same_handle_and_actor(self):
+        for field, value in (("HandleId", "0xffff"), ("SubjectLogonId", "0xffff"),
+                             ("ProcessName", "C:\\Other.exe")):
+            changed = copy.deepcopy(load_capture())
+            next(item for item in changed if item["source_row"] == 5)[field] = value
+            pairs = analyze(changed)["findings"][0]["security_access_pairs"]
+            self.assertEqual(pairs[0]["request_id"], "R006")
+            self.assertEqual(pairs[0]["use_ids"], [], field)
 
     def test_archive_integrity_checked_before_analysis(self):
         with tempfile.TemporaryDirectory() as directory:

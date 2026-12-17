@@ -26,13 +26,22 @@ Source: [OTRF Security-Datasets attack-simulation capture](https://github.com/OT
 The Security 4688 and Sysmon 1 records match on host, PID 4824, image, command line, and a five-second source-local time window.
 The Sysmon 10 and 11 events link through the process GUID and host, avoiding a broad claim based on `rundll32.exe` alone.
 
-The 2 LSASS access record(s) agree on target GUID `{39e4a257-f131-5f8b-0c00-000000000700}` and PID 756; their source PID also matches the selected rundll32 process.
+The 2 LSASS access records agree on target GUID `{39e4a257-f131-5f8b-0c00-000000000700}` and PID 756; the source PID also matches the selected rundll32 process.
 The access records report these masks and call-trace modules (module names only; a reported stack is not proof of DLL integrity):
 
 | Source row | GrantedAccess | Selected reported modules |
 | --- | --- | --- |
 | R074 | `0x1fffff` | comsvcs.dll, dbgcore.dll |
 | R076 | `0x1410` | comsvcs.dll |
+
+### Independent Security audit corroboration
+
+[Security 4656](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4656) records request handles to a Process object named `lsass.exe`; [Security 4663](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4663) records report use of those same handle IDs. The joins check host, hex/decimal PID, process image, object path, handle ID, logon ID, mask, and a five-second source-local window. The masks are reported values, not a claim that credential bytes were recovered.
+
+| Sysmon 10 | Security 4656 | Security 4663 | Handle | Requested mask |
+| --- | --- | --- | --- | --- |
+| R074 | R006 | R005 | `0x170` | `0x1fffff` |
+| R076 | R009 | R003 | `0x160` | `0x1410` |
 
 The child process records parent GUID `{39e4a257-d445-5f8c-2c03-000000000700}`. 25 other Sysmon records agree on that parent GUID, PID, host, and reported parent image (for example R094, R108, R109). No parent Sysmon Event 1 appears in this archive, so its creation time and full ancestry cannot be independently reconstructed here.
 
