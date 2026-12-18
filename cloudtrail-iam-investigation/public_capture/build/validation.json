@@ -14,6 +14,11 @@
   },
   "assume_role_count": 5,
   "matching_instance_role_assume_count": 3,
+  "matching_instance_role_assume_lines": [
+    42,
+    43,
+    44
+  ],
   "other_role_assume_count": 2,
   "s3_event_count": 11,
   "s3_action_counts": {
@@ -25,6 +30,8 @@
   "s3_role_session": "i-0317f6c6b66ae9c40",
   "s3_principal_consistent": true,
   "s3_principal_count": 1,
+  "s3_session_issuer_arn": "arn:aws:iam::123456789123:role/MordorNginxStack-BankingWAFRole-9S3E0UAE1MM0",
+  "s3_session_creation": "2020-09-14T00:48:30Z",
   "s3_agent_families": [
     "aws-cli (Darwin user-agent)"
   ],
@@ -38,5 +45,14 @@
   "get_object_no_error_code": true,
   "get_object_response_null": true,
   "shared_source_ip_between_iam_user_and_role": true,
-  "credential_response_records_excluded_from_export": 5
+  "credential_response_records_excluded_from_export": 5,
+  "credential_key_join": {
+    "s3_event_count": 11,
+    "s3_events_with_key_id": 11,
+    "s3_events_matching_matched_sts_response": 11,
+    "matched_sts_response_source_lines": [
+      44
+    ],
+    "all_s3_events_match_one_response_key": true
+  }
 }

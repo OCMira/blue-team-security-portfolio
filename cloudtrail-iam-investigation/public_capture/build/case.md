@@ -32,7 +32,8 @@ Source: [OTRF AWS Cloud Bank Breach S3 lab export](https://raw.githubusercontent
 ## Analyst assessment
 
 5 `AssumeRole` records appear. 11 S3 records include 2 `ListBuckets`, 7 `ListObjects`, and 2 `GetObject` calls.
-All S3 records share one assumed-role principal. 3 role-assumption records match that role/session; 2 name another role/session.
+All S3 records agree on one assumed-role ARN, account, principal ID, session issuer ARN, and session creation time `2020-09-14T00:48:30Z`. 3 prior EC2-service STS role-assumption records match the full issuer ARN, session, account, and creation time; 2 name another role/session. These fields establish role/session context independently of the credential-ID comparison below.
+An in-memory comparison found that all 11 S3 records use one access key ID matching the STS credential response at source line(s) 44. No access key ID, token, or key hash is published. This supports credential continuity within this selected capture, but does not show how the CLI obtained the credentials or who operated it.
 All S3 records carry an AWS CLI Darwin user-agent; this field alone does not establish how the CLI obtained credentials.
 The 2 `GetObject` records name `ring.txt`. None has an `errorCode`. All have null `responseElements`. The export does not establish copied bytes or an off-account transfer.
 
@@ -42,4 +43,4 @@ The same `sourceIPAddress` value occurs in IAM-user and assumed-role records, so
 
 The source contains 5 STS credential-response objects. The committed [safe event export](events.csv) excludes response bodies, session tokens, and access key IDs. It retains source line numbers and CloudTrail `eventID` references for reproduction. This is a selected public lab export with `@timestamp`, not a verified complete AWS account trail; event coverage, object contents, bytes, downstream destination, and authorization cannot be established here.
 
-For a permitted case, preserve authoritative CloudTrail data-event logs and S3 server access or request metrics, confirm the object version and request outcome, review instance telemetry and role credential use, and ask the account owner whether the CLI activity was approved. [AWS CloudTrail field guidance](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html) explains `eventID`, identity, source IP, and user-agent fields.
+For a permitted case, preserve authoritative CloudTrail data-event logs and S3 server access or request metrics, confirm the object version and request outcome, review instance telemetry and role credential use, and ask the account owner whether the CLI activity was approved. [AWS CloudTrail identity guidance](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-user-identity.html) explains assumed-role ARN, account, principal ID, and session issuer fields; [AWS STS logging guidance](https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html) explains role-assumption request fields.
