@@ -93,6 +93,24 @@
           "requested_mask": "0x1410"
         }
       ],
+      "core_sysmon_clock_offsets": [
+        {
+          "source_id": "R107",
+          "utc_minus_timecreated_seconds": 57599.993
+        },
+        {
+          "source_id": "R074",
+          "utc_minus_timecreated_seconds": 57599.969
+        },
+        {
+          "source_id": "R076",
+          "utc_minus_timecreated_seconds": 57599.962
+        },
+        {
+          "source_id": "R075",
+          "utc_minus_timecreated_seconds": 57599.962
+        }
+      ],
       "parent_guid": "{39e4a257-d445-5f8c-2c03-000000000700}",
       "parent_support_ids": [
         "R094",

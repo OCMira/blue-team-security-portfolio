@@ -25,7 +25,7 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | [Data-Transfer Investigation](data-transfer-investigation/README.md) | Does outbound volume plus DNS and file activity warrant exfiltration review? | Per-host baseline, three-source lead, sanctioned control, missing-history gap, and tests |
 | [Linux Host Investigation](linux-host-investigation/README.md) | Do SSH, sudo, cron, and connection records form a review sequence? | Parsed syslog, evidence-linked host case, approved exercise control, and tests |
 | [Security Event Ingestion Quality](ingestion-quality-lab/README.md) | Can captured logs from different systems be normalized without losing provenance or hiding clock problems? | 14,076 safe normalized records, three public source hashes, two Sysmon clock-offset clusters, AWS and Linux quality checks, tests |
-| [Public Telemetry Credential-Access Case](public-telemetry-credential-access/README.md) | What do captured Windows and Sysmon events establish about an LSASS dump attempt? | 184 OTRF lab records, five linked source rows, archive hash, timestamp-quality finding, and tests |
+| [Public Telemetry Credential-Access Case](public-telemetry-credential-access/README.md) | What do captured Windows and Sysmon events establish about an LSASS dump attempt? | 184 OTRF lab records, five core source rows, four corroborating Security handle records, archive hash, measured clock discrepancy, and tests |
 | [SOC Shift Handover Pack](soc-handover-pack/README.md) | How can an incoming analyst take over two captured lab leads without losing uncertainty or source links? | Two handovers, 12 validated source references, priority rubric, escalation triggers, template, and tests |
 
 ## Run the projects

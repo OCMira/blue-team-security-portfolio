@@ -27,6 +27,9 @@ class PublicTelemetryTests(unittest.TestCase):
             {"sysmon_access_id": "R076", "request_id": "R009", "use_ids": ["R003"],
              "handle_id": "0x160", "requested_mask": "0x1410"},
         ])
+        offsets = result["findings"][0]["core_sysmon_clock_offsets"]
+        self.assertEqual({item["source_id"] for item in offsets}, {"R074", "R075", "R076", "R107"})
+        self.assertTrue(all(57599.9 < item["utc_minus_timecreated_seconds"] < 57600.1 for item in offsets))
         self.assertEqual(result["other_process_access_events"], 66)
         self.assertEqual(result["security_log_clear_context_ids"], ["R036"])
         self.assertGreater(result["clock_mismatch_count"], 0)
@@ -104,6 +107,14 @@ class PublicTelemetryTests(unittest.TestCase):
             pairs = analyze(changed)["findings"][0]["security_access_pairs"]
             self.assertEqual(pairs[0]["request_id"], "R006")
             self.assertEqual(pairs[0]["use_ids"], [], field)
+
+    def test_report_clock_range_changes_with_source_clock(self):
+        changed = copy.deepcopy(load_capture())
+        process = next(item for item in changed if item["source_row"] == 107)
+        process["UtcTime"] = process["TimeCreated"]
+        rendered = report(analyze(changed), changed)
+        self.assertIn("ranges from 0.000 to 57599.969 seconds", rendered)
+        self.assertIn("not assigned to a timezone", rendered)
 
     def test_archive_integrity_checked_before_analysis(self):
         with tempfile.TemporaryDirectory() as directory:

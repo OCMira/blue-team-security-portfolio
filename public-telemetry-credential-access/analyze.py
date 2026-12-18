@@ -123,6 +123,9 @@ def analyze(records: list[dict]) -> dict:
                           item.get("ProcessId") == process.get("ParentProcessId") and
                           item.get("Image", "").lower() == process.get("ParentImage", "").lower()]
         evidence = sorted([process] + access + files + security, key=lambda item: (item["TimeCreated"], item["source_row"]))
+        core_sysmon_offsets = [{"source_id": source_id(item), "utc_minus_timecreated_seconds": round(
+            (datetime.fromisoformat(item["UtcTime"]) - datetime.fromisoformat(item["TimeCreated"])).total_seconds(), 3)}
+            for item in [process] + access + files if item.get("UtcTime") and item.get("TimeCreated")]
         findings.append({"host": process["Hostname"], "account": process.get("User", "unknown"), "process_guid": guid,
                          "process_id": process["ProcessId"], "parent_image": process.get("ParentImage", "unknown"),
                          "command_line": process["CommandLine"], "target": "lsass.exe", "dump_path": files[0]["TargetFilename"],
@@ -133,6 +136,7 @@ def analyze(records: list[dict]) -> dict:
                          "access_details": [{"source_id": source_id(item), "granted_access": item.get("GrantedAccess"),
                                              "trace_modules": call_trace_modules(item)} for item in access],
                          "security_access_pairs": security_access_pairs(records, process, access),
+                         "core_sysmon_clock_offsets": core_sysmon_offsets,
                          "parent_guid": process.get("ParentProcessGuid"),
                          "parent_support_ids": [source_id(item) for item in parent_support],
                          "parent_creation_ids": [source_id(item) for item in parent_support if item.get("EventID") == 1],
@@ -193,6 +197,11 @@ def report(result: dict, records: list[dict]) -> str:
                        if not finding["parent_creation_ids"] else
                        f"Parent creation is recorded at {', '.join(finding['parent_creation_ids'])}; earlier ancestry still needs separate validation.")
         lines += ["", f"The child process records parent GUID `{finding['parent_guid']}`. {len(finding['parent_support_ids'])} other Sysmon records agree on that parent GUID, PID, host, and reported parent image (for example {', '.join(finding['parent_support_ids'][:3]) or 'none'}). {parent_note}", ""]
+        if finding["core_sysmon_clock_offsets"]:
+            offsets = finding["core_sysmon_clock_offsets"]
+            low = min(item["utc_minus_timecreated_seconds"] for item in offsets)
+            high = max(item["utc_minus_timecreated_seconds"] for item in offsets)
+            lines += [f"For the {len(offsets)} core Sysmon records, `UtcTime` minus `TimeCreated` ranges from {low:.3f} to {high:.3f} seconds. The Security records have no `UtcTime` field, so the cross-channel joins use source-local `TimeCreated`; the offset is not assigned to a timezone.", ""]
     lines += ["## Context and limits", "", f"A Security 1102 log-clear record appears at {', '.join(result['security_log_clear_context_ids']) or 'none'}. It predates the selected process chain and is context for review, not proven part of the same action.",
               f"{result['clock_mismatch_count']} records have a greater than one-minute difference between `TimeCreated` and `UtcTime`; example source rows: {', '.join(result['clock_mismatch_example_ids'])}. The report uses `TimeCreated` only to order records within this capture and does not assign an absolute UTC time.",
               "The capture records a `.dmp` file path and process access but does not include the file contents, prove valid credentials were recovered, or show who initiated the commands. Validate host image, process ancestry, file hash/content under safe handling, and related authentication activity in a real investigation.", ""]

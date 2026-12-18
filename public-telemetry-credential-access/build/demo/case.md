@@ -45,6 +45,8 @@ The access records report these masks and call-trace modules (module names only;
 
 The child process records parent GUID `{39e4a257-d445-5f8c-2c03-000000000700}`. 25 other Sysmon records agree on that parent GUID, PID, host, and reported parent image (for example R094, R108, R109). No parent Sysmon Event 1 appears in this archive, so its creation time and full ancestry cannot be independently reconstructed here.
 
+For the 4 core Sysmon records, `UtcTime` minus `TimeCreated` ranges from 57599.962 to 57599.993 seconds. The Security records have no `UtcTime` field, so the cross-channel joins use source-local `TimeCreated`; the offset is not assigned to a timezone.
+
 ## Context and limits
 
 A Security 1102 log-clear record appears at R036. It predates the selected process chain and is context for review, not proven part of the same action.
