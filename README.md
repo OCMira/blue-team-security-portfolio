@@ -8,7 +8,7 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | [MailShield Phishing Triage](mailshield-phishing-triage/README.md) | What indicators make an email suspicious? | Header and URL indicators, hashes, triage scores, and sample case notes |
 | [CloudTrail IAM Investigation](cloudtrail-iam-investigation/README.md) | Do cloud identity, storage, KMS, and logging changes form review leads? | Two synthetic cases with 11 findings, plus a captured 103-event AWS case linking an STS response to 11 S3 calls by in-memory key ID comparison without publishing credential material |
 | [CaseWeaver Incident Capstone](caseweaver-incident-capstone/README.md) | Do email, endpoint, and cloud events form an escalation lead? | Two evidence-linked review cases, benign control, response playbook, and tests |
-| [KQL Detection Lab](sentinel-kql-detection-lab/README.md) | Which identity, Windows, and Entra audit events merit review? | Ten KQL queries executed against the public Log Analytics demo engine with synthetic data, exported results, and an analyst case |
+| [KQL Detection Lab](sentinel-kql-detection-lab/README.md) | Which identity, Windows, and Entra audit events merit review? | Ten KQL queries executed against the public Log Analytics demo engine with synthetic data, plus one query checked on a safe projection of captured Windows Security events |
 | [Endpoint Investigation Lab](endpoint-investigation-lab/README.md) | How do process trees, outbound connections, and persistence events form review leads? | Three synthetic attack paths, three benign controls, evidence-linked case report, and tests |
 | [Network Traffic Investigation](network-traffic-investigation/README.md) | What do synthetic packets and a captured host/network pair show? | Synthetic DNS/HTTP/TLS case with Suricata controls, plus OTRF packet-to-Windows event correlation and evidence-quality findings |
 | [Vulnerability Operations](vulnerability-operations-lab/README.md) | Which findings should owners fix first, and what proves closure? | Deduplicated scanner imports, risk-ranked owner queue, SLA dashboard, recheck decisions, and tests |
@@ -51,6 +51,8 @@ caseweaver-incident-capstone/
 
 sentinel-kql-detection-lab/
   python validate_demo.py
+  python captured_windows_validation.py
+  python -m unittest discover -s tests -v
 
 endpoint-investigation-lab/
   python -m unittest discover -s tests -v
@@ -123,7 +125,7 @@ soc-handover-pack/
   python validate_handover.py
 ```
 
-The folders include pre-generated demo reports so a reviewer can inspect the results without running code. For SignalDesk, see the [analyst case study](signaldesk-soc-lab/docs/analyst-case-study.md) and [HTML dashboard](signaldesk-soc-lab/examples/demo/dashboard.html). The KQL lab has [exported validation results](sentinel-kql-detection-lab/build/demo_validation.json). For the other projects, see the `build/demo` folders.
+The folders include pre-generated demo reports so a reviewer can inspect the results without running code. For SignalDesk, see the [analyst case study](signaldesk-soc-lab/docs/analyst-case-study.md) and [HTML dashboard](signaldesk-soc-lab/examples/demo/dashboard.html). The KQL lab has [synthetic validation results](sentinel-kql-detection-lab/build/demo_validation.json) and a [captured Windows review](sentinel-kql-detection-lab/docs/captured-windows-kql-review.md). For the other projects, see the `build/demo` folders.
 
 ## Scope and limitations
 

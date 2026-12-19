@@ -1,0 +1,35 @@
+{
+  "executed_at_utc": "2026-12-19T05:11:44.501299+00:00",
+  "source_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/3b56ac68dc92608f79598439ef6dee60e77b53ef/datasets/atomic/windows/credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip",
+  "archive_sha256": "89bf86818a94eb093c8cc22482ea768b2595a807e86f8d557a44ce4c71bbe8c1",
+  "json_sha256": "3133461c34c154c854fde13b440c83b0b457955d13c58c828a137bc2499f733f",
+  "host_records_scanned": 13969,
+  "captured_security_4688_rows": 17,
+  "query": "06_encoded_powershell.kql",
+  "data": "Safe derived switch shapes; synthetic TimeGenerated; public KQL demo engine",
+  "expected_evidence": [
+    "H00076"
+  ],
+  "observed_evidence": [
+    "H00076"
+  ],
+  "columns": [
+    "EventRecordId",
+    "TimeGenerated",
+    "Computer",
+    "Account",
+    "NewProcessName",
+    "CommandLine"
+  ],
+  "result_rows": [
+    [
+      "H00076",
+      "2026-12-19T05:10:43.6124775Z",
+      "DC01.pandalab.com",
+      "[redacted]",
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "-enc  [redacted]"
+    ]
+  ],
+  "passed": true
+}
