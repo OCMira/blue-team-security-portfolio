@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 import zipfile
 from collections import Counter
 from datetime import datetime
@@ -51,6 +52,50 @@ def matches_security_process(security: dict, process: dict) -> bool:
             (security.get("NewProcessName") or "").lower() == (process.get("Image") or "").lower() and
             (security.get("CommandLine") or "").lower() == (process.get("CommandLine") or "").lower() and
             seconds_apart <= 5)
+
+
+def log_clear_subject(message: str | None) -> dict | None:
+    """Read the sole Subject actor from this capture's human-formatted 1102 message."""
+    if not isinstance(message, str) or "Subject:" not in message:
+        return None
+    subject = message.split("Subject:", 1)[1]
+    fields = {}
+    for label, key in (("Account Name", "account"), ("Domain Name", "domain"), ("Logon ID", "logon_id")):
+        values = re.findall(rf"(?m)^[ \t]*{re.escape(label)}:[ \t]*([^\r\n]+)", subject)
+        if len(values) != 1:
+            return None
+        fields[key] = values[0].strip()
+    try:
+        fields["logon_id"] = int(fields["logon_id"], 16)
+    except ValueError:
+        return None
+    return fields
+
+
+def log_clear_session_links(records: list[dict], security_processes: list[dict]) -> list[dict]:
+    """Link 1102 and 4688 by host, actor, logon ID, and source-local proximity."""
+    links = []
+    for clear in records:
+        if clear.get("Channel") != "Security" or clear.get("EventID") != 1102:
+            continue
+        actor = log_clear_subject(clear.get("Message", ""))
+        if actor is None:
+            continue
+        for process in security_processes:
+            try:
+                seconds_before = (datetime.fromisoformat(process["TimeCreated"]) -
+                                  datetime.fromisoformat(clear["TimeCreated"])).total_seconds()
+                same_logon = actor["logon_id"] == int(process["SubjectLogonId"], 16)
+            except (KeyError, TypeError, ValueError):
+                continue
+            if (0 <= seconds_before <= 60 and clear.get("Hostname") == process.get("Hostname") and
+                    actor["account"].casefold() == (process.get("SubjectUserName") or "").casefold() and
+                    actor["domain"].casefold() == (process.get("SubjectDomainName") or "").casefold() and
+                    same_logon):
+                links.append({"log_clear_id": source_id(clear), "security_process_id": source_id(process),
+                              "seconds_before_process": round(seconds_before, 3),
+                              "matched_on": ["host", "account", "domain", "logon ID", "0-60 s source-local window"]})
+    return links
 
 
 def security_access_pairs(records: list[dict], process: dict, access: list[dict]) -> list[dict]:
@@ -136,6 +181,7 @@ def analyze(records: list[dict]) -> dict:
                          "access_details": [{"source_id": source_id(item), "granted_access": item.get("GrantedAccess"),
                                              "trace_modules": call_trace_modules(item)} for item in access],
                          "security_access_pairs": security_access_pairs(records, process, access),
+                         "log_clear_session_links": log_clear_session_links(records, security),
                          "core_sysmon_clock_offsets": core_sysmon_offsets,
                          "parent_guid": process.get("ParentProcessGuid"),
                          "parent_support_ids": [source_id(item) for item in parent_support],
@@ -202,7 +248,14 @@ def report(result: dict, records: list[dict]) -> str:
             low = min(item["utc_minus_timecreated_seconds"] for item in offsets)
             high = max(item["utc_minus_timecreated_seconds"] for item in offsets)
             lines += [f"For the {len(offsets)} core Sysmon records, `UtcTime` minus `TimeCreated` ranges from {low:.3f} to {high:.3f} seconds. The Security records have no `UtcTime` field, so the cross-channel joins use source-local `TimeCreated`; the offset is not assigned to a timezone.", ""]
-    lines += ["## Context and limits", "", f"A Security 1102 log-clear record appears at {', '.join(result['security_log_clear_context_ids']) or 'none'}. It predates the selected process chain and is context for review, not proven part of the same action.",
+    lines += ["## Context and limits", ""]
+    clear_links = [link for finding in result["findings"] for link in finding["log_clear_session_links"]]
+    if clear_links:
+        for link in clear_links:
+            lines.append(f"Security 1102 {link['log_clear_id']} reports the audit log was cleared {link['seconds_before_process']:.3f} seconds before Security 4688 {link['security_process_id']}. Its human-formatted Subject block matches the process creator's host, account, domain, and Logon ID. [Microsoft documents 1102 as a log-clear event](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102) and [4688 Logon ID as a correlation field](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4688). This supports a shared logon-session review lead, not proof that the rundll32 process cleared the log or that the clear was intended to conceal this activity.")
+    else:
+        lines.append(f"A Security 1102 log-clear record appears at {', '.join(result['security_log_clear_context_ids']) or 'none'}. No same-session link to the selected process passed the actor, host, Logon ID, and time checks.")
+    lines += ["",
               f"{result['clock_mismatch_count']} records have a greater than one-minute difference between `TimeCreated` and `UtcTime`; example source rows: {', '.join(result['clock_mismatch_example_ids'])}. The report uses `TimeCreated` only to order records within this capture and does not assign an absolute UTC time.",
               "The capture records a `.dmp` file path and process access but does not include the file contents, prove valid credentials were recovered, or show who initiated the commands. Validate host image, process ancestry, file hash/content under safe handling, and related authentication activity in a real investigation.", ""]
     return "\n".join(lines)

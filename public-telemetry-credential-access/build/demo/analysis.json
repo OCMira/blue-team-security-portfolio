@@ -93,6 +93,20 @@
           "requested_mask": "0x1410"
         }
       ],
+      "log_clear_session_links": [
+        {
+          "log_clear_id": "R036",
+          "security_process_id": "R017",
+          "seconds_before_process": 26.134,
+          "matched_on": [
+            "host",
+            "account",
+            "domain",
+            "logon ID",
+            "0-60 s source-local window"
+          ]
+        }
+      ],
       "core_sysmon_clock_offsets": [
         {
           "source_id": "R107",

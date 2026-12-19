@@ -49,6 +49,7 @@ For the 4 core Sysmon records, `UtcTime` minus `TimeCreated` ranges from 57599.9
 
 ## Context and limits
 
-A Security 1102 log-clear record appears at R036. It predates the selected process chain and is context for review, not proven part of the same action.
+Security 1102 R036 reports the audit log was cleared 26.134 seconds before Security 4688 R017. Its human-formatted Subject block matches the process creator's host, account, domain, and Logon ID. [Microsoft documents 1102 as a log-clear event](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102) and [4688 Logon ID as a correlation field](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4688). This supports a shared logon-session review lead, not proof that the rundll32 process cleared the log or that the clear was intended to conceal this activity.
+
 148 records have a greater than one-minute difference between `TimeCreated` and `UtcTime`; example source rows: R037, R038, R039, R040, R041. The report uses `TimeCreated` only to order records within this capture and does not assign an absolute UTC time.
 The capture records a `.dmp` file path and process access but does not include the file contents, prove valid credentials were recovered, or show who initiated the commands. Validate host image, process ancestry, file hash/content under safe handling, and related authentication activity in a real investigation.

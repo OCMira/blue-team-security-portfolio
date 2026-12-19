@@ -32,7 +32,26 @@ class PublicTelemetryTests(unittest.TestCase):
         self.assertTrue(all(57599.9 < item["utc_minus_timecreated_seconds"] < 57600.1 for item in offsets))
         self.assertEqual(result["other_process_access_events"], 66)
         self.assertEqual(result["security_log_clear_context_ids"], ["R036"])
+        self.assertEqual(result["findings"][0]["log_clear_session_links"], [{
+            "log_clear_id": "R036", "security_process_id": "R017", "seconds_before_process": 26.134,
+            "matched_on": ["host", "account", "domain", "logon ID", "0-60 s source-local window"]}])
         self.assertGreater(result["clock_mismatch_count"], 0)
+
+    def test_log_clear_session_claim_withdraws_when_actor_or_time_changes(self):
+        for row, field, value in ((36, "Hostname", "OTHER-HOST"),
+                                  (36, "TimeCreated", "2020-10-18 07:48:00.000"),
+                                  (36, "Message", "The audit log was cleared; Subject unavailable"),
+                                  (36, "Message", None),
+                                  (17, "SubjectUserName", "different-user"),
+                                  (17, "SubjectDomainName", "OTHER-DOMAIN"),
+                                  (17, "SubjectLogonId", "0xdead")):
+            changed = copy.deepcopy(load_capture())
+            next(item for item in changed if item["source_row"] == row)[field] = value
+            result = analyze(changed)
+            with self.subTest(row=row, field=field):
+                self.assertEqual(result["findings"][0]["log_clear_session_links"], [])
+                self.assertIn("No same-session link", report(result, changed))
+                self.assertNotIn("shared logon-session review lead", report(result, changed))
 
     def test_dump_file_or_process_guid_mismatch_breaks_chain(self):
         records = load_capture()
