@@ -7,6 +7,7 @@ import io
 import json
 import urllib.request
 import zipfile
+from datetime import datetime
 from pathlib import Path
 
 from verify_rules import load_rules, matches
@@ -18,7 +19,7 @@ JSON_SHA256 = "3133461c34c154c854fde13b440c83b0b457955d13c58c828a137bc2499f733f"
 RULE_NAME = "01_encoded_powershell"
 
 
-def source_events(archive_path: Path | None = None) -> list[tuple[int, dict]]:
+def source_records(archive_path: Path | None = None) -> list[tuple[int, dict]]:
     if archive_path:
         data = archive_path.read_bytes()
     else:
@@ -33,12 +34,7 @@ def source_events(archive_path: Path | None = None) -> list[tuple[int, dict]]:
         raw = archive.read(names[0])
     if hashlib.sha256(raw).hexdigest() != JSON_SHA256:
         raise ValueError("host JSON hash mismatch")
-    selected = []
-    for line_no, line in enumerate(raw.splitlines(), 1):
-        event = json.loads(line)
-        if event.get("Channel") == "Microsoft-Windows-Sysmon/Operational" and event.get("EventID") == 1:
-            selected.append((line_no, event))
-    return selected
+    return [(line_no, json.loads(line)) for line_no, line in enumerate(raw.splitlines(), 1)]
 
 
 def candidate_rule(rule: dict) -> dict:
@@ -53,7 +49,32 @@ def sigma_event(source: dict) -> dict:
                        "User": source.get("User", ""), "ParentImage": source.get("ParentImage", "")}}
 
 
-def review(events: list[tuple[int, dict]], rule: dict) -> tuple[list[dict], dict]:
+def corroborate_security(process_line: int, process: dict,
+                         security_events: list[tuple[int, dict]]) -> list[dict]:
+    """Require source-local identity, command, and time agreement across channels."""
+    matches_4688 = []
+    for line_no, event in security_events:
+        if event.get("Channel") != "Security" or event.get("EventID") != 4688:
+            continue
+        try:
+            same_pid = int(event["NewProcessId"], 16) == int(process["ProcessId"])
+            seconds_apart = abs((datetime.fromisoformat(event["TimeCreated"].replace("Z", "+00:00")) -
+                                   datetime.fromisoformat(process["TimeCreated"].replace("Z", "+00:00"))).total_seconds())
+        except (KeyError, TypeError, ValueError):
+            continue
+        security_user = f"{event.get('SubjectDomainName', '')}\\{event.get('SubjectUserName', '')}"
+        if (same_pid and seconds_apart <= 5 and event.get("Hostname") == process.get("Hostname") and
+                (event.get("NewProcessName") or "").casefold() == (process.get("Image") or "").casefold() and
+                (event.get("CommandLine") or "") == (process.get("CommandLine") or "") and
+                security_user.casefold() == (process.get("User") or "").casefold()):
+            matches_4688.append({"sysmon_source_line": process_line, "security_source_line": line_no,
+                                 "process_id": process["ProcessId"], "source_local_delta_ms": round(seconds_apart * 1000),
+                                 "matched_on": ["host", "PID", "image", "command line", "user", "TimeCreated <= 5 s"]})
+    return matches_4688
+
+
+def review(events: list[tuple[int, dict]], rule: dict,
+           security_events: list[tuple[int, dict]] | None = None) -> tuple[list[dict], dict]:
     candidate = candidate_rule(rule)
     rows = []
     for line_no, source in events:
@@ -70,12 +91,18 @@ def review(events: list[tuple[int, dict]], rule: dict) -> tuple[list[dict], dict
                 "switch": row["encoded_switch"], "baseline_hit": row["baseline_rule_hit"],
                 "candidate_hit": row["candidate_rule_hit"]}
                for row in rows if row["encoded_switch"] != "none"]
+    candidate_lines = {row["source_line"] for row in rows if row["candidate_rule_hit"]}
+    corroborations = [match for line_no, source in events
+                      if line_no in candidate_lines
+                      for match in corroborate_security(line_no, source, security_events or [])]
     summary = {"source_url": SOURCE_URL, "archive_sha256": ARCHIVE_SHA256, "json_sha256": JSON_SHA256,
                "rule": RULE_NAME, "captured_sysmon_process_events": len(rows),
                "encoded_switch_frames": [row["source_line"] for row in encoded],
                "encoded_switch_records": encoded,
                "baseline_hit_lines": [row["source_line"] for row in rows if row["baseline_rule_hit"]],
                "candidate_hit_lines": [row["source_line"] for row in rows if row["candidate_rule_hit"]],
+               "captured_security_4688_events": len(security_events or []),
+               "security_corroborations": corroborations,
                "recovered_captured_lines": [row["source_line"] for row in encoded if not row["baseline_hit"] and row["candidate_hit"]],
                "synthetic_challenge_c02_baseline_hit": matches(rule, challenge),
                "synthetic_challenge_c02_candidate_hit": matches(candidate, challenge),
@@ -103,6 +130,12 @@ def render(summary: dict) -> str:
         lines += ["", "The candidate does not recover a captured baseline miss in this review; no captured coverage improvement is established."]
     if 1478 in summary["recovered_captured_lines"]:
         lines += ["", "Host JSON line 1478 is PowerShell PID 6448 with the abbreviated `-enc` switch. The companion [network investigation](../../network-traffic-investigation/public_capture/build/host_network_case.md) links this process to the HTTP flow and a named file-create event."]
+    if summary["security_corroborations"]:
+        lines += ["", "## Cross-channel check", "",
+                  f"The same archive contains {summary['captured_security_4688_events']} Security 4688 process starts. The candidate-hit Sysmon process has the following 4688 corroboration after matching host, hex/decimal PID, image, exact command line, user, and a five-second source-local `TimeCreated` window. This verifies the process observation in a second Windows event channel within one lab capture; it does not provide an independent incident or a false-positive rate.", "",
+                  "| Sysmon line | Security 4688 line | PID | Source-local separation |", "| ---: | ---: | ---: | ---: |"]
+        for item in summary["security_corroborations"]:
+            lines.append(f"| {item['sysmon_source_line']} | {item['security_source_line']} | {item['process_id']} | {item['source_local_delta_ms']} ms |")
     lines += ["", "The candidate adds `-enc ` to the rule's command-line alternatives while keeping the PowerShell image and approved-user checks. It remains a proposal because the other process starts in this small capture are not independently labelled benign, and the fictional approved-user filter needs review. The synthetic C01 approved-admin false-positive concern remains. Before promoting a rule, test more known-good admin scripts and encoded-switch variants, validate field mapping and event volume in an authorized SIEM, and review exception provenance.", "",
               "**Reproduce:** install `requirements.txt`; run `python captured_rule_review.py` (or pass `--archive PATH` for the pinned local ZIP), then `python -m unittest discover -s tests -v`. The [derived event rows](captured_process_review.csv) and [machine summary](captured_rule_review.json) support offline review.", ""]
     return "\n".join(lines)
@@ -114,7 +147,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Review encoded PowerShell detection on a public capture")
     parser.add_argument("--archive", type=Path, help="local pinned host ZIP")
     args = parser.parse_args()
-    rows, summary = review(source_events(args.archive), load_rules()[RULE_NAME])
+    records = source_records(args.archive)
+    processes = [(line, event) for line, event in records
+                 if event.get("Channel") == "Microsoft-Windows-Sysmon/Operational" and event.get("EventID") == 1]
+    security = [(line, event) for line, event in records
+                if event.get("Channel") == "Security" and event.get("EventID") == 4688]
+    rows, summary = review(processes, load_rules()[RULE_NAME], security)
     output = ROOT / "build"
     output.mkdir(exist_ok=True)
     with (output / "captured_process_review.csv").open("w", newline="", encoding="utf-8") as target:

@@ -15,6 +15,14 @@ The candidate recovers the captured baseline miss at source line(s) 1478. This i
 
 Host JSON line 1478 is PowerShell PID 6448 with the abbreviated `-enc` switch. The companion [network investigation](../../network-traffic-investigation/public_capture/build/host_network_case.md) links this process to the HTTP flow and a named file-create event.
 
+## Cross-channel check
+
+The same archive contains 17 Security 4688 process starts. The candidate-hit Sysmon process has the following 4688 corroboration after matching host, hex/decimal PID, image, exact command line, user, and a five-second source-local `TimeCreated` window. This verifies the process observation in a second Windows event channel within one lab capture; it does not provide an independent incident or a false-positive rate.
+
+| Sysmon line | Security 4688 line | PID | Source-local separation |
+| ---: | ---: | ---: | ---: |
+| 1478 | 76 | 6448 | 29 ms |
+
 The candidate adds `-enc ` to the rule's command-line alternatives while keeping the PowerShell image and approved-user checks. It remains a proposal because the other process starts in this small capture are not independently labelled benign, and the fictional approved-user filter needs review. The synthetic C01 approved-admin false-positive concern remains. Before promoting a rule, test more known-good admin scripts and encoded-switch variants, validate field mapping and event volume in an authorized SIEM, and review exception provenance.
 
 **Reproduce:** install `requirements.txt`; run `python captured_rule_review.py` (or pass `--archive PATH` for the pinned local ZIP), then `python -m unittest discover -s tests -v`. The [derived event rows](captured_process_review.csv) and [machine summary](captured_rule_review.json) support offline review.

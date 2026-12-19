@@ -20,6 +20,23 @@
   "candidate_hit_lines": [
     1478
   ],
+  "captured_security_4688_events": 17,
+  "security_corroborations": [
+    {
+      "sysmon_source_line": 1478,
+      "security_source_line": 76,
+      "process_id": "6448",
+      "source_local_delta_ms": 29,
+      "matched_on": [
+        "host",
+        "PID",
+        "image",
+        "command line",
+        "user",
+        "TimeCreated <= 5 s"
+      ]
+    }
+  ],
   "recovered_captured_lines": [
     1478
   ],

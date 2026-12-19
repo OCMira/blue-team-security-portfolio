@@ -1,4 +1,5 @@
 import csv
+import copy
 import json
 import sys
 import unittest
@@ -6,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from captured_rule_review import candidate_rule, render, review
+from captured_rule_review import candidate_rule, corroborate_security, render, review
 from verify_rules import load_rules, matches
 
 
@@ -22,6 +23,30 @@ class CapturedReviewTests(unittest.TestCase):
         self.assertEqual([int(r["source_line"]) for r in rows if r["encoded_switch"] != "none"], [1478])
         self.assertTrue(result["synthetic_challenge_c02_candidate_hit"])
         self.assertFalse(result["synthetic_challenge_c02_baseline_hit"])
+        self.assertEqual(result["captured_security_4688_events"], 17)
+        self.assertEqual(result["security_corroborations"], [{
+            "sysmon_source_line": 1478, "security_source_line": 76, "process_id": "6448",
+            "source_local_delta_ms": 29,
+            "matched_on": ["host", "PID", "image", "command line", "user", "TimeCreated <= 5 s"]}])
+
+    def test_security_join_requires_all_identity_and_time_fields(self):
+        process = {"Hostname": "lab.example", "ProcessId": "6448", "Image": r"C:\Windows\powershell.exe",
+                   "CommandLine": "powershell.exe -enc [redacted]", "User": r"LAB\analyst",
+                   "TimeCreated": "2023-07-19T05:33:01.677Z"}
+        security = {"Channel": "Security", "EventID": 4688, "Hostname": "lab.example",
+                    "NewProcessId": "0x1930", "NewProcessName": r"C:\Windows\powershell.exe",
+                    "CommandLine": "powershell.exe -enc [redacted]", "SubjectDomainName": "LAB",
+                    "SubjectUserName": "analyst", "TimeCreated": "2023-07-19T05:33:01.648Z"}
+        self.assertEqual(corroborate_security(1478, process, [(76, security)])[0]["source_local_delta_ms"], 29)
+        for field, wrong in (("Hostname", "other.example"), ("NewProcessId", "0x1931"),
+                             ("NewProcessName", r"C:\Windows\cmd.exe"),
+                             ("CommandLine", "powershell.exe -NoProfile"),
+                             ("SubjectUserName", "other"), ("TimeCreated", "2023-07-19T05:33:08.000Z"),
+                             ("EventID", 1), ("Channel", "System")):
+            altered = copy.deepcopy(security)
+            altered[field] = wrong
+            with self.subTest(field=field):
+                self.assertEqual(corroborate_security(1478, process, [(76, altered)]), [])
 
     def test_switch_candidate_and_approved_user_boundary(self):
         rule = load_rules()["01_encoded_powershell"]
