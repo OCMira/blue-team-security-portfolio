@@ -13,6 +13,21 @@ All 14,076 records passed the minimal schema and timestamp parser, and normalize
 
 The Windows source has two distinct Sysmon time-offset clusters: 10,121 records are approximately 19 hours ahead in `UtcTime`, and 325 network/DNS records are approximately 14 hours 41 minutes behind the exported `@timestamp`. 3,523 other Windows records have only the exported time field. The pipeline does **not** apply a global time correction, because these offsets conflict. The [host/packet correlation case](../../network-traffic-investigation/public_capture/build/host_network_case.md) uses a specific checked anchor for its own limited join.
 
+### Clock quality inside one investigated process
+
+The source references below come from the already investigated packet-to-host case. They are selected by local record ID and checked against event kind, source line, and a common host (`DC01.pandalab.com`); no command content is exported.
+
+| Source row | Event kind | Time quality |
+| --- | --- | --- |
+| JSON line 76 | `Security:4688` | `exported_timestamp_only` |
+| JSON line 123 | `Security:5156` | `exported_timestamp_only` |
+| JSON line 1478 | `Microsoft-Windows-Sysmon/Operational:1` | `utc_time_offset_+19h` |
+| JSON line 2881 | `Microsoft-Windows-Sysmon/Operational:3` | `utc_time_offset_-14h41m` |
+| JSON line 9153 | `Microsoft-Windows-Sysmon/Operational:11` | `utc_time_offset_+19h` |
+| JSON line 12210 | `Windows PowerShell:800` | `exported_timestamp_only` |
+
+The linked Sysmon 1 and 11 rows carry `+19h` flags, while the linked Sysmon 3 row carries `-14h41m`. The [host/packet case](../../network-traffic-investigation/public_capture/build/host_network_case.md) checks their common process GUID and connection fields. This seven-column export omits those join fields, so the linkage is sourced to that separate case, not inferred from this CSV. A global time correction would distort at least one part of this process sequence.
+
 The Linux source has 12 lines forming 2 complete execution groups. Joining `SYSCALL`, `EXECVE`, and `PROCTITLE` by audit serial avoids counting each line as a separate process. The email records are synthetic; their Date headers are sender-controlled and are not treated as trusted delivery timestamps.
 
 ## Data contract and limitations

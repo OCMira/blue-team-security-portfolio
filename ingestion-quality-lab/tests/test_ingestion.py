@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from ingest import linux_rows, read_verified, validate
+from ingest import focus_case, linux_rows, read_verified, render, validate
 
 
 class IngestionTests(unittest.TestCase):
@@ -56,6 +56,25 @@ class IngestionTests(unittest.TestCase):
             bad.write_bytes(b"wrong source")
             with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
                 read_verified("aws", bad)
+
+    def test_focus_case_exposes_conflicting_clocks_and_withdraws_changed_claim(self):
+        selected = focus_case(self.rows)
+        self.assertEqual(selected, self.saved["focus_case"])
+        by_id = {row["record_id"]: row for row in selected}
+        self.assertEqual(by_id["windows:1478"]["time_quality"], "utc_time_offset_+19h")
+        self.assertEqual(by_id["windows:2881"]["time_quality"], "utc_time_offset_-14h41m")
+        self.assertEqual(by_id["windows:9153"]["time_quality"], "utc_time_offset_+19h")
+        self.assertIn("A global time correction would distort", render(self.saved))
+        altered = copy.deepcopy(self.saved)
+        next(row for row in altered["focus_case"] if row["record_id"] == "windows:2881")["time_quality"] = "utc_time_offset_+19h"
+        self.assertNotIn("A global time correction would distort", render(altered))
+        changed_rows = [row for row in self.rows if row["record_id"] != "windows:2881"]
+        with self.assertRaisesRegex(ValueError, "focus case source reference mismatch"):
+            focus_case(changed_rows)
+        wrong_host = copy.deepcopy(self.rows)
+        next(row for row in wrong_host if row["record_id"] == "windows:2881")["origin"] = "OTHER-HOST"
+        with self.assertRaisesRegex(ValueError, "focus case host mismatch"):
+            focus_case(wrong_host)
 
 
 if __name__ == "__main__":

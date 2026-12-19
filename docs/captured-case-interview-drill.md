@@ -31,7 +31,7 @@ Open the [packet review](../network-traffic-investigation/public_capture/build/c
 
 - PCAP frame 8 has the HTTP flow. Security 5156 host line 123 matches its endpoint tuple and PowerShell PID 6448. Sysmon 1 line 1478 records that PID and process GUID; Sysmon 3 line 2881 matches the same GUID and tuple. Security 4688 line 76 corroborates the process start with the same host, PID, image, command, and user.
 - Sysmon 11 line 9153 records creation of `C:\Windows\Temp\ntds-copy.dit` by that process. PowerShell 800 line 12210 records a command naming `ntds.dit` and the copy target. No source-file bytes, copied-file hash, or outbound transfer of that file are established.
-- The packet and host exported clocks differ by about 19 hours. Packet PID comments at frames 28 and 832 conflict with host attribution; the WFP tuple and Sysmon process GUID are stronger links. Two implausible packet length fields must not be used as traffic-volume proof.
+- The packet and host exported clocks differ by about 19 hours. A separate [ingestion quality check](../ingestion-quality-lab/build/case.md) shows `+19h` `UtcTime` flags for Sysmon 1/11 and `-14h41m` for Sysmon 3 within this separately linked process chain, so one global correction would distort part of it. Packet PID comments at frames 28 and 832 conflict with host attribution; the WFP tuple and Sysmon process GUID are stronger links. Two implausible packet length fields must not be used as traffic-volume proof.
 - The existing encoded-PowerShell Sigma rule misses the captured `-enc` process. An unpromoted candidate matches it. One hit in a lab capture does not measure production precision or recall, and the rule's fictional approved-user exception needs validation.
 
 </details>

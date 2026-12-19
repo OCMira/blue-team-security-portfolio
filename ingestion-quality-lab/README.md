@@ -18,10 +18,11 @@ To use predownloaded copies, pass `--windows-archive PATH --aws-archive PATH --l
 ## What the quality checks found
 
 - The Windows capture has 10,121 Sysmon events whose `UtcTime` is about 19 hours ahead of exported `@timestamp`, and 325 network/DNS events whose `UtcTime` is about 14 hours 41 minutes behind it. The pipeline flags both clusters and makes no global clock correction.
+- The [packet-to-host case's](../network-traffic-investigation/public_capture/build/host_network_case.md) six source lines were checked against the normalized export by record ID, event kind, source line, and host. Within that separately verified process chain, Sysmon 1 and 11 carry `+19h` flags while Sysmon 3 carries `-14h41m`. The seven-field export does not contain the process GUID or flow tuple, so the join is attributed to the host case rather than inferred from this CSV. A changed flag withdraws the specific report claim.
 - The AWS export contains 103 records, 28 timestamp reversals in source order, and five STS credential responses that are omitted from the published fields. It lacks native `eventTime`, so `@timestamp` is retained as a reported export time.
 - Twelve captured Linux auditd lines form two execution events after grouping by epoch and audit serial. Each event has `SYSCALL`, `EXECVE`, and `PROCTITLE` parts.
 - Two synthetic emails have Date headers converted to UTC and marked untrusted because sender-controlled headers are not delivery evidence.
-- All 14,076 records passed the defined schema and timestamp parser with unique local IDs. The tests verify duplicate, missing-timezone, incomplete audit group, and wrong-archive behavior. Zero rejected records does not establish complete upstream collection.
+- All 14,076 records passed the defined schema and timestamp parser with unique local IDs. Five tests verify duplicate, missing-timezone, incomplete audit group, wrong-archive, and focused source-reference failure paths. Zero rejected records does not establish complete upstream collection.
 
 **Interview summary:** “I normalized public Windows, AWS, and Linux lab telemetry plus synthetic email headers into one seven-field contract. I flagged two contradictory Sysmon time offsets, 28 unordered AWS timestamps, and multipart Linux audit lines. The published export excludes command bodies and credential tokens. I kept source times with quality flags because a single clock correction would misorder part of the Windows evidence.”
 

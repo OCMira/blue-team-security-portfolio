@@ -34,5 +34,49 @@
   "aws_credential_response_records_omitted": 5,
   "aws_source_order_time_inversions": 28,
   "linux_raw_audit_lines": 12,
-  "linux_audit_groups": 2
+  "linux_audit_groups": 2,
+  "focus_case": [
+    {
+      "record_id": "windows:76",
+      "source_ref": "JSON line 76",
+      "event_kind": "Security:4688",
+      "origin": "DC01.pandalab.com",
+      "time_quality": "exported_timestamp_only"
+    },
+    {
+      "record_id": "windows:123",
+      "source_ref": "JSON line 123",
+      "event_kind": "Security:5156",
+      "origin": "DC01.pandalab.com",
+      "time_quality": "exported_timestamp_only"
+    },
+    {
+      "record_id": "windows:1478",
+      "source_ref": "JSON line 1478",
+      "event_kind": "Microsoft-Windows-Sysmon/Operational:1",
+      "origin": "DC01.pandalab.com",
+      "time_quality": "utc_time_offset_+19h"
+    },
+    {
+      "record_id": "windows:2881",
+      "source_ref": "JSON line 2881",
+      "event_kind": "Microsoft-Windows-Sysmon/Operational:3",
+      "origin": "DC01.pandalab.com",
+      "time_quality": "utc_time_offset_-14h41m"
+    },
+    {
+      "record_id": "windows:9153",
+      "source_ref": "JSON line 9153",
+      "event_kind": "Microsoft-Windows-Sysmon/Operational:11",
+      "origin": "DC01.pandalab.com",
+      "time_quality": "utc_time_offset_+19h"
+    },
+    {
+      "record_id": "windows:12210",
+      "source_ref": "JSON line 12210",
+      "event_kind": "Windows PowerShell:800",
+      "origin": "DC01.pandalab.com",
+      "time_quality": "exported_timestamp_only"
+    }
+  ]
 }
