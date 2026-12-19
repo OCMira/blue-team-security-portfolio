@@ -2,6 +2,8 @@
 
 Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The portfolio has 25 projects: 22 use synthetic fixtures or controlled demos, five also investigate public captured attack-simulation datasets, and one is a public-source threat intelligence brief. Their code, tests, and investigation outputs can be reviewed. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
 
+For interviews, use the [captured-case practice drill](docs/captured-case-interview-drill.md) to explain three source-linked investigations, challenge the joins, and state what the evidence cannot establish.
+
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
 | [SignalDesk SOC Lab](signaldesk-soc-lab/README.md) | Which Windows and Linux events warrant investigation? | Five ATT&CK-mapped alerts, evidence-linked cases, dashboard, and tests |

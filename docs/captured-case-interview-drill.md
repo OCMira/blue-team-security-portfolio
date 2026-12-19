@@ -1,0 +1,63 @@
+# Captured-case interview drill
+
+These are practice prompts for three investigations of OTRF attack-simulation captures. They are portfolio exercises, not employment incidents or Hack The Box/TryHackMe completions. Reproduce the linked analyses, close the answer sections, and explain each case aloud in about two minutes. The cases have evidence gaps; stating those gaps is part of a good SOC answer. This document does not record that Rafael has rehearsed the cases.
+
+## 1. Windows credential-access lead
+
+Open the [184-record case report](../public-telemetry-credential-access/build/demo/case.md) and [derived analysis](../public-telemetry-credential-access/build/demo/analysis.json). The local archive has a pinned SHA-256 hash and its licence is included in the [project](../public-telemetry-credential-access/README.md).
+
+**Explain aloud:** What joins the process creation, LSASS access, and dump-file creation? Which separate Windows Security records support the lead? What can you conclude about the earlier audit-log clear?
+
+<details>
+<summary>Evidence and answer check</summary>
+
+- Security 4688 R017 and Sysmon 1 R107 agree on host, PID 4824, image, command line, and source-local time. Sysmon 10 R074/R076 and Sysmon 11 R075 share the process GUID; the two access records agree on LSASS target GUID and PID. The report excludes 66 other Sysmon 10 records from this chain.
+- Security 4656 R006/R009 request LSASS Process handles, and Security 4663 R005/R003 report uses of the respective handle IDs. These records corroborate access; they do not show recovered credentials.
+- Security 1102 R036 reports an audit-log clear 26.134 seconds before R017. The human-formatted actor in R036 matches R017's host, account, domain, and Logon ID. That supports a same-session review lead, not proof that rundll32 cleared the log or that the clear was meant to conceal this attempt.
+- The archive has no dump bytes or parent Sysmon Event 1. Core Sysmon `UtcTime` values are nearly 16 hours ahead of `TimeCreated`; use source-local `TimeCreated` for this case and request authoritative clock/context evidence before asserting UTC chronology.
+
+</details>
+
+**Challenge questions:** If the Security 4688 PID alone matched, would you join it? If the 1102 Logon ID differed, would you still call it a same-session lead? What file and authentication evidence would you seek before saying credentials were obtained?
+
+## 2. Packet-to-host investigation
+
+Open the [packet review](../network-traffic-investigation/public_capture/build/case.md), [host correlation](../network-traffic-investigation/public_capture/build/host_network_case.md), and [Sigma switch review](../sigma-detection-pack/build/captured_rule_review.md). The source PCAPNG and host ZIP are separately pinned and verified; the repository keeps safe derived fields rather than republishing the raw PowerShell command.
+
+**Explain aloud:** Which observations attribute the HTTP flow to a process? What supports the named NTDS copy target, and what still does not prove data transfer?
+
+<details>
+<summary>Evidence and answer check</summary>
+
+- PCAP frame 8 has the HTTP flow. Security 5156 host line 123 matches its endpoint tuple and PowerShell PID 6448. Sysmon 1 line 1478 records that PID and process GUID; Sysmon 3 line 2881 matches the same GUID and tuple. Security 4688 line 76 corroborates the process start with the same host, PID, image, command, and user.
+- Sysmon 11 line 9153 records creation of `C:\Windows\Temp\ntds-copy.dit` by that process. PowerShell 800 line 12210 records a command naming `ntds.dit` and the copy target. No source-file bytes, copied-file hash, or outbound transfer of that file are established.
+- The packet and host exported clocks differ by about 19 hours. Packet PID comments at frames 28 and 832 conflict with host attribution; the WFP tuple and Sysmon process GUID are stronger links. Two implausible packet length fields must not be used as traffic-volume proof.
+- The existing encoded-PowerShell Sigma rule misses the captured `-enc` process. An unpromoted candidate matches it. One hit in a lab capture does not measure production precision or recall, and the rule's fictional approved-user exception needs validation.
+
+</details>
+
+**Challenge questions:** Why is a shared PID alone insufficient? Which clock fields would you distrust here? Would a large HTTP response or a filename prove exfiltration? What benign PowerShell activity would you test before enabling the Sigma candidate?
+
+## 3. AWS role and S3 review
+
+Open the [103-record CloudTrail-style case](../cloudtrail-iam-investigation/public_capture/build/case.md) and [validation metrics](../cloudtrail-iam-investigation/public_capture/build/validation.json). The script verifies source hashes and compares credential identifiers only in memory.
+
+**Explain aloud:** How do the STS events relate to the S3 calls? What would you tell a lead analyst about the `GetObject` requests, actor attribution, and missing evidence?
+
+<details>
+<summary>Evidence and answer check</summary>
+
+- Five `AssumeRole` records are present; three name the role/session seen in 11 S3 calls. Full role/session ARN, account, principal ID, session issuer, and session creation time support the link. A separate collector-role pair is excluded.
+- An in-memory access key ID comparison links the STS credential response at source line 44 to all 11 S3 calls. The public outputs omit key IDs, tokens, and response bodies. This supports credential continuity within the selected capture, not how the CLI obtained credentials or who operated it.
+- The two `GetObject` calls name `ring.txt` and have no `errorCode`, but the export has null response elements and no file bytes or destination proof. The dataset's filename is not evidence of exfiltration.
+- Export order has 28 timestamp reversals, and the same source IP value appears under different identities. Sort by exported timestamp and use event IDs and role/session fields; do not assign actor identity from IP alone.
+
+</details>
+
+**Challenge questions:** Would `GetObject` with no error prove a successful transfer? Could the AWS CLI user-agent establish credential provenance? What account, S3, instance, and network records would you request next?
+
+## Final self-check
+
+For each case, answer these without reading the key: (1) name two source references, (2) state the strongest join fields, (3) name a plausible alternative explanation, (4) identify missing evidence, and (5) give the next authorized analyst action. If a join field is changed or removed, the relevant project tests should withdraw or narrow the claim. Run those tests and inspect the generated case before using any line in a resume or interview.
+
+These projects show analysis of public lab captures. Describe [the Log Analytics demo stage](../sentinel-kql-detection-lab/README.md) as a demo, and do not claim a deployed Sentinel rule, live EDR use, production incident response, or a platform-lab completion without separate evidence.
