@@ -7,8 +7,20 @@
   "encoded_switch_frames": [
     1478
   ],
+  "encoded_switch_records": [
+    {
+      "source_line": 1478,
+      "process_id": "6448",
+      "switch": "-enc",
+      "baseline_hit": false,
+      "candidate_hit": true
+    }
+  ],
   "baseline_hit_lines": [],
   "candidate_hit_lines": [
+    1478
+  ],
+  "recovered_captured_lines": [
     1478
   ],
   "synthetic_challenge_c02_baseline_hit": false,
