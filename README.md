@@ -1,6 +1,6 @@
 # Blue Team Security Portfolio
 
-Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The portfolio has 23 projects: 21 use synthetic fixtures or controlled demos, and five also investigate public captured attack-simulation datasets. Their code, tests, and investigation outputs can be reviewed. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
+Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexcion**. The portfolio has 24 projects: 22 use synthetic fixtures or controlled demos, and five also investigate public captured attack-simulation datasets. Their code, tests, and investigation outputs can be reviewed. They demonstrate repeatable analysis workflows, not production SOC or incident-response experience.
 
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
@@ -27,6 +27,7 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 | [Security Event Ingestion Quality](ingestion-quality-lab/README.md) | Can captured logs from different systems be normalized without losing provenance or hiding clock problems? | 14,076 safe normalized records, three public source hashes, two Sysmon clock-offset clusters, AWS and Linux quality checks, tests |
 | [Public Telemetry Credential-Access Case](public-telemetry-credential-access/README.md) | What do captured Windows and Sysmon events establish about an LSASS dump attempt? | 184 OTRF lab records, five core source rows, four corroborating Security handle records, archive hash, measured clock discrepancy, and tests |
 | [SOC Shift Handover Pack](soc-handover-pack/README.md) | How can an incoming analyst take over two captured lab leads without losing uncertainty or source links? | Two handovers, 12 validated source references, priority rubric, escalation triggers, template, and tests |
+| [ASD Essentials Evidence Exercise](asd-essentials-assessment-case/README.md) | What can four selected action areas support from limited fictional evidence? | Source-linked gaps for asset discovery, MFA, restore and alert triage; remediation register and five tests |
 
 ## Run the projects
 
@@ -123,6 +124,10 @@ public-telemetry-credential-access/
 soc-handover-pack/
   python -m unittest discover -s tests -v
   python validate_handover.py
+
+asd-essentials-assessment-case/
+  python -m unittest discover -s tests -v
+  python assess.py
 ```
 
 The folders include pre-generated demo reports so a reviewer can inspect the results without running code. For SignalDesk, see the [analyst case study](signaldesk-soc-lab/docs/analyst-case-study.md) and [HTML dashboard](signaldesk-soc-lab/examples/demo/dashboard.html). The KQL lab has [synthetic validation results](sentinel-kql-detection-lab/build/demo_validation.json) and a [captured Windows review](sentinel-kql-detection-lab/docs/captured-windows-kql-review.md). For the other projects, see the `build/demo` folders.

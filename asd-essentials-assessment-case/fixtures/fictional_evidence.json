@@ -1,0 +1,34 @@
+{
+  "organisation": "Fictional Southbank Services",
+  "as_of": "2026-12-19",
+  "scope": ["IDP-01", "ERP-01", "CRM-01", "SIEM-01"],
+  "asset_discovery": [
+    {"evidence_id": "AD-01", "asset": "IDP-01", "last_seen": "2026-12-18"},
+    {"evidence_id": "AD-02", "asset": "ERP-01", "last_seen": "2026-12-18"},
+    {"evidence_id": "AD-03", "asset": "CRM-01", "last_seen": "2026-12-04"},
+    {"evidence_id": "AD-04", "asset": "SIEM-01", "last_seen": "2026-12-19"}
+  ],
+  "mfa": [
+    {"evidence_id": "MF-01", "account": "analyst1", "method": "FIDO2"},
+    {"evidence_id": "MF-02", "account": "analyst2", "method": "FIDO2"},
+    {"evidence_id": "MF-03", "account": "admin1", "method": "FIDO2"},
+    {"evidence_id": "MF-04", "account": "admin2", "method": "FIDO2"},
+    {"evidence_id": "MF-05", "account": "finance1", "method": "FIDO2"},
+    {"evidence_id": "MF-06", "account": "finance2", "method": "FIDO2"},
+    {"evidence_id": "MF-07", "account": "support1", "method": "FIDO2"},
+    {"evidence_id": "MF-08", "account": "support2", "method": "SMS"}
+  ],
+  "restore_tests": [
+    {"evidence_id": "BR-01", "system": "ERP-01", "test_date": "2026-12-12", "rto_hours": 4, "actual_hours": 3.1, "rpo_minutes": 60, "actual_loss_minutes": 45},
+    {"evidence_id": "BR-02", "system": "CRM-01", "test_date": "2026-12-12", "rto_hours": 4, "actual_hours": 6.5, "rpo_minutes": 60, "actual_loss_minutes": 75}
+  ],
+  "alert_triage": [
+    {"evidence_id": "TR-01", "alert": "A-001", "severity": "high", "minutes_to_triage": 12},
+    {"evidence_id": "TR-02", "alert": "A-002", "severity": "high", "minutes_to_triage": 24},
+    {"evidence_id": "TR-03", "alert": "A-003", "severity": "high", "minutes_to_triage": 55},
+    {"evidence_id": "TR-04", "alert": "A-004", "severity": "medium", "minutes_to_triage": 34},
+    {"evidence_id": "TR-05", "alert": "A-005", "severity": "medium", "minutes_to_triage": 58},
+    {"evidence_id": "TR-06", "alert": "A-006", "severity": "low", "minutes_to_triage": 170}
+  ],
+  "exercise_thresholds": {"discovery_max_age_days": 7, "triage_minutes": {"high": 30, "medium": 60, "low": 240}}
+}
