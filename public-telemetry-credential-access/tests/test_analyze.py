@@ -27,6 +27,10 @@ class PublicTelemetryTests(unittest.TestCase):
             {"sysmon_access_id": "R076", "request_id": "R009", "use_ids": ["R003"],
              "handle_id": "0x160", "requested_mask": "0x1410"},
         ])
+        self.assertEqual(result["findings"][0]["audit_session_pairs"], [
+            {"security_process_id": "R017", "request_id": "R006", "use_ids": ["R005"]},
+            {"security_process_id": "R017", "request_id": "R009", "use_ids": ["R003"]},
+        ])
         offsets = result["findings"][0]["core_sysmon_clock_offsets"]
         self.assertEqual({item["source_id"] for item in offsets}, {"R074", "R075", "R076", "R107"})
         self.assertTrue(all(57599.9 < item["utc_minus_timecreated_seconds"] < 57600.1 for item in offsets))
@@ -52,6 +56,21 @@ class PublicTelemetryTests(unittest.TestCase):
                 self.assertEqual(result["findings"][0]["log_clear_session_links"], [])
                 self.assertIn("No same-session link", report(result, changed))
                 self.assertNotIn("shared logon-session review lead", report(result, changed))
+
+    def test_handle_audit_session_link_requires_process_creator_identity(self):
+        for field, value in (("SubjectLogonId", "0xdead"),
+                             ("SubjectUserName", "other-user"),
+                             ("SubjectDomainName", "OTHER-DOMAIN")):
+            changed = copy.deepcopy(load_capture())
+            next(item for item in changed if item["source_row"] == 17)[field] = value
+            result = analyze(changed)
+            with self.subTest(field=field):
+                self.assertEqual(result["findings"][0]["audit_session_pairs"], [])
+                self.assertNotIn("extends the same-session observation", report(result, changed))
+        changed = copy.deepcopy(load_capture())
+        next(item for item in changed if item["source_row"] == 5)["SubjectUserName"] = "other-user"
+        result = analyze(changed)
+        self.assertEqual([pair["request_id"] for pair in result["findings"][0]["audit_session_pairs"]], ["R009"])
 
     def test_dump_file_or_process_guid_mismatch_breaks_chain(self):
         records = load_capture()

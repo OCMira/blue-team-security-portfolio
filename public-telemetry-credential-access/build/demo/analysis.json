@@ -93,6 +93,22 @@
           "requested_mask": "0x1410"
         }
       ],
+      "audit_session_pairs": [
+        {
+          "security_process_id": "R017",
+          "request_id": "R006",
+          "use_ids": [
+            "R005"
+          ]
+        },
+        {
+          "security_process_id": "R017",
+          "request_id": "R009",
+          "use_ids": [
+            "R003"
+          ]
+        }
+      ],
       "log_clear_session_links": [
         {
           "log_clear_id": "R036",

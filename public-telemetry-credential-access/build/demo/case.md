@@ -43,6 +43,8 @@ The access records report these masks and call-trace modules (module names only;
 | R074 | R006 | R005 | `0x170` | `0x1fffff` |
 | R076 | R009 | R003 | `0x160` | `0x1410` |
 
+The Security handle request/use pair(s) R006 / R005, R009 / R003 also match process creator R017 on host, account, domain, Logon ID, and a five-second source-local window. This extends the same-session observation beyond process creation; it does not identify who operated the tools.
+
 The child process records parent GUID `{39e4a257-d445-5f8c-2c03-000000000700}`. 25 other Sysmon records agree on that parent GUID, PID, host, and reported parent image (for example R094, R108, R109). No parent Sysmon Event 1 appears in this archive, so its creation time and full ancestry cannot be independently reconstructed here.
 
 For the 4 core Sysmon records, `UtcTime` minus `TimeCreated` ranges from 57599.962 to 57599.993 seconds. The Security records have no `UtcTime` field, so the cross-channel joins use source-local `TimeCreated`; the offset is not assigned to a timezone.

@@ -142,6 +142,39 @@ def security_access_pairs(records: list[dict], process: dict, access: list[dict]
     return pairs
 
 
+def audit_session_pairs(records: list[dict], security_processes: list[dict], access_pairs: list[dict]) -> list[dict]:
+    """Check that linked handle request/use events share the 4688 creator session."""
+    by_id = {source_id(item): item for item in records}
+    confirmed = []
+    for process in security_processes:
+        try:
+            logon_id = int(process["SubjectLogonId"], 16)
+            process_time = datetime.fromisoformat(process["TimeCreated"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        for pair in access_pairs:
+            ids = [pair["request_id"], *pair["use_ids"]]
+            if len(ids) < 2:
+                continue
+            def same_session(event_id: str) -> bool:
+                event = by_id[event_id]
+                try:
+                    delta = (datetime.fromisoformat(event["TimeCreated"]) - process_time).total_seconds()
+                    event_logon = int(event["SubjectLogonId"], 16)
+                except (KeyError, TypeError, ValueError):
+                    return False
+                return (0 <= delta <= 5 and event_logon == logon_id and
+                        event.get("Hostname") == process.get("Hostname") and
+                        (event.get("SubjectUserName") or "").casefold() ==
+                        (process.get("SubjectUserName") or "").casefold() and
+                        (event.get("SubjectDomainName") or "").casefold() ==
+                        (process.get("SubjectDomainName") or "").casefold())
+            if all(same_session(event_id) for event_id in ids):
+                confirmed.append({"security_process_id": source_id(process),
+                                  "request_id": pair["request_id"], "use_ids": pair["use_ids"]})
+    return confirmed
+
+
 def analyze(records: list[dict]) -> dict:
     processes = [item for item in records if item.get("Channel") == SYSMON_CHANNEL and item.get("EventID") == 1 and
                  item.get("Image", "").lower().endswith("\\rundll32.exe") and "comsvcs.dll" in item.get("CommandLine", "").lower() and
@@ -162,6 +195,7 @@ def analyze(records: list[dict]) -> dict:
         if not access or not files or None in target_guids or None in target_pids or len(target_guids) != 1 or len(target_pids) != 1:
             continue
         security = [item for item in records if matches_security_process(item, process)]
+        access_pairs = security_access_pairs(records, process, access)
         parent_support = [item for item in records if item.get("Channel") == SYSMON_CHANNEL and
                           item.get("Hostname") == process.get("Hostname") and
                           item.get("ProcessGuid") == process.get("ParentProcessGuid") and
@@ -180,7 +214,8 @@ def analyze(records: list[dict]) -> dict:
                          "lsass_target_guid": next(iter(target_guids)), "lsass_target_pid": next(iter(target_pids)),
                          "access_details": [{"source_id": source_id(item), "granted_access": item.get("GrantedAccess"),
                                              "trace_modules": call_trace_modules(item)} for item in access],
-                         "security_access_pairs": security_access_pairs(records, process, access),
+                         "security_access_pairs": access_pairs,
+                         "audit_session_pairs": audit_session_pairs(records, security, access_pairs),
                          "log_clear_session_links": log_clear_session_links(records, security),
                          "core_sysmon_clock_offsets": core_sysmon_offsets,
                          "parent_guid": process.get("ParentProcessGuid"),
@@ -237,6 +272,10 @@ def report(result: dict, records: list[dict]) -> str:
                   "| --- | --- | --- | --- | --- |"]
         for pair in finding["security_access_pairs"]:
             lines.append(f"| {pair['sysmon_access_id']} | {pair['request_id']} | {', '.join(pair['use_ids']) or 'none'} | `{pair['handle_id']}` | `{pair['requested_mask']}` |")
+        if finding["audit_session_pairs"]:
+            pair_ids = [f"{pair['request_id']} / {', '.join(pair['use_ids'])}" for pair in finding["audit_session_pairs"]]
+            creator_ids = sorted({pair["security_process_id"] for pair in finding["audit_session_pairs"]})
+            lines += ["", f"The Security handle request/use pair(s) {', '.join(pair_ids)} also match process creator {', '.join(creator_ids)} on host, account, domain, Logon ID, and a five-second source-local window. This extends the same-session observation beyond process creation; it does not identify who operated the tools."]
         if not finding["security_access_pairs"]:
             lines += ["", "No Security 4656 record passed the independent corroboration join."]
         parent_note = ("No parent Sysmon Event 1 appears in this archive, so its creation time and full ancestry cannot be independently reconstructed here."
