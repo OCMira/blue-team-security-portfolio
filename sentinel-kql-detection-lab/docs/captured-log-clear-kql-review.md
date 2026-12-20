@@ -1,0 +1,9 @@
+# Captured audit-log clear in the public KQL engine
+
+The [pinned OTRF credential-access host archive](https://raw.githubusercontent.com/OTRF/Security-Datasets/3b56ac68dc92608f79598439ef6dee60e77b53ef/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip) is distributed under the [OTRF MIT licence](https://github.com/OTRF/Security-Datasets/blob/master/LICENSE). Its ZIP and inner JSON hashes were verified before selecting 36 Security records from 184 captured lab events. Only event ID, source-line reference, host, and account label were sent to Microsoft's [public Log Analytics demo API](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/api/access-api). The original 1102 message, command lines, logon ID, and LSASS evidence were not sent or published in this projection.
+
+The unchanged [Security log-clear query](../queries/08_security_log_clear.kql) returned L036; the expected source row was L036. Result: **PASS**. The other 35 Security rows were not returned because they have different event IDs; they are not independently labelled benign. The [credential-access case](../../public-telemetry-credential-access/build/demo/case.md) separately checks whether this log-clear actor shares a session with later process and handle events. This KQL run alone only finds Event 1102; it does not establish motive or compromise.
+
+`TimeGenerated` was set to `now() - 1m` solely to exercise the unchanged query's 24-hour filter. Original source times remain in the [safe projected rows](../build/captured_log_clear_rows.csv). This is query execution on a derived public-lab projection, not raw ingestion, a configured Sentinel connector, or a deployed analytics rule. The [machine result](../build/captured_log_clear_validation.json) records returned IDs and columns.
+
+**Reproduce:** run `python captured_log_clear_validation.py` or pass `--archive PATH` for the pinned ZIP, then `python -m unittest discover -s tests -v`.

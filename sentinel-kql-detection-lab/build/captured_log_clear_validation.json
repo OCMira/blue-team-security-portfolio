@@ -1,0 +1,33 @@
+{
+  "executed_at_utc": "2026-12-20T07:13:16.067160+00:00",
+  "source_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/3b56ac68dc92608f79598439ef6dee60e77b53ef/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip",
+  "archive_sha256": "0af9e920220d746432f0972be83ad057629695540aecd68c15869d190786e1ae",
+  "json_sha256": "264d9048698e79bb7dbca12a770edd9ed947ea8a518965af747ed64e57f176e5",
+  "host_records_scanned": 184,
+  "captured_security_rows": 36,
+  "query": "08_security_log_clear.kql",
+  "data": "Safe derived Security fields; synthetic TimeGenerated; public KQL demo engine",
+  "expected_evidence": [
+    "L036"
+  ],
+  "observed_evidence": [
+    "L036"
+  ],
+  "columns": [
+    "EventRecordId",
+    "TimeGenerated",
+    "Computer",
+    "Account",
+    "EventID"
+  ],
+  "result_rows": [
+    [
+      "L036",
+      "2026-12-20T07:12:16.2622594Z",
+      "WORKSTATION5",
+      "WORKSTATION5\\wardog",
+      1102
+    ]
+  ],
+  "passed": true
+}
