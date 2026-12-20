@@ -4,6 +4,19 @@ Personal SOC and cybersecurity analyst lab projects by **Rafael Miguel Ong Sexci
 
 For interviews, use the [captured-case practice drill](docs/captured-case-interview-drill.md) to explain three source-linked investigations, challenge the joins, and state what the evidence cannot establish.
 
+## Start here: captured lab evidence
+
+These cases are the quickest way to review the investigation work. Each links observations to pinned public lab sources and states what the available records cannot prove.
+
+| Case | Evidence to inspect | Boundary |
+| --- | --- | --- |
+| [Windows credential-access review](public-telemetry-credential-access/build/demo/case.md) | 184 captured Security/Sysmon records; process, LSASS access, file creation, and same-session audit events linked by source row | No dump contents or recovered credentials |
+| [Packet-to-host investigation](network-traffic-investigation/public_capture/build/host_network_case.md) | 961 packet frames and 13,969 host records; WFP/Sysmon/PowerShell joins plus [clock-quality checks](ingestion-quality-lab/build/case.md) | No copied-file bytes or verified outbound transfer |
+| [AWS role and S3 review](cloudtrail-iam-investigation/public_capture/build/case.md) | 103 captured events; STS response linked to 11 S3 calls without publishing credential fields | No operator attribution or exfiltration proof |
+| [Detection validation](sigma-detection-pack/build/captured_rule_review.md) | A captured `-enc` rule miss, an unpromoted candidate, Security 4688 corroboration, and a [public KQL engine check](sentinel-kql-detection-lab/docs/captured-windows-kql-review.md) | No Sentinel deployment or production detection rate |
+
+## Full project index
+
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
 | [SignalDesk SOC Lab](signaldesk-soc-lab/README.md) | Which Windows and Linux events warrant investigation? | Five ATT&CK-mapped alerts, evidence-linked cases, dashboard, and tests |
