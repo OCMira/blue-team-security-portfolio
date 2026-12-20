@@ -18,11 +18,13 @@ class HandoverChecks(unittest.TestCase):
 
     def test_all_source_references_and_render(self):
         result = validate(self.data, self.indexed)
-        self.assertEqual((result["cases_validated"], result["evidence_references_validated"]), (2, 12))
+        self.assertEqual((result["cases_validated"], result["evidence_references_validated"]), (2, 16))
         brief = render(self.data, result)
         self.assertIn("None; retrospective public lab analysis only.", brief)
         self.assertIn("source line 9153", brief)
         self.assertIn("frame 832", brief)
+        self.assertIn("source line 2881", brief)
+        self.assertIn("normalized record windows:2881", brief)
 
     def test_changed_evidence_is_rejected(self):
         changed = copy.deepcopy(self.data)
@@ -41,6 +43,12 @@ class HandoverChecks(unittest.TestCase):
         changed["cases"][1]["evidence"][1]["checks"]["identity_arn"] = "other-session"
         with self.assertRaisesRegex(ValueError, "Evidence mismatch"):
             validate(changed, self.indexed)
+
+    def test_changed_clock_quality_withdraws_handover(self):
+        indexed = copy.deepcopy(self.indexed)
+        indexed["quality"]["windows:2881"]["time_quality"] = "utc_time_offset_+19h"
+        with self.assertRaisesRegex(ValueError, "Evidence mismatch"):
+            validate(self.data, indexed)
 
     def test_limitations_and_action_claim_are_required(self):
         changed = copy.deepcopy(self.data)

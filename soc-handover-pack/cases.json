@@ -1,6 +1,6 @@
 {
   "prepared_for": "SOC shift handover practice using public lab captures",
-  "prepared_date": "2026-12-16",
+  "prepared_date": "2026-12-20",
   "cases": [
     {
       "case_id": "OTRF-WIN-001",
@@ -39,6 +39,21 @@
         },
         {
           "dataset": "host",
+          "ref": "2881",
+          "field": "event_id",
+          "equals": "3",
+          "observation": "Sysmon network event matches the process GUID and HTTP flow tuple.",
+          "checks": {
+            "process_id": "6448",
+            "process_guid": "{fe86be69-80bd-64b8-d804-000000001000}",
+            "source_ip": "192.168.1.4",
+            "source_port": "59559",
+            "destination_ip": "192.168.56.40",
+            "destination_port": "8888"
+          }
+        },
+        {
+          "dataset": "host",
           "ref": "9153",
           "field": "target_filename",
           "equals": "C:\\Windows\\Temp\\ntds-copy.dit",
@@ -60,6 +75,39 @@
           }
         },
         {
+          "dataset": "quality",
+          "ref": "windows:1478",
+          "field": "time_quality",
+          "equals": "utc_time_offset_+19h",
+          "observation": "The linked process-start record has a +19-hour UtcTime offset flag.",
+          "checks": {
+            "event_kind": "Microsoft-Windows-Sysmon/Operational:1",
+            "origin": "DC01.pandalab.com"
+          }
+        },
+        {
+          "dataset": "quality",
+          "ref": "windows:2881",
+          "field": "time_quality",
+          "equals": "utc_time_offset_-14h41m",
+          "observation": "The linked network record has a contradictory -14-hour-41-minute flag.",
+          "checks": {
+            "event_kind": "Microsoft-Windows-Sysmon/Operational:3",
+            "origin": "DC01.pandalab.com"
+          }
+        },
+        {
+          "dataset": "quality",
+          "ref": "windows:9153",
+          "field": "time_quality",
+          "equals": "utc_time_offset_+19h",
+          "observation": "The linked file-create record returns to the +19-hour flag.",
+          "checks": {
+            "event_kind": "Microsoft-Windows-Sysmon/Operational:11",
+            "origin": "DC01.pandalab.com"
+          }
+        },
+        {
           "dataset": "packet",
           "ref": "28",
           "field": "frame.comment",
@@ -75,7 +123,7 @@
         }
       ],
       "known_limitations": [
-        "The host export and packet capture have conflicting clock representations; do not apply one global time correction.",
+        "The linked Sysmon process/file rows have +19-hour UtcTime flags, but the network row has a -14-hour-41-minute flag; do not apply one global time correction.",
         "File contents and hashes are unavailable, so this case does not prove copied database bytes or exfiltration.",
         "Packet PID comments are annotations and cannot replace the WFP and Sysmon flow attribution."
       ],

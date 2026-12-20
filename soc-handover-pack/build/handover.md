@@ -1,7 +1,7 @@
 # Incoming shift handover — public lab exercise
 
-Prepared 2026-12-16. This is a retrospective practice brief, not a live incident handover or proof of employment experience.
-Validation: 2 cases and 12 source references checked against committed exports.
+Prepared 2026-12-20. This is a retrospective practice brief, not a live incident handover or proof of employment experience.
+Validation: 2 cases and 16 source references checked against committed exports.
 
 Review priority is a lab workflow choice; it is not a confirmed incident severity.
 
@@ -20,14 +20,18 @@ Review priority is a lab workflow choice; it is not a confirmed incident severit
 | [packet frame 8](../../network-traffic-investigation/public_capture/build/requests.csv) | `http.request.method` = `GET` | First reviewed HTTP request on the flow. |
 | [host source line 123](../../network-traffic-investigation/public_capture/build/host_evidence.csv) | `event_id` = `5156`; `process_id` = `6448` | Windows Filtering Platform ties the flow to PID 6448. |
 | [host source line 1478](../../network-traffic-investigation/public_capture/build/host_evidence.csv) | `event_id` = `1`; `process_id` = `6448`; `process_guid` = `{fe86be69-80bd-64b8-d804-000000001000}` | Sysmon process start for the same PID and process GUID. |
+| [host source line 2881](../../network-traffic-investigation/public_capture/build/host_evidence.csv) | `event_id` = `3`; `process_id` = `6448`; `process_guid` = `{fe86be69-80bd-64b8-d804-000000001000}`; `source_ip` = `192.168.1.4`; `source_port` = `59559`; `destination_ip` = `192.168.56.40`; `destination_port` = `8888` | Sysmon network event matches the process GUID and HTTP flow tuple. |
 | [host source line 9153](../../network-traffic-investigation/public_capture/build/host_evidence.csv) | `target_filename` = `C:\Windows\Temp\ntds-copy.dit`; `event_id` = `11`; `process_id` = `6448`; `process_guid` = `{fe86be69-80bd-64b8-d804-000000001000}` | Sysmon file-create record for the named target. |
 | [host source line 12210](../../network-traffic-investigation/public_capture/build/host_evidence.csv) | `source_path_named` = `True`; `event_id` = `800` | PowerShell 800 logs a NinjaCopy command naming the source and target. |
+| [quality normalized record windows:1478](../../ingestion-quality-lab/build/events.csv) | `time_quality` = `utc_time_offset_+19h`; `event_kind` = `Microsoft-Windows-Sysmon/Operational:1`; `origin` = `DC01.pandalab.com` | The linked process-start record has a +19-hour UtcTime offset flag. |
+| [quality normalized record windows:2881](../../ingestion-quality-lab/build/events.csv) | `time_quality` = `utc_time_offset_-14h41m`; `event_kind` = `Microsoft-Windows-Sysmon/Operational:3`; `origin` = `DC01.pandalab.com` | The linked network record has a contradictory -14-hour-41-minute flag. |
+| [quality normalized record windows:9153](../../ingestion-quality-lab/build/events.csv) | `time_quality` = `utc_time_offset_+19h`; `event_kind` = `Microsoft-Windows-Sysmon/Operational:11`; `origin` = `DC01.pandalab.com` | The linked file-create record returns to the +19-hour flag. |
 | [packet frame 28](../../network-traffic-investigation/public_capture/build/requests.csv) | `frame.comment` = `PID=4596` | Packet PID comment conflicts with the host flow owner. |
 | [packet frame 832](../../network-traffic-investigation/public_capture/build/requests.csv) | `frame.comment` = `PID=2088` | A second packet PID comment conflicts with the host flow owner. |
 
 ### Known limits and open questions
 
-- The host export and packet capture have conflicting clock representations; do not apply one global time correction.
+- The linked Sysmon process/file rows have +19-hour UtcTime flags, but the network row has a -14-hour-41-minute flag; do not apply one global time correction.
 - File contents and hashes are unavailable, so this case does not prove copied database bytes or exfiltration.
 - Packet PID comments are annotations and cannot replace the WFP and Sysmon flow attribution.
 

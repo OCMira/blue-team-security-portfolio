@@ -13,6 +13,7 @@ ROOT = PROJECT.parent
 SOURCES = {
     "packet": (ROOT / "network-traffic-investigation/public_capture/build/requests.csv", "frame.number"),
     "host": (ROOT / "network-traffic-investigation/public_capture/build/host_evidence.csv", "source_line"),
+    "quality": (ROOT / "ingestion-quality-lab/build/events.csv", "record_id"),
     "aws": (ROOT / "cloudtrail-iam-investigation/public_capture/build/events.csv", "source_line"),
 }
 PRIORITIES = {"urgent_review", "standard_review", "information_only"}
@@ -80,7 +81,7 @@ def evidence_line(evidence):
     name = evidence["dataset"]
     path, _ = SOURCES[name]
     relative = "../../" + path.relative_to(ROOT).as_posix()
-    locator = "frame" if name == "packet" else "source line"
+    locator = {"packet": "frame", "quality": "normalized record"}.get(name, "source line")
     checked = {evidence['field']: evidence['equals'], **evidence.get('checks', {})}
     values = "; ".join(f"`{field}` = `{value}`" for field, value in checked.items())
     return f"| [{name} {locator} {evidence['ref']}]({relative}) | {values} | {evidence['observation']} |"
