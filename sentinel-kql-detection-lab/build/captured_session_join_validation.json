@@ -1,0 +1,38 @@
+{
+  "executed_at_utc": "2026-12-21T01:23:41.496748+00:00",
+  "archive_sha256": "0af9e920220d746432f0972be83ad057629695540aecd68c15869d190786e1ae",
+  "host_records_scanned": 184,
+  "captured_security_rows": 36,
+  "synthetic_negative_controls": 5,
+  "expected_pairs": [
+    [
+      "L036",
+      "L017"
+    ]
+  ],
+  "observed_pairs": [
+    [
+      "L036",
+      "L017"
+    ]
+  ],
+  "columns": [
+    "ClearRef",
+    "ProcessRef",
+    "Computer",
+    "Account",
+    "SessionRef",
+    "DelayMs"
+  ],
+  "result_rows": [
+    [
+      "L036",
+      "L017",
+      "WORKSTATION5",
+      "WORKSTATION5\\wardog",
+      "S001",
+      26134
+    ]
+  ],
+  "passed": true
+}

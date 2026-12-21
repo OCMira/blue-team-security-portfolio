@@ -1,0 +1,14 @@
+// Case-specific join on a safe projection of captured Security events.
+// SessionRef is an opaque label assigned from the source Logon ID in memory.
+// SourceTickMs is relative to the earliest Security record, not UTC.
+let Clears = SecurityEvent
+| where EventID == 1102 and isnotempty(SessionRef)
+| project ClearRef = EventRecordId, Computer, Account, SessionRef, ClearTickMs = SourceTickMs;
+let Processes = SecurityEvent
+| where EventID == 4688 and isnotempty(SessionRef)
+| project ProcessRef = EventRecordId, Computer, Account, SessionRef, ProcessTickMs = SourceTickMs;
+Clears
+| join kind=inner (Processes) on Computer, Account, SessionRef
+| extend DelayMs = ProcessTickMs - ClearTickMs
+| where DelayMs between (0 .. 60000)
+| project ClearRef, ProcessRef, Computer, Account, SessionRef, DelayMs

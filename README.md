@@ -10,7 +10,7 @@ These cases are the quickest way to review the investigation work. Each links ob
 
 | Case | Evidence to inspect | Boundary |
 | --- | --- | --- |
-| [Windows credential-access review](public-telemetry-credential-access/build/demo/case.md) | 184 captured Security/Sysmon records; process, LSASS access, file creation, and same-session audit events linked by source row | No dump contents or recovered credentials |
+| [Windows credential-access review](public-telemetry-credential-access/build/demo/case.md) | 184 captured Security/Sysmon records; process, LSASS access, file creation, and same-session audit events linked by source row; [KQL session join](sentinel-kql-detection-lab/docs/captured-session-join-kql-review.md) excludes five synthetic counterexamples | No dump contents or recovered credentials |
 | [Packet-to-host investigation](network-traffic-investigation/public_capture/build/host_network_case.md) | 961 packet frames and 13,969 host records; WFP/Sysmon/PowerShell joins plus [clock-quality checks](ingestion-quality-lab/build/case.md) | No copied-file bytes or verified outbound transfer |
 | [AWS role and S3 review](cloudtrail-iam-investigation/public_capture/build/case.md) | 103 captured events; STS response linked to 11 S3 calls without publishing credential fields | No operator attribution or exfiltration proof |
 | [Detection validation](sigma-detection-pack/build/captured_rule_review.md) | A captured `-enc` rule miss, an unpromoted candidate, Security 4688 corroboration, and a [public KQL engine check](sentinel-kql-detection-lab/docs/captured-windows-kql-review.md) | No Sentinel deployment or production detection rate |
@@ -23,7 +23,7 @@ These cases are the quickest way to review the investigation work. Each links ob
 | [MailShield Phishing Triage](mailshield-phishing-triage/README.md) | What indicators make an email suspicious? | Header and URL indicators, hashes, triage scores, and sample case notes |
 | [CloudTrail IAM Investigation](cloudtrail-iam-investigation/README.md) | Do cloud identity, storage, KMS, and logging changes form review leads? | Two synthetic cases with 11 findings, plus a captured 103-event AWS case linking an STS response to 11 S3 calls by in-memory key ID comparison without publishing credential material |
 | [CaseWeaver Incident Capstone](caseweaver-incident-capstone/README.md) | Do email, endpoint, and cloud events form an escalation lead? | Two evidence-linked review cases, benign control, response playbook, and tests |
-| [KQL Detection Lab](sentinel-kql-detection-lab/README.md) | Which identity, Windows, and Entra audit events merit review? | Ten KQL queries executed against the public Log Analytics demo engine with synthetic data, plus two unchanged queries checked on safe projections of captured Windows Security events |
+| [KQL Detection Lab](sentinel-kql-detection-lab/README.md) | Which identity, Windows, and Entra audit events merit review? | Ten KQL queries executed against the public Log Analytics demo engine with synthetic data, two unchanged queries checked on captured Security projections, and a case-specific session join challenged by five synthetic controls |
 | [Endpoint Investigation Lab](endpoint-investigation-lab/README.md) | How do process trees, outbound connections, and persistence events form review leads? | Three synthetic attack paths, three benign controls, evidence-linked case report, and tests |
 | [Network Traffic Investigation](network-traffic-investigation/README.md) | What do synthetic packets and a captured host/network pair show? | Synthetic DNS/HTTP/TLS case with Suricata controls, plus OTRF packet-to-Windows event correlation and evidence-quality findings |
 | [Vulnerability Operations](vulnerability-operations-lab/README.md) | Which findings should owners fix first, and what proves closure? | Deduplicated scanner imports, risk-ranked owner queue, SLA dashboard, recheck decisions, and tests |
@@ -69,6 +69,8 @@ caseweaver-incident-capstone/
 sentinel-kql-detection-lab/
   python validate_demo.py
   python captured_windows_validation.py
+  python captured_log_clear_validation.py
+  python captured_session_join_validation.py
   python -m unittest discover -s tests -v
 
 endpoint-investigation-lab/

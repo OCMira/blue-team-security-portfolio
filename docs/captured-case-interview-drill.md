@@ -4,7 +4,7 @@ These are practice prompts for three investigations of OTRF attack-simulation ca
 
 ## 1. Windows credential-access lead
 
-Open the [184-record case report](../public-telemetry-credential-access/build/demo/case.md) and [derived analysis](../public-telemetry-credential-access/build/demo/analysis.json). The local archive has a pinned SHA-256 hash and its licence is included in the [project](../public-telemetry-credential-access/README.md).
+Open the [184-record case report](../public-telemetry-credential-access/build/demo/case.md), [derived analysis](../public-telemetry-credential-access/build/demo/analysis.json), and [public-engine session join](../sentinel-kql-detection-lab/docs/captured-session-join-kql-review.md). The local archive has a pinned SHA-256 hash and its licence is included in the [project](../public-telemetry-credential-access/README.md).
 
 **Explain aloud:** What joins the process creation, LSASS access, and dump-file creation? Which separate Windows Security records support the lead? What can you conclude about the earlier audit-log clear?
 
@@ -14,6 +14,7 @@ Open the [184-record case report](../public-telemetry-credential-access/build/de
 - Security 4688 R017 and Sysmon 1 R107 agree on host, PID 4824, image, command line, and source-local time. Sysmon 10 R074/R076 and Sysmon 11 R075 share the process GUID; the two access records agree on LSASS target GUID and PID. The report excludes 66 other Sysmon 10 records from this chain.
 - Security 4656 R006/R009 request LSASS Process handles, and Security 4663 R005/R003 report uses of the respective handle IDs. Both request/use pairs share R017's host, account, domain, and Logon ID. These records corroborate access and the session context; they do not show recovered credentials.
 - Security 1102 R036 reports an audit-log clear 26.134 seconds before R017. The human-formatted actor in R036 matches R017's host, account, domain, and Logon ID. That supports a same-session review lead, not proof that rundll32 cleared the log or that the clear was meant to conceal this attempt.
+- A case-specific KQL join on a safe projection returned L036 → L017 and excluded five synthetic counterexamples with changed session, host, account, or timing. Its opaque session labels and elapsed-time fields are derived for this public demo; the query was not deployed in Sentinel.
 - The archive has no dump bytes or parent Sysmon Event 1. Core Sysmon `UtcTime` values are nearly 16 hours ahead of `TimeCreated`; use source-local `TimeCreated` for this case and request authoritative clock/context evidence before asserting UTC chronology.
 
 </details>

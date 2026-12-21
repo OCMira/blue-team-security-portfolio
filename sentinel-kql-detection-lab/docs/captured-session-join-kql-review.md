@@ -1,0 +1,11 @@
+# Same-session log-clear KQL investigation
+
+This exercise uses the [pinned 184-event OTRF credential-access capture](../../public-telemetry-credential-access/README.md) and the [case report](../../public-telemetry-credential-access/build/demo/case.md). It selects all 36 captured Security records, then adds five **synthetic negative controls**. The [case-specific KQL join](../investigations/01_log_clear_process_session.kql) ran in Microsoft's [public Log Analytics demo engine](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/api/access-api), using [documented KQL join syntax](https://learn.microsoft.com/en-us/kusto/query/join-operator).
+
+The source Logon IDs were compared only in memory and mapped to opaque `SessionRef` labels. `SourceTickMs` is elapsed milliseconds from the earliest Security record, so the join tests source-local order without assigning a UTC timezone. The public query received event ID, source-line reference, host, account, session label, and elapsed time. It received no raw Logon ID, command, 1102 message, or credential material. The [safe rows](../build/captured_session_join_rows.csv) include each row's captured or synthetic provenance.
+
+The query requires the same host, account, and session label, with a process creation 0–60 seconds after the log clear. It returned **L036 → L017, 26,134 ms**. Expected pair: **L036 → L017**. Result: **PASS**. All five controls were excluded: a changed session, host, account, a process outside the window, and one before the clear. These controls test the join logic; they are invented cases, not additional captured activity.
+
+This result supports a **same-session review lead** within one attack-simulation capture. It does not identify who cleared the audit log, establish why it was cleared, prove the later process caused it, or establish credential exposure. This is a public-demo query on derived rows, not a Sentinel connector, analytics rule, production SIEM, or live incident. The [machine result](../build/captured_session_join_validation.json) records returned columns and pairs.
+
+**Reproduce:** run `python captured_session_join_validation.py` using the pinned local source ZIP, then `python -m unittest discover -s tests -v`.

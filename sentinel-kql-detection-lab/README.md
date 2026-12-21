@@ -1,8 +1,8 @@
 # KQL detection lab: identity, endpoint, and audit triage
 
-This project contains ten Kusto Query Language (KQL) hunting queries for common SOC review questions. I executed each query against Microsoft's **public Azure Monitor Log Analytics demo API** with synthetic inline events, checked the returned evidence identifiers, and exported the results in [`build/demo_validation.json`](build/demo_validation.json). Two separate captured checks run the unchanged [encoded PowerShell query 06](docs/captured-windows-kql-review.md) and [Security log-clear query 08](docs/captured-log-clear-kql-review.md) on safe projections of pinned public OTRF host captures.
+This project contains ten Kusto Query Language (KQL) hunting queries for common SOC review questions. I executed each query against Microsoft's **public Azure Monitor Log Analytics demo API** with synthetic inline events, checked the returned evidence identifiers, and exported the results in [`build/demo_validation.json`](build/demo_validation.json). Two separate captured checks run the unchanged [encoded PowerShell query 06](docs/captured-windows-kql-review.md) and [Security log-clear query 08](docs/captured-log-clear-kql-review.md) on safe projections of pinned public OTRF host captures. A separate [same-session KQL investigation](docs/captured-session-join-kql-review.md) joins a captured log clear to a later process creation and challenges the join with five labelled synthetic controls.
 
-This is **not a Microsoft Sentinel deployment**. The demo API provides a real KQL engine. The ten-query fixture uses invented events, and both captured checks use safe field projections with a synthetic `TimeGenerated` value. No tenant connector, analytics rule, incident queue, automation, or live alert was configured. Running these queries against actual `SigninLogs`, `SecurityEvent`, and `AuditLogs` tables in a permitted Sentinel workspace remains a separate lab step.
+This is **not a Microsoft Sentinel deployment**. The demo API provides a real KQL engine. The ten-query fixture uses invented events, and both unchanged-query captured checks use safe field projections with a synthetic `TimeGenerated` value. The case-specific join uses opaque session labels and source-local elapsed time; it is not a deployable query against an unmodified `SecurityEvent` schema. No tenant connector, analytics rule, incident queue, automation, or live alert was configured. Running these queries against actual `SigninLogs`, `SecurityEvent`, and `AuditLogs` tables in a permitted Sentinel workspace remains a separate lab step.
 
 ## Reproduce
 
@@ -12,6 +12,7 @@ Requires Python 3.10+ and outbound HTTPS. The demo API uses Microsoft's [public 
 python validate_demo.py
 python captured_windows_validation.py
 python captured_log_clear_validation.py
+python captured_session_join_validation.py
 python -m unittest discover -s tests -v
 ```
 
@@ -20,6 +21,8 @@ The runner prepends [`fixtures.kql`](fixtures.kql) to each file in [`queries/`](
 The first captured check verifies ZIP and inner JSON SHA-256 hashes before selecting 17 Security 4688 records from 13,969 host events. It sends only a redacted switch shape and safe process fields to the demo engine; unchanged query 06 returned host line `H00076`, matching the expected `-enc` PowerShell process. The original command and encoded payload are neither sent nor published. The other 16 rows were not returned, but they are not labelled benign.
 
 The second check verifies a separate pinned 184-record credential-access archive, projects 36 Security records without messages, command lines, or logon IDs, and runs unchanged query 08 in the same public engine. It returned `L036`, the captured audit-log clear. The [underlying investigation](../public-telemetry-credential-access/build/demo/case.md) separately links that log-clear actor to a later process creator's logon session; query 08 itself only finds Event 1102. The other 35 rows have different event IDs and are not labelled benign. These are KQL engine executions on derived public-lab projections, not raw event ingestion or production detection. Six offline tests check provenance, redaction, and saved results.
+
+The [case-specific join](investigations/01_log_clear_process_session.kql) then tests that session link in the public KQL engine. Its projection maps the raw source Logon ID to an opaque label in memory and compares source-local elapsed milliseconds without assigning a timezone. The result was `L036 → L017` after 26,134 ms. Five synthetic controls change one join key or the 60-second order/window; none returned. This is stronger validation of a lab-case correlation, not evidence of who cleared the log or why. Nine offline tests across the captured checks verify provenance, redaction, joins, and saved results.
 
 ## What the queries found
 
