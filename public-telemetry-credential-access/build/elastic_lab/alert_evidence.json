@@ -1,0 +1,101 @@
+{
+  "fields_requested": [
+    "@timestamp",
+    "kibana.alert.building_block_type",
+    "kibana.alert.group.id",
+    "kibana.alert.group.index",
+    "kibana.alert.rule.uuid",
+    "kibana.alert.ancestors",
+    "kibana.alert.workflow_status",
+    "kibana.alert.original_event.code",
+    "kibana.alert.rule.execution.timestamp"
+  ],
+  "records": [
+    {
+      "_index": ".internal.alerts-security.alerts-default-000001",
+      "_id": "09e37df9928d27707f3d153b3b2638a0992462230f431a3e396c2c0f7eb60c7a",
+      "_score": 0.13353139,
+      "_source": {
+        "kibana.alert.rule.execution.timestamp": "2026-12-22T02:37:24.125Z",
+        "kibana.alert.rule.uuid": "b7137811-ea45-4d65-958d-da7a7fa550ae",
+        "@timestamp": "2026-12-22T02:37:24.119Z",
+        "kibana.alert.ancestors": [
+          {
+            "id": "L036",
+            "type": "event",
+            "index": "soc-captured-security-lab-v1",
+            "depth": 0
+          },
+          {
+            "id": "a4057c6d6eea22fb58c4ba8244f9fa92b433dc9e9e225ea658bb91728739cfd6",
+            "type": "signal",
+            "index": "",
+            "depth": 1,
+            "rule": "b7137811-ea45-4d65-958d-da7a7fa550ae"
+          },
+          {
+            "id": "L017",
+            "type": "event",
+            "index": "soc-captured-security-lab-v1",
+            "depth": 0
+          },
+          {
+            "id": "c3fd2c903a2d5be4535bda95374e362fabdfca765ac3ec6d2244eff48d2b0561",
+            "type": "signal",
+            "index": "",
+            "depth": 1,
+            "rule": "b7137811-ea45-4d65-958d-da7a7fa550ae"
+          }
+        ],
+        "kibana.alert.workflow_status": "open",
+        "kibana.alert.group.id": "09e37df9928d27707f3d153b3b2638a0992462230f431a3e396c2c0f7eb60c7a"
+      }
+    },
+    {
+      "_index": ".internal.alerts-security.alerts-default-000001",
+      "_id": "a4057c6d6eea22fb58c4ba8244f9fa92b433dc9e9e225ea658bb91728739cfd6",
+      "_score": 0.13353139,
+      "_source": {
+        "kibana.alert.rule.execution.timestamp": "2026-12-22T02:37:24.125Z",
+        "kibana.alert.rule.uuid": "b7137811-ea45-4d65-958d-da7a7fa550ae",
+        "@timestamp": "2026-12-22T02:37:24.116Z",
+        "kibana.alert.original_event.code": "1102",
+        "kibana.alert.ancestors": [
+          {
+            "id": "L036",
+            "type": "event",
+            "index": "soc-captured-security-lab-v1",
+            "depth": 0
+          }
+        ],
+        "kibana.alert.workflow_status": "open",
+        "kibana.alert.building_block_type": "default",
+        "kibana.alert.group.id": "09e37df9928d27707f3d153b3b2638a0992462230f431a3e396c2c0f7eb60c7a",
+        "kibana.alert.group.index": 0
+      }
+    },
+    {
+      "_index": ".internal.alerts-security.alerts-default-000001",
+      "_id": "c3fd2c903a2d5be4535bda95374e362fabdfca765ac3ec6d2244eff48d2b0561",
+      "_score": 0.13353139,
+      "_source": {
+        "kibana.alert.rule.execution.timestamp": "2026-12-22T02:37:24.125Z",
+        "kibana.alert.rule.uuid": "b7137811-ea45-4d65-958d-da7a7fa550ae",
+        "@timestamp": "2026-12-22T02:37:24.117Z",
+        "kibana.alert.original_event.code": "4688",
+        "kibana.alert.ancestors": [
+          {
+            "id": "L017",
+            "type": "event",
+            "index": "soc-captured-security-lab-v1",
+            "depth": 0
+          }
+        ],
+        "kibana.alert.workflow_status": "open",
+        "kibana.alert.building_block_type": "default",
+        "kibana.alert.group.id": "09e37df9928d27707f3d153b3b2638a0992462230f431a3e396c2c0f7eb60c7a",
+        "kibana.alert.group.index": 1
+      }
+    }
+  ]
+}

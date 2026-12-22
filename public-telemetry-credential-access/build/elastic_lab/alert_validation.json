@@ -1,0 +1,49 @@
+{
+  "observed_at_utc": "2026-12-22T05:22:41.034600+00:00",
+  "engine": {
+    "elasticsearch": "9.6.0",
+    "kibana": "9.6.0"
+  },
+  "environment": "Authenticated self-managed loopback-only lab; no EDR agent enrolled",
+  "rule_id": "rafael-captured-session-log-clear-process-v1",
+  "rule_uuid": "b7137811-ea45-4d65-958d-da7a7fa550ae",
+  "rule_enabled": true,
+  "deployed_definition_matches_reviewed_file": true,
+  "last_execution_status": "succeeded",
+  "indexed_projection_matches_pinned_capture_and_controls": true,
+  "captured_security_rows": 36,
+  "synthetic_negative_controls": 5,
+  "control_refs": [
+    "C_DIFFERENT_SESSION",
+    "C_DIFFERENT_HOST",
+    "C_DIFFERENT_ACCOUNT",
+    "C_OUTSIDE_WINDOW",
+    "C_BEFORE_CLEAR"
+  ],
+  "expected_source_pairs": [
+    [
+      "L036",
+      "L017"
+    ]
+  ],
+  "correlation_parent_count": 1,
+  "building_block_record_count": 2,
+  "total_alert_index_records": 3,
+  "observed_source_pairs": [
+    [
+      "L036",
+      "L017"
+    ]
+  ],
+  "parent_alert_id": "09e37df9928d27707f3d153b3b2638a0992462230f431a3e396c2c0f7eb60c7a",
+  "rule_execution_timestamp": "2026-12-22T02:37:24.125Z",
+  "workflow_status_at_observation": "open",
+  "synthetic_control_in_alert_ancestry": false,
+  "passed": true,
+  "limitations": [
+    "Alert is a same-session lab review lead, not proof of compromise or causation.",
+    "Timestamps are rebased; no claim of original UTC timing.",
+    "Assistant-executed local lab; Rafael's independent replay is not verified.",
+    "No live EDR, Sentinel deployment, production monitoring or response action."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "eql",
+  "enabled": true,
+  "language": "eql",
+  "rule_id": "rafael-captured-session-log-clear-process-v1",
+  "name": "Lab: audit log clear followed by same-session process",
+  "description": "A captured lab investigation lead when Windows Security 1102 precedes 4688 on the same host, account, and opaque source-session label within 60 seconds. Review the original records; this sequence alone does not establish causation or malicious intent.",
+  "author": ["Rafael Miguel Ong Sexcion"],
+  "query": "sequence by host.name, user.name, session.id with maxspan=1m\n  [any where event.code == \"1102\"]\n  [process where event.code == \"4688\"]",
+  "index": ["soc-captured-security-lab-v1"],
+  "severity": "medium",
+  "risk_score": 45,
+  "interval": "1m",
+  "from": "now-10m",
+  "tags": ["captured lab", "Windows Security", "session correlation"],
+  "false_positives": ["An authorized audit-log clear followed by routine process creation in the same logon session."]
+}

@@ -1,0 +1,12 @@
+{
+  "observed_at_utc": "2026-12-22T05:23:59.180360+00:00",
+  "engine": "Kibana 9.6.0 Elastic Security detection engine",
+  "action": "already existed",
+  "rule_id": "rafael-captured-session-log-clear-process-v1",
+  "rule_uuid": "b7137811-ea45-4d65-958d-da7a7fa550ae",
+  "rule_type": "eql",
+  "enabled": true,
+  "query_matches_eql_validation": true,
+  "alert_validation_performed": false,
+  "alert_observed": null
+}

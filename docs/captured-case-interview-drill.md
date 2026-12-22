@@ -15,11 +15,12 @@ Open the [184-record case report](../public-telemetry-credential-access/build/de
 - Security 4656 R006/R009 request LSASS Process handles, and Security 4663 R005/R003 report uses of the respective handle IDs. Both request/use pairs share R017's host, account, domain, and Logon ID. These records corroborate access and the session context; they do not show recovered credentials.
 - Security 1102 R036 reports an audit-log clear 26.134 seconds before R017. The human-formatted actor in R036 matches R017's host, account, domain, and Logon ID. That supports a same-session review lead, not proof that rundll32 cleared the log or that the clear was meant to conceal this attempt.
 - A case-specific KQL join on a safe projection returned L036 → L017 and excluded five synthetic counterexamples with changed session, host, account, or timing. Its opaque session labels and elapsed-time fields are derived for this public demo; the query was not deployed in Sentinel.
+- The [self-managed Elastic Security stage](../public-telemetry-credential-access/docs/elastic-siem-lab.md) also indexed the 36-record Security projection and five controls. Its enabled EQL detection rule produced one parent alert plus two building-block documents, with the same L036/L017 source ancestry. A read-only check compares all indexed fields/intervals with the pinned projection and validates group membership. Three alert-index documents are not three incidents. The automated execution is recorded; Rafael's independent replay is still pending.
 - The archive has no dump bytes or parent Sysmon Event 1. Core Sysmon `UtcTime` values are nearly 16 hours ahead of `TimeCreated`; use source-local `TimeCreated` for this case and request authoritative clock/context evidence before asserting UTC chronology.
 
 </details>
 
-**Challenge questions:** If the Security 4688 PID alone matched, would you join it? If the 1102 Logon ID differed, would you still call it a same-session lead? What file and authentication evidence would you seek before saying credentials were obtained?
+**Challenge questions:** If the Security 4688 PID alone matched, would you join it? If the 1102 Logon ID differed, would you still call it a same-session lead? Why does the Elastic result contain three alert-index records for one sequence? What file and authentication evidence would you seek before saying credentials were obtained?
 
 ## 2. Packet-to-host investigation
 
