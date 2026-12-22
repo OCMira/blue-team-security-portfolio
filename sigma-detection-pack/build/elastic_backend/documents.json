@@ -1,0 +1,458 @@
+[
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\smartscreen.exe",
+      "command_line": "[captured command omitted]"
+    },
+    "user": {
+      "name": "PANDALAB\\Administrator"
+    },
+    "lab": {
+      "ref": "L01398",
+      "source_line": 1398,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Users\\Administrator\\Desktop\\launcher.exe",
+      "command_line": "[captured command omitted]"
+    },
+    "user": {
+      "name": "PANDALAB\\Administrator"
+    },
+    "lab": {
+      "ref": "L01455",
+      "source_line": 1455,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\svchost.exe",
+      "command_line": "[captured command omitted]"
+    },
+    "user": {
+      "name": "NT AUTHORITY\\SYSTEM"
+    },
+    "lab": {
+      "ref": "L01465",
+      "source_line": 1465,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "powershell.exe -enc [payload omitted]"
+    },
+    "user": {
+      "name": "PANDALAB\\Administrator"
+    },
+    "lab": {
+      "ref": "L01478",
+      "source_line": 1478,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\svchost.exe",
+      "command_line": "[captured command omitted]"
+    },
+    "user": {
+      "name": "NT AUTHORITY\\SYSTEM"
+    },
+    "lab": {
+      "ref": "L01485",
+      "source_line": 1485,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\conhost.exe",
+      "command_line": "[captured command omitted]"
+    },
+    "user": {
+      "name": "PANDALAB\\Administrator"
+    },
+    "lab": {
+      "ref": "L01511",
+      "source_line": 1511,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\WerFault.exe",
+      "command_line": "[captured command omitted]"
+    },
+    "user": {
+      "name": "NT AUTHORITY\\SYSTEM"
+    },
+    "lab": {
+      "ref": "L01654",
+      "source_line": 1654,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\WerFault.exe",
+      "command_line": "[captured command omitted]"
+    },
+    "user": {
+      "name": "PANDALAB\\Administrator"
+    },
+    "lab": {
+      "ref": "L01812",
+      "source_line": 1812,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+      "command_line": "[captured command omitted]"
+    },
+    "user": {
+      "name": "NT AUTHORITY\\NETWORK SERVICE"
+    },
+    "lab": {
+      "ref": "L02765",
+      "source_line": 2765,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\wermgr.exe",
+      "command_line": "[captured command omitted]"
+    },
+    "user": {
+      "name": "NT AUTHORITY\\SYSTEM"
+    },
+    "lab": {
+      "ref": "L03536",
+      "source_line": 3536,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Program Files (x86)\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe",
+      "command_line": "[captured command omitted]"
+    },
+    "user": {
+      "name": "NT AUTHORITY\\SYSTEM"
+    },
+    "lab": {
+      "ref": "L04051",
+      "source_line": 4051,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Program Files (x86)\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe",
+      "command_line": "[captured command omitted]"
+    },
+    "user": {
+      "name": "NT AUTHORITY\\SYSTEM"
+    },
+    "lab": {
+      "ref": "L04573",
+      "source_line": 4573,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+      "command_line": "[captured command omitted]"
+    },
+    "user": {
+      "name": "NT AUTHORITY\\LOCAL SERVICE"
+    },
+    "lab": {
+      "ref": "L06520",
+      "source_line": 6520,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\svchost.exe",
+      "command_line": "[captured command omitted]"
+    },
+    "user": {
+      "name": "NT AUTHORITY\\SYSTEM"
+    },
+    "lab": {
+      "ref": "L06787",
+      "source_line": 6787,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+      "command_line": "[captured command omitted]"
+    },
+    "user": {
+      "name": "NT AUTHORITY\\SYSTEM"
+    },
+    "lab": {
+      "ref": "L07026",
+      "source_line": 7026,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Program Files (x86)\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe",
+      "command_line": "[captured command omitted]"
+    },
+    "user": {
+      "name": "NT AUTHORITY\\SYSTEM"
+    },
+    "lab": {
+      "ref": "L08674",
+      "source_line": 8674,
+      "provenance": "captured lab projection",
+      "classification": "not independently labelled benign/malicious"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "powershell.exe -EncodedCommand [payload omitted]"
+    },
+    "user": {
+      "name": "LAB\\svc-inventory"
+    },
+    "lab": {
+      "ref": "C01",
+      "source_line": 0,
+      "provenance": "synthetic control",
+      "classification": "fictional approved inventory; filter negative"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "powershell.exe -NoProfile"
+    },
+    "user": {
+      "name": "LAB\\operator"
+    },
+    "lab": {
+      "ref": "C02",
+      "source_line": 0,
+      "provenance": "synthetic control",
+      "classification": "no encoded switch; syntax negative"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\cmd.exe",
+      "command_line": "cmd.exe -enc [payload omitted]"
+    },
+    "user": {
+      "name": "LAB\\operator"
+    },
+    "lab": {
+      "ref": "C03",
+      "source_line": 0,
+      "provenance": "synthetic control",
+      "classification": "different executable; syntax negative"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "powershell.exe -EncodedCommand [payload omitted]"
+    },
+    "user": {
+      "name": "LAB\\operator"
+    },
+    "lab": {
+      "ref": "C04",
+      "source_line": 0,
+      "provenance": "synthetic control",
+      "classification": "long switch; syntax positive, intent unclassified"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\WINDOWS\\SYSTEM32\\WINDOWSPOWERSHELL\\V1.0\\POWERSHELL.EXE",
+      "command_line": "powershell.exe -EncodedCommand [payload omitted]"
+    },
+    "user": {
+      "name": "LAB\\operator"
+    },
+    "lab": {
+      "ref": "C05",
+      "source_line": 0,
+      "provenance": "synthetic control",
+      "classification": "uppercase executable; syntax positive, intent unclassified"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "POWERSHELL.EXE -ENC [payload omitted]"
+    },
+    "user": {
+      "name": "LAB\\operator"
+    },
+    "lab": {
+      "ref": "C06",
+      "source_line": 0,
+      "provenance": "synthetic control",
+      "classification": "uppercase abbreviated switch; candidate syntax positive"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "powershell.exe -EncodedCommand [payload omitted]"
+    },
+    "user": {
+      "name": "lab\\SVC-INVENTORY"
+    },
+    "lab": {
+      "ref": "C07",
+      "source_line": 0,
+      "provenance": "synthetic control",
+      "classification": "case-varied fictional approved inventory; filter negative"
+    }
+  },
+  {
+    "event": {
+      "code": "1",
+      "category": "process"
+    },
+    "process": {
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "powershell.exe -EncodedCommand [payload omitted]"
+    },
+    "user": {
+      "name": "LAB\\change-admin"
+    },
+    "lab": {
+      "ref": "C08",
+      "source_line": 0,
+      "provenance": "synthetic control",
+      "classification": "fictional authorised maintenance outside inventory filter; known benign context"
+    }
+  }
+]

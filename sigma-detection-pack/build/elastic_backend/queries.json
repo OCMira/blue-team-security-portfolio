@@ -1,0 +1,4 @@
+{
+  "baseline": "(process.command_line:*\\-EncodedCommand\\ * AND process.executable:*\\\\powershell.exe) AND (NOT user.name:LAB\\\\svc\\-inventory)",
+  "candidate": "((process.command_line:(*\\-EncodedCommand\\ * OR *\\-enc\\ *)) AND process.executable:*\\\\powershell.exe) AND (NOT user.name:LAB\\\\svc\\-inventory)"
+}

@@ -1,0 +1,63 @@
+{
+  "executed_at_utc": "2026-12-22T11:17:03.884910+00:00",
+  "elasticsearch_version": "9.6.0",
+  "pysigma_version": "2.4.0",
+  "backend_version": "2.3.0",
+  "source_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/3b56ac68dc92608f79598439ef6dee60e77b53ef/datasets/atomic/windows/credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip",
+  "archive_sha256": "89bf86818a94eb093c8cc22482ea768b2595a807e86f8d557a44ce4c71bbe8c1",
+  "json_sha256": "3133461c34c154c854fde13b440c83b0b457955d13c58c828a137bc2499f733f",
+  "rule_sha256": "adbf255c0f1935cb9c0eb65913b15b837844d4d09434ab8f077f33a0c3b8f351",
+  "queries": {
+    "baseline": "(process.command_line:*\\-EncodedCommand\\ * AND process.executable:*\\\\powershell.exe) AND (NOT user.name:LAB\\\\svc\\-inventory)",
+    "candidate": "((process.command_line:(*\\-EncodedCommand\\ * OR *\\-enc\\ *)) AND process.executable:*\\\\powershell.exe) AND (NOT user.name:LAB\\\\svc\\-inventory)"
+  },
+  "captured_rows": 16,
+  "synthetic_controls": 8,
+  "indices": {
+    "raw": "soc-sigma-process-review-v3-raw",
+    "normalised": "soc-sigma-process-review-v3-normalised"
+  },
+  "expected_hits": {
+    "baseline": [
+      "C04",
+      "C05",
+      "C08"
+    ],
+    "candidate": [
+      "C04",
+      "C05",
+      "C06",
+      "C08",
+      "L01478"
+    ]
+  },
+  "index_source_verified": true,
+  "raw_hits": {
+    "baseline": [
+      "C04",
+      "C07",
+      "C08"
+    ],
+    "candidate": [
+      "C04",
+      "C07",
+      "C08",
+      "L01478"
+    ]
+  },
+  "normalised_hits": {
+    "baseline": [
+      "C04",
+      "C05",
+      "C08"
+    ],
+    "candidate": [
+      "C04",
+      "C05",
+      "C06",
+      "C08",
+      "L01478"
+    ]
+  },
+  "passed": true
+}
