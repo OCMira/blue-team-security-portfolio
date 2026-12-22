@@ -1,0 +1,47 @@
+{
+  "executed_at_utc": "2026-12-22T15:26:44.321307+00:00",
+  "tshark_version": "TShark (Wireshark) 4.6.4",
+  "source_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/3b56ac68dc92608f79598439ef6dee60e77b53ef/datasets/atomic/windows/credential_access/network/empire_ninjacopy_dumping_ntds_dit_file_pcap.zip",
+  "archive_sha256": "323c0c0edb5fe6b8d93cc7dd2e2074ad3837cba70a6d4be0098840b9b7115597",
+  "pcap_sha256": "988d68afa7a6caa415cb153ea3769b5b001950575da680c757de2162ca876b46",
+  "stream": 0,
+  "directions": {
+    "client_to_server": {
+      "direction": "client_to_server",
+      "payload_segments": 28,
+      "summed_segment_payload_bytes": 5356,
+      "unique_sequence_bytes": 5356,
+      "overlapping_sequence_bytes": 0,
+      "missing_bytes_within_observed_bounds": 0,
+      "fin_seen": false,
+      "sequence_intervals": [
+        [
+          0,
+          5356
+        ]
+      ],
+      "http_header_bytes": 4468,
+      "http_body_bytes": 888
+    },
+    "server_to_client": {
+      "direction": "server_to_client",
+      "payload_segments": 391,
+      "summed_segment_payload_bytes": 505858,
+      "unique_sequence_bytes": 505858,
+      "overlapping_sequence_bytes": 0,
+      "missing_bytes_within_observed_bounds": 0,
+      "fin_seen": false,
+      "sequence_intervals": [
+        [
+          0,
+          505858
+        ]
+      ],
+      "http_header_bytes": 5450,
+      "http_body_bytes": 500408
+    }
+  },
+  "tshark_framing_agrees": true,
+  "body_identity_verified": false,
+  "payloads_exported": false
+}
