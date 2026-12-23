@@ -1,0 +1,209 @@
+{
+  "observed_at_utc": "2026-12-23T23:34:54.914338+00:00",
+  "source": {
+    "archive": {
+      "url": "https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-9.6.0-windows-x86_64.zip",
+      "checksum_url": "https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-9.6.0-windows-x86_64.zip.sha512",
+      "sha512": "0a26302809094b90406cfced1617da2b2a1bfcc1bea03f6f0381c31e9d64c7db2bdc997dd606b63d858b2b98e71941d3b763f4d4908e0f46da49480c149368b5",
+      "archive_bytes": 55391668,
+      "vendor_sidecar_matches": true
+    },
+    "binary_sha256": "d2fbc7f958c5b7bb9bb27bc76a6bdc8c936037dc8919dae7b7aabf055563f9e4",
+    "binary_bytes": 186571040,
+    "binary_matches_archive_member": true
+  },
+  "signature_observation": {
+    "observed_at_utc": "2026-12-23T23:32:52.7341594Z",
+    "method": "Windows Get-AuthenticodeSignature",
+    "file_sha256": "d2fbc7f958c5b7bb9bb27bc76a6bdc8c936037dc8919dae7b7aabf055563f9e4",
+    "file_bytes": 186571040,
+    "status": "Valid",
+    "signature_type": "Authenticode",
+    "signer_common_name": "Elasticsearch, Inc.",
+    "timestamp_present": true
+  },
+  "analysis_tools": {
+    "pefile": "2024.8.26",
+    "yara-python": "4.5.4",
+    "libyara": "4.5.4"
+  },
+  "pe": {
+    "machine": "0x8664",
+    "optional_header_magic": "0x20b",
+    "subsystem": 3,
+    "header_timestamp_raw": 0,
+    "section_count": 9,
+    "imported_dll_count": 1,
+    "imported_symbol_count": 50,
+    "imported_dll_names": [
+      "kernel32.dll"
+    ],
+    "selected_imported_apis": [
+      "CreateThread",
+      "VirtualAlloc"
+    ],
+    "certificate_directory_bytes": 1636128,
+    "sections": [
+      {
+        "name": ".text",
+        "raw_bytes": 88902656,
+        "virtual_bytes": 88902481,
+        "executable": true,
+        "writable": false
+      },
+      {
+        "name": ".rdata",
+        "raw_bytes": 88642560,
+        "virtual_bytes": 88642448,
+        "executable": false,
+        "writable": false
+      },
+      {
+        "name": ".data",
+        "raw_bytes": 3808768,
+        "virtual_bytes": 37945968,
+        "executable": false,
+        "writable": true
+      },
+      {
+        "name": ".pdata",
+        "raw_bytes": 1970176,
+        "virtual_bytes": 1970016,
+        "executable": false,
+        "writable": false
+      },
+      {
+        "name": ".xdata",
+        "raw_bytes": 512,
+        "virtual_bytes": 204,
+        "executable": false,
+        "writable": false
+      },
+      {
+        "name": ".idata",
+        "raw_bytes": 1536,
+        "virtual_bytes": 1464,
+        "executable": false,
+        "writable": true
+      },
+      {
+        "name": ".reloc",
+        "raw_bytes": 1605632,
+        "virtual_bytes": 1605448,
+        "executable": false,
+        "writable": false
+      },
+      {
+        "name": ".symtab",
+        "raw_bytes": 512,
+        "virtual_bytes": 4,
+        "executable": false,
+        "writable": false
+      },
+      {
+        "name": ".rsrc",
+        "raw_bytes": 1024,
+        "virtual_bytes": 992,
+        "executable": false,
+        "writable": false
+      }
+    ]
+  },
+  "selected_strings": [
+    {
+      "value": "VirtualAlloc",
+      "present": true,
+      "first_file_offset": 89023096,
+      "in_selected_import_table": true
+    },
+    {
+      "value": "VirtualProtect",
+      "present": true,
+      "first_file_offset": 89072442,
+      "in_selected_import_table": false
+    },
+    {
+      "value": "CreateThread",
+      "present": true,
+      "first_file_offset": 183327134,
+      "in_selected_import_table": true
+    },
+    {
+      "value": "WriteProcessMemory",
+      "present": true,
+      "first_file_offset": 89178849,
+      "in_selected_import_table": false
+    },
+    {
+      "value": "CreateRemoteThread",
+      "present": false,
+      "first_file_offset": null,
+      "in_selected_import_table": false
+    },
+    {
+      "value": "github.com/elastic/beats/v7/filebeat",
+      "present": true,
+      "first_file_offset": 95314909,
+      "in_selected_import_table": false
+    },
+    {
+      "value": "input.filestream",
+      "present": true,
+      "first_file_offset": 89120236,
+      "in_selected_import_table": false
+    }
+  ],
+  "yara": {
+    "rules_sha256": "58cb6d0981f0925619ba302e6fa6f694540ec488a752f16881c28667fac3f5ee",
+    "vendor_file_observed_rules": [
+      "Demo_Common_Memory_API_Strings",
+      "Scoped_Filebeat_Build_Fingerprint"
+    ],
+    "controls": [
+      {
+        "ref": "api_names_plain_text",
+        "provenance": "Labelled synthetic text containing the five selected API names; no PE structure",
+        "bytes": 79,
+        "sha256": "2f5680cae626a642304e47d4acdf3f1ae43e468020950d9dab9cf8db1474a6bb",
+        "observed_rules": []
+      },
+      {
+        "ref": "filebeat_names_plain_text",
+        "provenance": "Labelled synthetic text containing the selected product strings; no PE structure",
+        "bytes": 54,
+        "sha256": "2b85609736349aba18c05621b7cd77a02a97b04d2cf48701ee62b4b1e4a9a497",
+        "observed_rules": []
+      },
+      {
+        "ref": "mz_only_api_text",
+        "provenance": "Labelled synthetic MZ prefix plus API text; not a valid PE image",
+        "bytes": 81,
+        "sha256": "0803ab37237bc91ecd29c8450928f200ae72a2c9d52894562fd5612599725973",
+        "observed_rules": []
+      },
+      {
+        "ref": "captured_header_prefix_4096",
+        "provenance": "Derived truncated prefix of the pinned vendor file; no complete executable or full payload",
+        "bytes": 4096,
+        "sha256": "b232741b18583b5d591c1105a07270da830bcdde446e8583c27993dcb649b1a8",
+        "observed_rules": []
+      }
+    ]
+  },
+  "target_executed_in_this_stage": false,
+  "uploaded_to_external_scanners": false,
+  "binary_unchanged_after_analysis": true,
+  "production_detection_proposed": false,
+  "malware_verdict": "Not established by this static exercise",
+  "limitations": [
+    "One pinned trusted-source vendor control; not a malware corpus or detection benchmark.",
+    "A Windows Valid signature observation and package match do not establish benign behaviour.",
+    "String presence is not an imported API, an executed call or process-injection evidence.",
+    "Absence from the static import table does not exclude dynamic API resolution.",
+    "The PE header timestamp is zero; it is not used as a build-date claim.",
+    "The product fingerprint is scoped to this artifact and is not an allow rule.",
+    "Only selected metadata is public; raw executables, arbitrary strings and local paths stay private.",
+    "Assistant-executed; Rafael's independent replay and explanation remain pending."
+  ],
+  "passed": true
+}

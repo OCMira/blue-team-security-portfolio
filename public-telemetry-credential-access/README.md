@@ -8,7 +8,9 @@ The [Filebeat transport follow-up](build/filebeat_ingestion/case.md) ships that 
 
 The separate [outage/restart validation](build/filebeat_recovery/case.md) now observes 40 queued events with zero acknowledgements during a temporary loopback-gate outage, then recovers all 40. Two actual graceful stops match registry offsets to file lengths. The second process reuses its state, forwards no old records in a 12-second unchanged-file window, and picks up one held control on append. All 41 final documents remain version 1, the forwarded-ID ledger contains no repeats, and EQL still returns L036 → L017. **Thirty-seven project tests pass.** This bounded run does not establish crash recovery, rotation or exactly-once delivery; the earlier first-pass limitations remain recorded. [Reproduce independently](docs/filebeat-recovery.md) before claiming personal familiarity.
 
-Python 3.10+ and the standard library:
+The separate [trusted-source static-triage extension](static_triage/README.md) shows a broad memory-API-string YARA cue matching the official, hash-verified, Windows-signed Filebeat artifact. Selected strings are compared with actual PE imports, and four labelled harmless controls match neither the cue nor a scoped product fingerprint. No target is executed in that stage and no malware verdict or allow rule is proposed. Seven separately pinned-dependency tests accompany the existing 37 base tests; raw binaries and local metadata remain private. Independent replay is pending.
+
+Python 3.10+ and the standard library for the base case:
 
 ```powershell
 python -m unittest discover -s tests -v

@@ -17,6 +17,8 @@ These cases are the quickest way to review the investigation work. Each links ob
 
 ## Full project index
 
+For a file-triage example, the [signed-vendor YARA review](public-telemetry-credential-access/static_triage/README.md) compares selected strings with actual PE imports and demonstrates why a broad memory-API match is insufficient for a malware verdict. It publishes metadata only and extends the existing Windows/Filebeat project.
+
 | Project | Analyst question | Reviewable output |
 | --- | --- | --- |
 | [SignalDesk SOC Lab](signaldesk-soc-lab/README.md) | Which Windows and Linux events warrant investigation? | Five ATT&CK-mapped alerts, evidence-linked cases, dashboard, and tests |
