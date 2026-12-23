@@ -32,6 +32,8 @@ This is a review lead. The sequence does not establish who cleared the log, why 
 
 ## Reproduce
 
+The later [Filebeat stage](../build/filebeat_ingestion/case.md) uses two separate indices and one controlled NDJSON file. Its corrected pass preserves all 41 projected source/control records and isolates one deliberately malformed line. It validates the same EQL source pair without deploying another rule or changing this case's alerts. A real 42-event HTTP 400 failure, correction, and explicit replay are documented. Six additional checks bring the project to 32 tests. See its [separate reproduction instructions](filebeat-ingestion.md).
+
 Install matching Elasticsearch and Kibana Windows ZIPs following [Elastic's Windows guide](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/install-elasticsearch-with-zip-on-windows), verify their published SHA-512 files, and use [minimal security](https://www.elastic.co/docs/deploy-manage/security/set-up-minimal-security) with both services bound to loopback. Keep the generated `elastic` password in a private JSON file outside this repository, such as `{"elastic":"YOUR_LOCAL_LAB_PASSWORD"}`. Then run from the repository root:
 
 ```powershell

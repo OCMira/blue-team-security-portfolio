@@ -1,0 +1,11 @@
+{
+  "observed_at_utc": "2026-12-23T00:55:55.1575046Z",
+  "run_mode": "Foreground tool session; no Windows service installed by this exercise",
+  "controlled_inputs": 1,
+  "extra_listening_endpoint_enabled": false,
+  "interrupt_sent_to_owned_session": true,
+  "session_exited": true,
+  "owned_executable_running_count": 0,
+  "graceful_shutdown_verified": false,
+  "note": "The foreground interrupt ended the session and the owned executable is no longer running. A graceful shutdown log was not observed; do not claim clean registry shutdown."
+}

@@ -23,6 +23,8 @@ Open the [184-record case report](../public-telemetry-credential-access/build/de
 
 **Challenge questions:** If the Security 4688 PID alone matched, would you join it? If the 1102 Logon ID differed, would you still call it a same-session lead? Why does the Elastic result contain three alert-index records for one sequence? What file and authentication evidence would you seek before saying credentials were obtained?
 
+Before moving to the packet case, practise the Windows case's [Filebeat troubleshooting follow-up](../public-telemetry-credential-access/build/filebeat_ingestion/case.md). Explain why `test config` passed while the first pass indexed zero events: all 42 were rejected with duplicate `@timestamp` fields. Removing the redundant explicit timestamp from the field allowlist and deliberately replaying the controlled input produced 41 source/control documents plus one quarantined synthetic JSON error. Explain how the exact read-back and EQL checks distinguish transport from detection. The collector was stopped, but graceful shutdown, restart/rotation and delivery guarantees remain unverified. This execution was assistant-performed; independently replay it before claiming hands-on familiarity.
+
 ## 2. Packet-to-host investigation
 
 Open the [packet review](../network-traffic-investigation/public_capture/build/case.md), [host correlation](../network-traffic-investigation/public_capture/build/host_network_case.md), and [Sigma switch review](../sigma-detection-pack/build/captured_rule_review.md). The source PCAPNG and host ZIP are separately pinned and verified; the repository keeps safe derived fields rather than republishing the raw PowerShell command.

@@ -1,0 +1,12 @@
+{
+  "observed_at_utc": "2026-12-23T00:55:00.790070+00:00",
+  "attempt": "initial controlled-file pass",
+  "rejected_events": 42,
+  "http_status": 400,
+  "duplicate_field": "@timestamp",
+  "matching_duplicate_field_errors": 42,
+  "indexed_valid_documents_after_failed_pass": 0,
+  "indexed_quarantine_documents_after_failed_pass": 0,
+  "corrective_change": "Remove @timestamp from include_fields; it is always retained by the processor. Replay the same controlled input with a separate registry after stopping the first foreground process.",
+  "raw_logs_exported": false
+}
