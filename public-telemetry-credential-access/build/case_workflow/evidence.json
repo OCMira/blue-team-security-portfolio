@@ -1,0 +1,120 @@
+{
+  "observed_at_utc": "2026-12-23T00:40:30.079526+00:00",
+  "case": {
+    "id": "c2cbd42d-9ce7-493a-8c02-4753f1746402",
+    "title": "TRAINING ONLY - captured Windows same-session review",
+    "description": "This local training case tracks the previously observed EQL parent linked to captured source rows L036 and L017. The pinned public OTRF attack-simulation archive has 184 records; the local index contains 36 safe Security projections and five labelled synthetic controls. Source-local intervals are preserved on a rebased lab clock. This is not a live endpoint or production incident. Execution is assistant-performed; Rafael's independent replay is pending.",
+    "owner": "securitySolution",
+    "severity": "low",
+    "tags": [
+      "portfolio-captured-session-v1",
+      "training-only",
+      "captured-data"
+    ],
+    "status": "closed",
+    "settings": {
+      "syncAlerts": false,
+      "extractObservables": false
+    },
+    "created_at": "2026-12-22T18:36:54.410Z",
+    "closed_at": "2026-12-22T18:37:49.179Z",
+    "connector": {
+      "id": "none",
+      "type": ".none",
+      "fields": null
+    }
+  },
+  "context": {
+    "rule_id": "rafael-captured-session-log-clear-process-v1",
+    "rule_uuid": "b7137811-ea45-4d65-958d-da7a7fa550ae",
+    "rule_name": "Lab: audit log clear followed by same-session process",
+    "parent_alert_id": "09e37df9928d27707f3d153b3b2638a0992462230f431a3e396c2c0f7eb60c7a",
+    "parent_alert_index": ".internal.alerts-security.alerts-default-000001",
+    "source_pair": [
+      "L036",
+      "L017"
+    ],
+    "building_blocks": 2,
+    "indexed_rows_verified": 41
+  },
+  "attachments": [
+    {
+      "id": "b2c98a09-cc26-4a6e-9b69-cd7096bb07db",
+      "type": "security.alert",
+      "owner": "securitySolution",
+      "created_at": "2026-12-22T18:36:55.431Z",
+      "alert_id": [
+        "09e37df9928d27707f3d153b3b2638a0992462230f431a3e396c2c0f7eb60c7a"
+      ],
+      "metadata": {
+        "index": [
+          ".internal.alerts-security.alerts-default-000001"
+        ],
+        "rule": {
+          "id": "b7137811-ea45-4d65-958d-da7a7fa550ae",
+          "name": "Lab: audit log clear followed by same-session process"
+        }
+      }
+    },
+    {
+      "id": "9b0cb77b-3071-4a34-8dd8-21fb2ca40690",
+      "type": "comment",
+      "owner": "securitySolution",
+      "created_at": "2026-12-22T18:37:46.686Z",
+      "content": "Triage: the parent alert links audit-log clear L036 to process creation L017, 26.134 seconds later, on the same host, account and source session. Its two building blocks corroborate one sequence and are not two extra incidents. All five synthetic negative controls are absent from the validated ancestry. The complete 41-row indexed projection matches the pinned source/control fields and intervals. This is a review lead: it does not prove that the process caused the clear or that credentials were disclosed. Raw Logon IDs, formatted messages and command payloads were not indexed."
+    },
+    {
+      "id": "a6e4a7b9-b88a-494e-a8ce-cff8635ab2e1",
+      "type": "comment",
+      "owner": "securitySolution",
+      "created_at": "2026-12-22T18:37:47.655Z",
+      "content": "Training closure: source links, alert ancestry and evidence limitations have been checked. Disposition is authorised captured-data validation complete, not a declaration that a production incident was resolved. No endpoint containment, credential or recovery action was performed. Alert-status syncing is disabled for this case, so its administrative closure must not be reported as closing the source alert. Rafael's independent replay and explanation remain pending."
+    }
+  ],
+  "activity": [
+    {
+      "type": "create_case",
+      "action": "create",
+      "created_at": "2026-12-22T18:36:54.433Z",
+      "initial_status": "open"
+    },
+    {
+      "type": "comment",
+      "action": "create",
+      "created_at": "2026-12-22T18:36:55.860Z"
+    },
+    {
+      "type": "status",
+      "action": "update",
+      "created_at": "2026-12-22T18:36:56.743Z",
+      "status": "in-progress"
+    },
+    {
+      "type": "comment",
+      "action": "create",
+      "created_at": "2026-12-22T18:37:47.089Z"
+    },
+    {
+      "type": "comment",
+      "action": "create",
+      "created_at": "2026-12-22T18:37:48.122Z"
+    },
+    {
+      "type": "status",
+      "action": "update",
+      "created_at": "2026-12-22T18:37:49.180Z",
+      "status": "closed"
+    }
+  ],
+  "statuses_before": {
+    "09e37df9928d27707f3d153b3b2638a0992462230f431a3e396c2c0f7eb60c7a": "open",
+    "a4057c6d6eea22fb58c4ba8244f9fa92b433dc9e9e225ea658bb91728739cfd6": "open",
+    "c3fd2c903a2d5be4535bda95374e362fabdfca765ac3ec6d2244eff48d2b0561": "open"
+  },
+  "statuses_after": {
+    "a4057c6d6eea22fb58c4ba8244f9fa92b433dc9e9e225ea658bb91728739cfd6": "open",
+    "c3fd2c903a2d5be4535bda95374e362fabdfca765ac3ec6d2244eff48d2b0561": "open",
+    "09e37df9928d27707f3d153b3b2638a0992462230f431a3e396c2c0f7eb60c7a": "open"
+  },
+  "passed": true
+}

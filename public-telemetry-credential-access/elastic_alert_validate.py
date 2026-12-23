@@ -22,6 +22,8 @@ FIELDS = ["@timestamp", "kibana.alert.building_block_type", "kibana.alert.group.
 
 
 def complete_hits(response: dict) -> list[dict]:
+    if response.get("timed_out") or response.get("_shards", {}).get("failed", 0):
+        raise ValueError("search timed out or a shard failed; evidence is incomplete")
     hits = response["hits"]
     if hits["total"]["relation"] != "eq" or hits["total"]["value"] != len(hits["hits"]):
         raise ValueError("search result is truncated; cannot assert control exclusion")
