@@ -1,0 +1,1484 @@
+{
+  "observed_at_utc": "2026-12-23T08:40:30.288181+00:00",
+  "engine": {
+    "filebeat": "9.6.0",
+    "elasticsearch": "9.6.0"
+  },
+  "download": {
+    "url": "https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-9.6.0-windows-x86_64.zip",
+    "checksum_url": "https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-9.6.0-windows-x86_64.zip.sha512",
+    "sha512": "0a26302809094b90406cfced1617da2b2a1bfcc1bea03f6f0381c31e9d64c7db2bdc997dd606b63d858b2b98e71941d3b763f4d4908e0f46da49480c149368b5",
+    "archive_bytes": 55391668,
+    "vendor_sidecar_matches": true
+  },
+  "executed_binary_matches_verified_archive": true,
+  "environment": "Two hidden owned foreground child processes; one exact controlled file; loopback-only temporary forwarding gate",
+  "index": "soc-filebeat-recovery-security-v1",
+  "quarantine_index": "soc-filebeat-recovery-quarantine-v1",
+  "outage": {
+    "method": "Temporary gate returns HTTP 503 before forwarding; Elasticsearch itself stays running",
+    "unavailable_responses": 2,
+    "queued_snapshot": {
+      "filebeat_events_added": 40,
+      "pipeline_events_active": 40,
+      "output_events_acked": 0,
+      "metric_timestamp": "2026-12-23T19:40:13.284+1100"
+    },
+    "indexed_documents_while_unavailable": 0,
+    "delivered_after_gate_restored": 40
+  },
+  "first_input_bytes": 10634,
+  "final_input_bytes": 10934,
+  "first_checkpoint": {
+    "matching_registry_entries": 1,
+    "committed_offset": 10634
+  },
+  "final_checkpoint": {
+    "matching_registry_entries": 1,
+    "committed_offset": 10934
+  },
+  "graceful_stops": [
+    {
+      "signal": "CTRL_BREAK_EVENT",
+      "dedicated_console_scope_verified": true,
+      "exit_code": 0,
+      "stopping_message_observed": true,
+      "stopped_message_observed": true
+    },
+    {
+      "signal": "CTRL_BREAK_EVENT",
+      "dedicated_console_scope_verified": true,
+      "exit_code": 0,
+      "stopping_message_observed": true,
+      "stopped_message_observed": true
+    }
+  ],
+  "same_registry_and_input_id_reused": true,
+  "unchanged_file_observation_seconds": 12,
+  "forwarded_actions_before_append": 40,
+  "first_1024_bytes_unchanged_after_append": true,
+  "appended_control_ref": "C_BEFORE_CLEAR",
+  "forwarded_actions": [
+    {
+      "ref": "L001",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L002",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L003",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L004",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L005",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L006",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L007",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L008",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L009",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L010",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L011",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L012",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L013",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L014",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L015",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L016",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L017",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L018",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L019",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L020",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L021",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L022",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L023",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L024",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L025",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L026",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L027",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L028",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L029",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L030",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L031",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L032",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L033",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L034",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L035",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "L036",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "C_DIFFERENT_SESSION",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "C_DIFFERENT_HOST",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "C_DIFFERENT_ACCOUNT",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "C_OUTSIDE_WINDOW",
+      "operation": "create",
+      "status": 201
+    },
+    {
+      "ref": "C_BEFORE_CLEAR",
+      "operation": "create",
+      "status": 201
+    }
+  ],
+  "gate_validation_failures": 0,
+  "captured_records": 36,
+  "synthetic_controls": 5,
+  "final_document_count": 41,
+  "all_document_versions": [
+    1
+  ],
+  "all_fields_and_intervals_match": true,
+  "quarantine_count": 0,
+  "observed_pairs": [
+    [
+      "L036",
+      "L017"
+    ]
+  ],
+  "query": "sequence by host.name, user.name, session.id with maxspan=1m\n  [any where event.code == \"1102\"]\n  [process where event.code == \"4688\"]",
+  "valid_records": [
+    {
+      "id": "C_BEFORE_CLEAR",
+      "@timestamp": "2026-12-23T08:37:09.000Z",
+      "event": {
+        "code": "4688",
+        "category": "process"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": "WORKSTATION5\\wardog"
+      },
+      "session": {
+        "id": "S001"
+      },
+      "lab": {
+        "event_ref": "C_BEFORE_CLEAR",
+        "provenance": "synthetic control",
+        "source_tick_ms": -1000
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      }
+    },
+    {
+      "id": "C_DIFFERENT_ACCOUNT",
+      "@timestamp": "2026-12-23T08:37:36.134Z",
+      "event": {
+        "code": "4688",
+        "category": "process"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": "LAB\\other"
+      },
+      "session": {
+        "id": "S001"
+      },
+      "lab": {
+        "event_ref": "C_DIFFERENT_ACCOUNT",
+        "provenance": "synthetic control",
+        "source_tick_ms": 26134
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      }
+    },
+    {
+      "id": "C_DIFFERENT_HOST",
+      "@timestamp": "2026-12-23T08:37:36.134Z",
+      "event": {
+        "code": "4688",
+        "category": "process"
+      },
+      "host": {
+        "name": "OTHER-LAB-HOST"
+      },
+      "user": {
+        "name": "WORKSTATION5\\wardog"
+      },
+      "session": {
+        "id": "S001"
+      },
+      "lab": {
+        "event_ref": "C_DIFFERENT_HOST",
+        "provenance": "synthetic control",
+        "source_tick_ms": 26134
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      }
+    },
+    {
+      "id": "C_DIFFERENT_SESSION",
+      "@timestamp": "2026-12-23T08:37:36.134Z",
+      "event": {
+        "code": "4688",
+        "category": "process"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": "WORKSTATION5\\wardog"
+      },
+      "session": {
+        "id": "S_CONTROL"
+      },
+      "lab": {
+        "event_ref": "C_DIFFERENT_SESSION",
+        "provenance": "synthetic control",
+        "source_tick_ms": 26134
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      }
+    },
+    {
+      "id": "C_OUTSIDE_WINDOW",
+      "@timestamp": "2026-12-23T08:39:10.000Z",
+      "event": {
+        "code": "4688",
+        "category": "process"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": "WORKSTATION5\\wardog"
+      },
+      "session": {
+        "id": "S001"
+      },
+      "lab": {
+        "provenance": "synthetic control",
+        "source_tick_ms": 120000,
+        "event_ref": "C_OUTSIDE_WINDOW"
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      }
+    },
+    {
+      "id": "L001",
+      "@timestamp": "2026-12-23T08:37:36.444Z",
+      "event": {
+        "category": "configuration",
+        "code": "4689"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "source_tick_ms": 26444,
+        "event_ref": "L001",
+        "provenance": "captured"
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      }
+    },
+    {
+      "id": "L002",
+      "@timestamp": "2026-12-23T08:37:36.415Z",
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L002",
+        "provenance": "captured",
+        "source_tick_ms": 26415
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4658",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      }
+    },
+    {
+      "id": "L003",
+      "@timestamp": "2026-12-23T08:37:36.234Z",
+      "lab": {
+        "event_ref": "L003",
+        "provenance": "captured",
+        "source_tick_ms": 26234
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4663",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      }
+    },
+    {
+      "id": "L004",
+      "@timestamp": "2026-12-23T08:37:36.234Z",
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "provenance": "captured",
+        "source_tick_ms": 26234,
+        "event_ref": "L004"
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "category": "configuration",
+        "code": "4658"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      }
+    },
+    {
+      "id": "L005",
+      "@timestamp": "2026-12-23T08:37:36.233Z",
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "provenance": "captured",
+        "source_tick_ms": 26233,
+        "event_ref": "L005"
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "category": "configuration",
+        "code": "4663"
+      }
+    },
+    {
+      "id": "L006",
+      "@timestamp": "2026-12-23T08:37:36.233Z",
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L006",
+        "provenance": "captured",
+        "source_tick_ms": 26233
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4656",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      }
+    },
+    {
+      "id": "L007",
+      "@timestamp": "2026-12-23T08:37:36.233Z",
+      "event": {
+        "code": "4658",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L007",
+        "provenance": "captured",
+        "source_tick_ms": 26233
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      }
+    },
+    {
+      "id": "L008",
+      "@timestamp": "2026-12-23T08:37:36.233Z",
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "provenance": "captured",
+        "source_tick_ms": 26233,
+        "event_ref": "L008"
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4690",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      }
+    },
+    {
+      "id": "L009",
+      "@timestamp": "2026-12-23T08:37:36.202Z",
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4656",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L009",
+        "provenance": "captured",
+        "source_tick_ms": 26202
+      }
+    },
+    {
+      "id": "L010",
+      "@timestamp": "2026-12-23T08:37:36.202Z",
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L010",
+        "provenance": "captured",
+        "source_tick_ms": 26202
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4658",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      }
+    },
+    {
+      "id": "L011",
+      "@timestamp": "2026-12-23T08:37:36.202Z",
+      "lab": {
+        "source_tick_ms": 26202,
+        "event_ref": "L011",
+        "provenance": "captured"
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4690",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      }
+    },
+    {
+      "id": "L012",
+      "@timestamp": "2026-12-23T08:37:36.159Z",
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L012",
+        "provenance": "captured",
+        "source_tick_ms": 26159
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4658",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      }
+    },
+    {
+      "id": "L013",
+      "@timestamp": "2026-12-23T08:37:36.159Z",
+      "lab": {
+        "event_ref": "L013",
+        "provenance": "captured",
+        "source_tick_ms": 26159
+      },
+      "agent": {
+        "version": "9.6.0",
+        "type": "filebeat"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4663",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      }
+    },
+    {
+      "id": "L014",
+      "@timestamp": "2026-12-23T08:37:36.159Z",
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "category": "configuration",
+        "code": "4656"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L014",
+        "provenance": "captured",
+        "source_tick_ms": 26159
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      }
+    },
+    {
+      "id": "L015",
+      "@timestamp": "2026-12-23T08:37:36.159Z",
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4658",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L015",
+        "provenance": "captured",
+        "source_tick_ms": 26159
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      }
+    },
+    {
+      "id": "L016",
+      "@timestamp": "2026-12-23T08:37:36.159Z",
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L016",
+        "provenance": "captured",
+        "source_tick_ms": 26159
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4690",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      }
+    },
+    {
+      "id": "L017",
+      "@timestamp": "2026-12-23T08:37:36.134Z",
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": "WORKSTATION5\\wardog"
+      },
+      "session": {
+        "id": "S001"
+      },
+      "lab": {
+        "event_ref": "L017",
+        "provenance": "captured",
+        "source_tick_ms": 26134
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4688",
+        "category": "process"
+      }
+    },
+    {
+      "id": "L018",
+      "@timestamp": "2026-12-23T08:37:36.063Z",
+      "event": {
+        "code": "4658",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "source_tick_ms": 26063,
+        "event_ref": "L018",
+        "provenance": "captured"
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      }
+    },
+    {
+      "id": "L019",
+      "@timestamp": "2026-12-23T08:37:36.063Z",
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4663",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "source_tick_ms": 26063,
+        "event_ref": "L019",
+        "provenance": "captured"
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      }
+    },
+    {
+      "id": "L020",
+      "@timestamp": "2026-12-23T08:37:36.063Z",
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "source_tick_ms": 26063,
+        "event_ref": "L020",
+        "provenance": "captured"
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4656",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      }
+    },
+    {
+      "id": "L021",
+      "@timestamp": "2026-12-23T08:37:36.063Z",
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "category": "configuration",
+        "code": "4658"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L021",
+        "provenance": "captured",
+        "source_tick_ms": 26063
+      }
+    },
+    {
+      "id": "L022",
+      "@timestamp": "2026-12-23T08:37:36.063Z",
+      "lab": {
+        "event_ref": "L022",
+        "provenance": "captured",
+        "source_tick_ms": 26063
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4690",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      }
+    },
+    {
+      "id": "L023",
+      "@timestamp": "2026-12-23T08:37:36.062Z",
+      "event": {
+        "code": "4658",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "provenance": "captured",
+        "source_tick_ms": 26062,
+        "event_ref": "L023"
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      }
+    },
+    {
+      "id": "L024",
+      "@timestamp": "2026-12-23T08:37:36.062Z",
+      "lab": {
+        "event_ref": "L024",
+        "provenance": "captured",
+        "source_tick_ms": 26062
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4663",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      }
+    },
+    {
+      "id": "L025",
+      "@timestamp": "2026-12-23T08:37:36.062Z",
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L025",
+        "provenance": "captured",
+        "source_tick_ms": 26062
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4656",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      }
+    },
+    {
+      "id": "L026",
+      "@timestamp": "2026-12-23T08:37:36.062Z",
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L026",
+        "provenance": "captured",
+        "source_tick_ms": 26062
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4658",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      }
+    },
+    {
+      "id": "L027",
+      "@timestamp": "2026-12-23T08:37:36.062Z",
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L027",
+        "provenance": "captured",
+        "source_tick_ms": 26062
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4690",
+        "category": "configuration"
+      }
+    },
+    {
+      "id": "L028",
+      "@timestamp": "2026-12-23T08:37:29.547Z",
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L028",
+        "provenance": "captured",
+        "source_tick_ms": 19547
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "category": "configuration",
+        "code": "5156"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      }
+    },
+    {
+      "id": "L029",
+      "@timestamp": "2026-12-23T08:37:29.547Z",
+      "lab": {
+        "event_ref": "L029",
+        "provenance": "captured",
+        "source_tick_ms": 19547
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "5158",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      }
+    },
+    {
+      "id": "L030",
+      "@timestamp": "2026-12-23T08:37:22.173Z",
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L030",
+        "provenance": "captured",
+        "source_tick_ms": 12173
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "5156",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      }
+    },
+    {
+      "id": "L031",
+      "@timestamp": "2026-12-23T08:37:22.172Z",
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "provenance": "captured",
+        "source_tick_ms": 12172,
+        "event_ref": "L031"
+      },
+      "agent": {
+        "version": "9.6.0",
+        "type": "filebeat"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "5158",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      }
+    },
+    {
+      "id": "L032",
+      "@timestamp": "2026-12-23T08:37:18.263Z",
+      "lab": {
+        "event_ref": "L032",
+        "provenance": "captured",
+        "source_tick_ms": 8263
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "category": "configuration",
+        "code": "4689"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      }
+    },
+    {
+      "id": "L033",
+      "@timestamp": "2026-12-23T08:37:18.257Z",
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L033",
+        "provenance": "captured",
+        "source_tick_ms": 8257
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "4689",
+        "category": "configuration"
+      }
+    },
+    {
+      "id": "L034",
+      "@timestamp": "2026-12-23T08:37:14.516Z",
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "event_ref": "L034",
+        "provenance": "captured",
+        "source_tick_ms": 4516
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "5156",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": ""
+      }
+    },
+    {
+      "id": "L035",
+      "@timestamp": "2026-12-23T08:37:14.516Z",
+      "user": {
+        "name": ""
+      },
+      "session": {
+        "id": ""
+      },
+      "lab": {
+        "source_tick_ms": 4516,
+        "event_ref": "L035",
+        "provenance": "captured"
+      },
+      "agent": {
+        "type": "filebeat",
+        "version": "9.6.0"
+      },
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "code": "5158",
+        "category": "configuration"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      }
+    },
+    {
+      "id": "L036",
+      "@timestamp": "2026-12-23T08:37:10.000Z",
+      "input": {
+        "type": "filestream"
+      },
+      "event": {
+        "category": "configuration",
+        "code": "1102"
+      },
+      "host": {
+        "name": "WORKSTATION5"
+      },
+      "user": {
+        "name": "WORKSTATION5\\wardog"
+      },
+      "session": {
+        "id": "S001"
+      },
+      "lab": {
+        "provenance": "captured",
+        "source_tick_ms": 0,
+        "event_ref": "L036"
+      },
+      "agent": {
+        "version": "9.6.0",
+        "type": "filebeat"
+      }
+    }
+  ],
+  "no_owned_collector_running_after_run": true,
+  "limitations": [
+    "One memory-queue outage/recovery and normal-stop restart/append sequence; not a general delivery guarantee.",
+    "No crash, power loss, disk-queue recovery, rotation, queue saturation, ACK-loss or fleet-scale test.",
+    "A temporary loopback gate controls transport availability; the actual Elasticsearch service is never stopped.",
+    "Captured safe projection and labelled controls, rebased timestamps; not raw EVTX, live EDR or production monitoring.",
+    "Assistant-executed; Rafael's independent replay and explanation remain pending."
+  ],
+  "passed": true
+}

@@ -143,7 +143,7 @@ def timestamp(value: str) -> datetime:
     return parsed
 
 
-def validate_valid(hits: list[dict], rows: list[dict]) -> list[dict]:
+def validate_valid(hits: list[dict], rows: list[dict], index: str = VALID_INDEX) -> list[dict]:
     expected = {row["event_record_id"]: row for row in rows}
     if len(hits) != len(expected) or {h["_id"] for h in hits} != set(expected):
         raise ValueError("captured/control IDs missing, duplicated or unexpected")
@@ -151,7 +151,7 @@ def validate_valid(hits: list[dict], rows: list[dict]) -> list[dict]:
     safe = []
     for hit in sorted(hits, key=lambda h: h["_id"]):
         source = hit["_source"]
-        if hit["_index"] != VALID_INDEX or set(source) != ALLOWED | set(STAMP):
+        if hit["_index"] != index or set(source) != ALLOWED | set(STAMP):
             raise ValueError("valid event has an unexpected index or field")
         if any(source[key] != value for key, value in STAMP.items()):
             raise ValueError("event does not have the reviewed Filebeat/filestream stamps")
@@ -186,7 +186,7 @@ def validate_quarantine(hits: list[dict]) -> dict:
             "error": {"type": "json"}, **STAMP}
 
 
-def validate_eql(response: dict) -> list[list[str]]:
+def validate_eql(response: dict, index: str = VALID_INDEX) -> list[list[str]]:
     if response.get("is_running") or response.get("is_partial") or response.get("timed_out"):
         raise ValueError("EQL response is incomplete")
     sequences = response["hits"].get("sequences", [])
@@ -196,7 +196,7 @@ def validate_eql(response: dict) -> list[list[str]]:
     pairs = []
     for sequence in sequences:
         events = sequence["events"]
-        if any(e["_index"] != VALID_INDEX or e["_id"] != e["_source"]["lab"]["event_ref"] for e in events):
+        if any(e["_index"] != index or e["_id"] != e["_source"]["lab"]["event_ref"] for e in events):
             raise ValueError("EQL source index or IDs changed")
         pairs.append([e["_source"]["lab"]["event_ref"] for e in events])
     if sorted(pairs) != EXPECTED:

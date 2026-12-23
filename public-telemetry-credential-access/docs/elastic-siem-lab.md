@@ -47,6 +47,8 @@ The ingestion script refuses a non-loopback endpoint and creates the fixed lab i
 
 ## Two-minute interview walkthrough
 
+The subsequent [bounded Filebeat recovery case](../build/filebeat_recovery/case.md) checks a different operational question: can the controlled input survive temporary output unavailability and a normal same-state restart without an observed resend? Its ledger, two graceful stops and byte-offset checkpoints support that one observed sequence; they do not establish general delivery guarantees. Five more offline checks bring the project to 37 tests. The original detection rule and case remain separate.
+
 1. **Question:** Does an audit-log clear precede a process creation on the same host, account and source session within one minute?
 2. **Evidence:** The pinned capture contributes 36 Security events. Five labelled counterexamples challenge the host, account, session and ordering conditions. Raw Logon IDs, messages and commands are not indexed.
 3. **Execution:** Elasticsearch EQL returned L036 → L017. The Kibana detection engine also produced a parent alert whose ancestors and two building blocks link those same source records.
