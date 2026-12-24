@@ -2,7 +2,9 @@
 
 This project investigates **captured attack-simulation telemetry**, using [OTRF Security-Datasets' `psh_lsass_memory_dump_comsvcs` archive](https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip). Unlike the portfolio's invented event fixtures, this archive contains 184 recorded Windows Security and Sysmon events from a lab. The archive is included with [OTRF's MIT licence](source/LICENSE-OTRF.txt) and a pinned SHA-256 checksum. It is not a production incident or a TryHackMe/Hack The Box completion.
 
-## Reproduce
+## Evidence and reproduction
+
+For a short hiring-review or interview entry point, read the [ingestion support brief](docs/ingestion-support-brief.md): an actual local 42-event rejection, a scoped correction and evidence-linked verification, with explicit lab and execution limits. The detailed stages below preserve their original observations.
 
 The [Filebeat transport follow-up](build/filebeat_ingestion/case.md) ships that safe Security projection through an actual foreground Filebeat 9.6.0 process: 41 valid records, one isolated synthetic JSON-decoding error, exact source fields/intervals, and the same EQL pair. It documents a real failed pass with 42 duplicate-timestamp HTTP 400 rejections and the verified correction. That stage reached 32 project tests; its collector stopped, but graceful shutdown was not established. This is controlled-file transport troubleshooting, not raw Windows event collection or live EDR. See its [reproduction notes](docs/filebeat-ingestion.md); Rafael's independent replay remains pending.
 
